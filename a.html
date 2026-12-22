@@ -1,10 +1,1057 @@
+
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8">
-        <title>我的班級</title>
-    </head>
-    <body>
-        <h1>我的座號</h1>
-    </body>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabi Note｜日本旅行規劃手帳</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #263b36;
+    --muted: #82918a;
+    --green: #6f9b87;
+    --mint: #e8f1eb;
+    --paper: #fbfcf8;
+    --line: #e7ece6;
+    --shadow: 0 12px 34px rgba(46,72,59,.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f7f2;
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.shell {
+    max-width: 1440px;
+    margin: auto;
+    padding: 24px 34px 48px;
+}
+
+/* 導覽列 */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-mark {
+    width: 37px;
+    height: 37px;
+    border-radius: 13px;
+    background: #dcebe0;
+    display: grid;
+    place-items: center;
+    color: #4f806a;
+    font-size: 20px;
+}
+
+.brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #91a198;
+    margin-top: 1px;
+}
+
+.nav {
+    display: flex;
+    gap: 7px;
+    background: white;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+}
+
+.nav a {
+    padding: 10px 17px;
+    border-radius: 22px;
+    color: #87948d;
+    font-size: 12px;
+}
+
+.nav a.active {
+    background: var(--mint);
+    color: #527a67;
+    font-weight: 700;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6e7e75;
+    font-size: 12px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #ead8c8;
+    display: grid;
+    place-items: center;
+}
+
+/* 首頁標題 */
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin: 12px 0 22px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    color: #88a294;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: 29px;
+    margin: 7px 0 5px;
+}
+
+.hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.trip-meta {
+    display: flex;
+    gap: 9px;
+}
+
+.pill {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 13px;
+    color: #74857b;
+    font-size: 11px;
+}
+
+.pill b {
+    color: var(--ink);
+    margin-left: 5px;
+}
+
+/* 主要版面 */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, .85fr);
+    gap: 18px;
+}
+
+.maincol,
+.sidecol {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.sub {
+    font-size: 11px;
+    color: #9aa69f;
+    margin-top: 4px;
+}
+
+.tiny-link {
+    font-size: 11px;
+    color: #729783;
+    font-weight: 700;
+}
+
+/* 每日行程 */
+
+.day-strip {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.day {
+    min-width: 65px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    text-align: center;
+    color: #9aa69f;
+    font-size: 10px;
+}
+
+.day strong {
+    display: block;
+    font-size: 17px;
+    color: #64766c;
+    margin-top: 3px;
+}
+
+.day.selected {
+    background: #eaf2eb;
+    border-color: #d9e8dc;
+    color: #6d967e;
+}
+
+.day.selected strong {
+    color: #4d795f;
+}
+
+.itinerary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.stop {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #edf0eb;
+    border-radius: 14px;
+    align-items: center;
+}
+
+.time {
+    font-size: 11px;
+    font-weight: 700;
+    color: #729783;
+    min-width: 42px;
+}
+
+.stop-icon {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 12px;
+    background: #f4eee7;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+}
+
+.stop b {
+    font-size: 12px;
+    display: block;
+}
+
+.stop small {
+    display: block;
+    color: #9aa69f;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* 地圖 */
+
+.map {
+    height: 260px;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background-color: #e9eee7;
+    background-image:
+        linear-gradient(28deg, transparent 47%, #d3ddd1 48%, #d3ddd1 50%, transparent 51%),
+        linear-gradient(115deg, transparent 46%, #d5dfd3 47%, #d5dfd3 49%, transparent 50%),
+        linear-gradient(0deg, transparent 49%, #dbe3d8 50%, #dbe3d8 51%, transparent 52%);
+    background-size: 180px 140px, 210px 180px, 100% 78px;
+}
+
+.map:before {
+    content: "";
+    position: absolute;
+    width: 170px;
+    height: 370px;
+    left: 52%;
+    top: -48px;
+    background: #dce9e0;
+    transform: rotate(28deg);
+    border-radius: 48%;
+}
+
+.map:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 17% 23%, #cbdccf 0 7%, transparent 7.5%),
+        radial-gradient(ellipse at 84% 75%, #d4e2d4 0 11%, transparent 11.5%);
+}
+
+.map-label {
+    position: absolute;
+    z-index: 2;
+    color: #93a397;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.label-a {
+    top: 17%;
+    left: 13%;
+}
+
+.label-b {
+    right: 9%;
+    top: 40%;
+}
+
+.label-c {
+    left: 37%;
+    bottom: 12%;
+}
+
+.route-line {
+    position: absolute;
+    z-index: 3;
+    left: 21%;
+    top: 26%;
+    width: 60%;
+    height: 55%;
+    border: 3px dashed #7da78d;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    transform: rotate(17deg);
+}
+
+.pin {
+    position: absolute;
+    z-index: 4;
+    width: 28px;
+    height: 28px;
+    border: 4px solid white;
+    border-radius: 50% 50% 50% 4px;
+    transform: rotate(-45deg);
+    background: #6f9b87;
+}
+
+.pin.one {
+    left: 20%;
+    top: 24%;
+}
+
+.pin.two {
+    left: 51%;
+    top: 49%;
+    background: #d69a70;
+}
+
+.pin.three {
+    right: 16%;
+    top: 29%;
+    background: #7596a1;
+}
+
+.current {
+    position: absolute;
+    z-index: 5;
+    right: 21%;
+    bottom: 18%;
+    width: 13px;
+    height: 13px;
+    background: #5a9bd1;
+    border: 3px solid white;
+    border-radius: 50%;
+}
+
+.map-tools {
+    position: absolute;
+    z-index: 6;
+    right: 12px;
+    top: 12px;
+    display: grid;
+    gap: 6px;
+}
+
+.map-tools span {
+    background: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.map-legend {
+    display: flex;
+    gap: 15px;
+    margin-top: 12px;
+    color: #8a9990;
+    font-size: 10px;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    margin-right: 5px;
+    background: #6f9b87;
+}
+
+.dot.blue {
+    background: #5a9bd1;
+}
+
+.dot.orange {
+    background: #d69a70;
+}
+
+/* AI 規劃區 */
+
+.ai-card {
+    background: #eaf2eb;
+    border: 1px solid #dce9dd;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.spark {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: #d5e6d8;
+    color: #5c8b6c;
+    display: grid;
+    place-items: center;
+}
+
+.ai-card h3 {
+    font-size: 15px;
+    margin: 14px 0 6px;
+}
+
+.ai-card p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #71877a;
+    margin: 0 0 15px;
+}
+
+.ai-input {
+    background: white;
+    border: 1px solid #dce8de;
+    border-radius: 12px;
+    padding: 12px;
+    color: #a0ada4;
+    font-size: 11px;
+}
+
+.ai-button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #6f9b87;
+    color: white;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* 記帳本 */
+
+.budget {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.amount {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.amount small {
+    font-size: 11px;
+    color: #9aa69f;
+    font-weight: 500;
+}
+
+.progress {
+    height: 7px;
+    border-radius: 8px;
+    background: #edf1ec;
+    margin: 13px 0 8px;
+    overflow: hidden;
+}
+
+.progress i {
+    display: block;
+    width: 58%;
+    height: 100%;
+    background: #8fb29a;
+    border-radius: 8px;
+}
+
+.budget-foot {
+    display: flex;
+    justify-content: space-between;
+    color: #9aa69f;
+    font-size: 10px;
+}
+
+.expense-list {
+    margin-top: 15px;
+    display: grid;
+    gap: 11px;
+}
+
+.expense {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+.expense-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.expense-icon {
+    width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: #f5f0e8;
+    display: grid;
+    place-items: center;
+}
+
+.expense small {
+    display: block;
+    color: #9aa69f;
+    font-size: 9px;
+    margin-top: 2px;
+}
+
+.currency {
+    margin-top: 14px;
+    background: #f7f9f5;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+}
+
+/* 待辦清單 */
+
+.todo {
+    display: grid;
+    gap: 12px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #64766c;
+    font-size: 11px;
+}
+
+.check {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #cbd8ce;
+    border-radius: 5px;
+    flex: none;
+}
+
+.task.done .check {
+    background: #7fa58b;
+    border-color: #7fa58b;
+}
+
+.task.done span:last-child {
+    color: #aab5ad;
+    text-decoration: line-through;
+}
+
+.task em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 9px;
+    color: #d19a70;
+    background: #fbf3eb;
+    padding: 4px 7px;
+    border-radius: 8px;
+}
+
+.add-task {
+    margin-top: 14px;
+    border: 1px dashed #d7e2d8;
+    border-radius: 10px;
+    padding: 10px;
+    color: #93a398;
+    font-size: 10px;
+}
+
+/* RWD 手機版 */
+
+.footer-note {
+    text-align: center;
+    color: #a2aea5;
+    font-size: 10px;
+    margin-top: 24px;
+}
+
+@media(max-width:900px) {
+    .shell {
+        padding: 20px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidecol {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ai-card {
+        grid-column: span 2;
+    }
+
+    .nav {
+        display: none;
+    }
+}
+
+@media(max-width:560px) {
+    .shell {
+        padding: 15px;
+    }
+
+    .hero {
+        display: block;
+    }
+
+    .trip-meta {
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .sidecol {
+        display: flex;
+    }
+
+    .itinerary {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .map {
+        height: 220px;
+    }
+
+    .profile span {
+        display: none;
+    }
+
+    .day {
+        min-width: 0;
+        flex: 1;
+        padding: 9px 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+<!-- 導覽列 -->
+<header class="topbar">
+
+    <a class="brand" href="#">
+        <span class="brand-mark">旅</span>
+        <span>
+            tabi note
+            <small>YOUR LITTLE TRAVEL JOURNAL</small>
+        </span>
+    </a>
+
+    <nav class="nav">
+        <a class="active" href="#">行程總覽</a>
+        <a href="#">每日行程</a>
+        <a href="#">旅行記帳</a>
+        <a href="#">待辦清單</a>
+    </nav>
+
+    <div class="profile">
+        <span>我的日本小旅行</span>
+        <span class="avatar">🌷</span>
+    </div>
+
+</header>
+
+<!-- 旅行資訊 -->
+<section class="hero">
+
+    <div>
+        <div class="eyebrow">MY JAPAN JOURNEY · 2026</div>
+        <h1>東京，慢慢走。☁</h1>
+        <p>把想去的地方，變成一段剛剛好的旅行。</p>
+    </div>
+
+    <div class="trip-meta">
+        <div class="pill">📅 日期 <b>4/12 — 4/17</b></div>
+        <div class="pill">☀ 季節 <b>春季・櫻花</b></div>
+        <div class="pill">✈ 天數 <b>6 天 5 夜</b></div>
+    </div>
+
+</section>
+
+<div class="layout">
+
+<main class="maincol">
+
+<!-- 地圖 -->
+<section class="card">
+
+    <div class="card-head">
+        <div>
+            <div class="card-title">今天的散步地圖 ✳</div>
+            <div class="sub">DAY 02 · 4 月 13 日・東京市區</div>
+        </div>
+        <a class="tiny-link" href="#">開啟導航 ↗</a>
+    </div>
+
+    <div class="map">
+
+        <span class="map-label label-a">SHINJUKU</span>
+        <span class="map-label label-b">ASAKUSA</span>
+        <span class="map-label label-c">UENO PARK</span>
+
+        <div class="route-line"></div>
+
+        <i class="pin one"></i>
+        <i class="pin two"></i>
+        <i class="pin three"></i>
+
+        <i class="current"></i>
+
+        <div class="map-tools">
+            <span>＋</span>
+            <span>－</span>
+            <span>⌖</span>
+        </div>
+
+    </div>
+
+    <div class="map-legend">
+        <span><i class="dot"></i>行程景點</span>
+        <span><i class="dot orange"></i>下一站</span>
+        <span><i class="dot blue"></i>目前位置（示意）</span>
+    </div>
+
+</section>
+
+<!-- 每日行程 -->
+<section class="card">
+
+    <div class="card-head">
+        <div>
+            <div class="card-title">每日行程</div>
+            <div class="sub">依照當天節奏，隨時編輯你的旅行路線</div>
+        </div>
+        <a class="tiny-link" href="#">＋ 新增景點</a>
+    </div>
+
+    <div class="day-strip">
+
+        <div class="day">DAY 01<strong>12</strong></div>
+        <div class="day selected">DAY 02<strong>13</strong></div>
+        <div class="day">DAY 03<strong>14</strong></div>
+        <div class="day">DAY 04<strong>15</strong></div>
+        <div class="day">DAY 05<strong>16</strong></div>
+        <div class="day">DAY 06<strong>17</strong></div>
+
+    </div>
+
+    <div class="itinerary">
+
+        <div class="stop">
+            <span class="time">09:00</span>
+            <span class="stop-icon">⛩️</span>
+            <span>
+                <b>淺草寺・雷門</b>
+                <small>東京台東區 · 參拜、拍照</small>
+            </span>
+        </div>
+
+        <div class="stop">
+            <span class="time">11:30</span>
+            <span class="stop-icon">🍡</span>
+            <span>
+                <b>仲見世通商店街</b>
+                <small>步行 3 分鐘 · 逛街吃小吃</small>
+            </span>
+        </div>
+
+        <div class="stop">
+            <span class="time">14:00</span>
+            <span class="stop-icon">🌸</span>
+            <span>
+                <b>上野恩賜公園</b>
+                <small>搭銀座線約 10 分鐘</small>
+            </span>
+        </div>
+
+        <div class="stop">
+            <span class="time">17:30</span>
+            <span class="stop-icon">🍜</span>
+            <span>
+                <b>阿美橫丁晚餐</b>
+                <small>步行約 8 分鐘 · 自由活動</small>
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 記帳 -->
+<section class="card">
+
+    <div class="card-head">
+        <div>
+            <div class="card-title">旅行記帳本</div>
+            <div class="sub">每一筆花費，都幫旅程留下紀錄</div>
+        </div>
+        <a class="tiny-link" href="#">查看全部 ↗</a>
+    </div>
+
+    <div class="budget">
+
+        <div>
+            <div class="sub">目前累積花費</div>
+            <div class="amount">
+                NT$ 18,450
+                <small>/ NT$ 35,000</small>
+            </div>
+        </div>
+
+        <span style="font-size:25px">🧾</span>
+
+    </div>
+
+    <div class="progress">
+        <i></i>
+    </div>
+
+    <div class="budget-foot">
+        <span>已使用 53%</span>
+        <span>剩餘 NT$ 16,550</span>
+    </div>
+
+    <div class="expense-list">
+
+        <div class="expense">
+            <div class="expense-left">
+                <span class="expense-icon">🚇</span>
+                <span>
+                    <b>交通・Suica 加值</b>
+                    <small>今天 09:15 · ¥2,000</small>
+                </span>
+            </div>
+            <strong>NT$ 430</strong>
+        </div>
+
+        <div class="expense">
+            <div class="expense-left">
+                <span class="expense-icon">🍱</span>
+                <span>
+                    <b>午餐・日式定食</b>
+                    <small>今天 12:20 · ¥1,250</small>
+                </span>
+            </div>
+            <strong>NT$ 269</strong>
+        </div>
+
+    </div>
+
+    <div class="currency">
+        <span>匯率換算　JPY → TWD</span>
+        <span>¥ 1,000 <b>≈ NT$ 215</b></span>
+    </div>
+
+</section>
+
+</main>
+
+<!-- 右側資訊 -->
+<aside class="sidecol">
+
+<!-- AI 規劃師 -->
+<section class="card ai-card">
+
+    <div class="ai-top">
+        <span class="spark">✧</span>
+        <div>
+            <b>旅伴 AI 規劃師</b>
+            <div class="sub">讓我幫你安排一趟順路的旅行</div>
+        </div>
+    </div>
+
+    <h3>下一站，想去哪裡？</h3>
+
+    <p>
+        選好想去的景點、旅行季節與天數，
+        我會整理每日路線，並推薦合適的大眾運輸方式。
+    </p>
+
+    <div class="ai-input">
+        例如：東京、鎌倉｜春季｜6 天 5 夜
+    </div>
+
+    <a class="ai-button" href="#">
+        ✦ 開始規劃我的旅程
+    </a>
+
+</section>
+
+<!-- 待辦清單 -->
+<section class="card">
+
+    <div class="card-head">
+        <div>
+            <div class="card-title">旅行待辦清單</div>
+            <div class="sub">出發前，重要的小事別忘記</div>
+        </div>
+        <span style="font-size:17px">📝</span>
+    </div>
+
+    <div class="todo">
+
+        <div class="task done">
+            <i class="check"></i>
+            <span>確認機票與住宿</span>
+        </div>
+
+        <div class="task done">
+            <i class="check"></i>
+            <span>購買旅遊保險</span>
+        </div>
+
+        <div class="task">
+            <i class="check"></i>
+            <span>預約 teamLab 門票</span>
+            <em>AI 提醒</em>
+        </div>
+
+        <div class="task">
+            <i class="check"></i>
+            <span>準備 Visit Japan Web</span>
+        </div>
+
+        <div class="task">
+            <i class="check"></i>
+            <span>確認網卡與行動電源</span>
+        </div>
+
+    </div>
+
+    <div class="add-task">
+        ＋ 寫下新的待辦事項...
+    </div>
+
+</section>
+
+<!-- AI 提醒 -->
+<section class="card">
+
+    <div class="card-head">
+        <div>
+            <div class="card-title">AI 小提醒</div>
+            <div class="sub">依照你的行程提供貼心建議</div>
+        </div>
+        <span>💡</span>
+    </div>
+
+    <div style="font-size:12px;line-height:1.8;color:#71877a">
+        明天上野公園預計停留較久，
+        記得穿好走的鞋！
+        若遇到下雨，可以把室外行程
+        調整到東京國立博物館。
+    </div>
+
+</section>
+
+</aside>
+
+</div>
+
+<div class="footer-note">
+    MADE FOR SLOW TRAVEL · 讓每一段旅程，都有自己的節奏。
+</div>
+
+</div>
+
+</body>
 </html>
