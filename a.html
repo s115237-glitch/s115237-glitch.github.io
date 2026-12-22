@@ -4,269 +4,473 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabi Note｜日本旅行手帳</title>
+<title>Tabi Note — 日本旅行手帳</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&display=swap');
+
+:root {
+    --paper: #f5f1e8;
+    --paper-dark: #e9e2d3;
+    --card: #fcfaf5;
+    --green: #455747;
+    --green-light: #71816b;
+    --brown: #96745b;
+    --ink: #403e35;
+    --muted: #928b7c;
+    --line: #d9d0c0;
+    --red: #a66d5b;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body {
-    font-family: "Noto Sans TC", sans-serif;
-    background: #f7f7f2;
-    color: #39483f;
-    line-height: 1.7;
+html {
+    scroll-behavior: smooth;
 }
 
-header {
-    background: #e5eee5;
-    padding: 22px 8%;
+body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    line-height: 1.8;
+}
+
+a {
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.topbar {
+    height: 70px;
+    padding: 0 8%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
 }
 
 .logo {
-    font-size: 25px;
-    font-weight: bold;
+    font-family: 'DM Serif Display', serif;
+    font-size: 27px;
+    letter-spacing: 1px;
+    color: var(--green);
+}
+
+.logo span {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
     letter-spacing: 2px;
-    color: #496653;
+    margin-left: 8px;
+    color: var(--brown);
+}
+
+nav {
+    display: flex;
+    gap: 27px;
 }
 
 nav a {
-    color: #526b58;
     text-decoration: none;
-    margin-left: 22px;
-    font-size: 14px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #6d6a5e;
 }
 
 nav a:hover {
-    color: #a47c58;
+    color: var(--brown);
 }
 
 .hero {
-    padding: 75px 8%;
-    background: #edf1e9;
-    display: flex;
+    min-height: 540px;
+    padding: 75px 10%;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 35px;
-    flex-wrap: wrap;
+    gap: 65px;
+    background: #eae4d7;
 }
 
-.hero-text {
-    max-width: 540px;
+.hero-kicker {
+    font-family: 'DM Serif Display', serif;
+    color: var(--brown);
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: 42px;
-    line-height: 1.4;
-    margin-bottom: 18px;
-    color: #496653;
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(34px, 4vw, 54px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--green);
+    letter-spacing: 3px;
 }
 
-.hero p {
-    color: #748176;
-    margin-bottom: 25px;
+.hero-description {
+    max-width: 420px;
+    margin-top: 20px;
+    color: #777365;
+    font-size: 13px;
+    line-height: 2.2;
 }
 
-.hero img {
-    width: 350px;
-    max-width: 100%;
-    border-radius: 45% 45% 15px 15px;
+.hero-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 11px 27px;
+    color: #fffdf7;
+    background: var(--green);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.hero-photo {
+    position: relative;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 365px;
     object-fit: cover;
+    filter: sepia(15%) saturate(75%);
+    border: 8px solid #f9f5ec;
+    box-shadow: 8px 9px 0 #d2c8b7;
+}
+
+.photo-note {
+    position: absolute;
+    right: -18px;
+    bottom: -24px;
+    background: #faf7ef;
+    padding: 12px 20px;
+    color: var(--brown);
+    font-family: 'DM Serif Display', serif;
+    font-size: 15px;
+    transform: rotate(-3deg);
 }
 
 .section {
-    padding: 65px 8%;
+    padding: 85px 10%;
 }
 
-.section-title {
-    text-align: center;
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
     margin-bottom: 35px;
 }
 
-.section-title h2 {
-    font-size: 29px;
-    color: #496653;
-    margin-bottom: 8px;
+.section-heading h2 {
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    color: var(--green);
+    font-size: 34px;
+    line-height: 1.3;
 }
 
-.section-title p {
-    color: #929b91;
-    font-size: 14px;
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
 }
 
-.planner {
-    background: #fff;
-    padding: 30px;
-    border-radius: 18px;
-    max-width: 900px;
-    margin: auto;
-    box-shadow: 0 5px 25px #dce4da70;
+.section-number {
+    color: var(--brown);
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 32px;
 }
 
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+    gap: 22px 28px;
 }
 
-.form-group label {
+.field label {
     display: block;
+    color: var(--green);
+    font-family: 'Noto Serif TC', serif;
+    font-size: 14px;
     margin-bottom: 8px;
-    font-weight: bold;
-    font-size: 14px;
 }
 
-.form-group select,
-.form-group input {
+.field input,
+.field select,
+.field textarea {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #dce5dc;
-    border-radius: 9px;
-    background: #fafcf9;
-    color: #46594a;
-    font-size: 14px;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: #f8f5ee;
+    color: var(--ink);
+    outline: none;
+    font-size: 13px;
 }
 
-.primary-btn {
-    background: #78947b;
-    color: white;
-    border: none;
-    padding: 13px 30px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 15px;
-    margin-top: 25px;
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--green-light);
 }
 
-.primary-btn:hover {
-    background: #58775e;
+.action-btn {
+    display: inline-block;
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #fffdf6;
+    padding: 11px 24px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 23px;
+    transition: .2s;
 }
 
-.results {
-    margin-top: 45px;
+.action-btn:hover {
+    background: #304333;
 }
 
-.results-heading {
+.secondary-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--green);
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.secondary-btn:hover {
+    background: #eee9dd;
+}
+
+.result-area {
+    margin-top: 40px;
+}
+
+.result-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
+    gap: 12px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 13px;
+    margin-bottom: 22px;
 }
 
-.results-heading h3 {
-    color: #496653;
-    font-size: 23px;
+.result-top h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--green);
+    font-size: 20px;
 }
 
-.cards {
+.result-top span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.place-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 20px;
 }
 
 .place-card {
-    background: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px #dce4da70;
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition: transform .2s;
 }
 
-.place-image {
-    height: 175px;
-    background: #e6eee5;
+.place-card:hover {
+    transform: translateY(-4px);
+}
+
+.place-visual {
+    height: 155px;
+    background: #e7e0d2;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 55px;
+    font-size: 48px;
+    position: relative;
 }
 
-.place-content {
-    padding: 20px;
+.place-visual small {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    background: #f9f5ec;
+    padding: 2px 9px;
+    color: var(--brown);
+    font-size: 10px;
 }
 
-.place-content h4 {
-    color: #496653;
-    font-size: 19px;
-    margin-bottom: 8px;
+.place-body {
+    padding: 18px;
 }
 
-.place-content p {
-    font-size: 13px;
-    color: #899289;
-    margin-bottom: 12px;
+.place-body h4 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--green);
+    font-size: 18px;
+    margin-bottom: 7px;
 }
 
-.place-info {
-    font-size: 13px;
-    background: #f3f6f0;
-    border-radius: 9px;
-    padding: 10px;
-    margin-bottom: 12px;
+.place-body p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+    min-height: 45px;
+}
+
+.place-meta {
+    background: #f0ede4;
+    padding: 10px 12px;
+    margin-top: 13px;
+    color: #716e60;
+    font-size: 11px;
+    line-height: 2;
 }
 
 .place-links {
     display: flex;
+    gap: 15px;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .place-links a {
-    color: #64836a;
-    font-size: 13px;
+    color: var(--green-light);
+    font-size: 11px;
     text-decoration: none;
-    border-bottom: 1px solid #9cb59e;
+    border-bottom: 1px solid #aeb5a5;
 }
 
-.save-btn {
-    margin-top: 15px;
-    border: 1px solid #91a993;
-    color: #64836a;
-    background: white;
-    border-radius: 20px;
-    padding: 8px 15px;
-    cursor: pointer;
+.place-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 13px;
 }
 
-.save-btn:hover {
-    background: #edf3eb;
+.place-actions button {
+    padding: 7px 10px;
+    border: 1px solid #cfc8b8;
+    background: transparent;
+    color: var(--green);
+    font-size: 11px;
 }
 
-.empty {
-    background: white;
+.place-actions button:hover {
+    background: #ece9df;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+.research-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 30px;
+}
+
+.research-intro {
+    background: var(--green);
+    color: #f7f2e8;
     padding: 30px;
-    text-align: center;
-    color: #929b91;
-    border-radius: 12px;
+}
+
+.research-intro .eyebrow {
+    font-family: 'DM Serif Display', serif;
+    letter-spacing: 3px;
+    color: #d7c7a9;
+    font-size: 13px;
+}
+
+.research-intro h3 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 18px 0 12px;
+}
+
+.research-intro p {
+    color: #d7d8c9;
+    font-size: 12px;
+    line-height: 2.1;
+}
+
+.research-form {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 28px;
+}
+
+.research-list {
+    margin-top: 25px;
+}
+
+.research-item {
+    border-top: 1px solid var(--line);
+    padding: 17px 0;
+}
+
+.research-item h4 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--green);
+    font-size: 16px;
+}
+
+.research-item p {
+    color: var(--muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.research-item a {
+    color: var(--green-light);
+    font-size: 12px;
 }
 
 .itinerary-day {
-    background: white;
-    border-radius: 13px;
-    padding: 22px;
-    margin-bottom: 18px;
-    border-left: 5px solid #a9bea8;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--green-light);
+    padding: 20px 24px;
+    margin-bottom: 15px;
 }
 
 .itinerary-day h3 {
-    color: #58775e;
+    font-family: 'Noto Serif TC', serif;
+    color: var(--green);
+    font-size: 17px;
     margin-bottom: 12px;
-}
-
-.day-select {
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #dce5dc;
-    margin-top: 10px;
 }
 
 .itinerary-item {
@@ -274,87 +478,153 @@ nav a:hover {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    border-top: 1px solid #edf0eb;
+    border-top: 1px solid #e9e2d5;
     padding: 10px 0;
-    font-size: 14px;
+    color: #68675b;
+    font-size: 12px;
 }
 
 .itinerary-item button {
-    border: none;
-    background: #f5e9e5;
-    color: #a36e61;
-    border-radius: 15px;
-    padding: 5px 12px;
-    cursor: pointer;
+    border: 1px solid #d6c8ba;
+    background: transparent;
+    color: var(--red);
+    padding: 4px 10px;
+    font-size: 11px;
 }
 
-.route-box {
-    background: #eaf0e8;
-    border-radius: 12px;
-    padding: 20px;
-    margin-top: 25px;
+.route-panel {
+    margin-top: 28px;
+    padding: 26px;
+    background: #eae6da;
+    border: 1px solid #d8d0c0;
 }
 
-.route-box h3 {
-    color: #496653;
-    margin-bottom: 8px;
+.route-panel h3 {
+    font-family: 'Noto Serif TC', serif;
+    color: var(--green);
+    margin-bottom: 5px;
 }
 
-.route-box p {
-    color: #7d8b7e;
-    font-size: 14px;
+.route-panel p {
+    color: #817c6e;
+    font-size: 12px;
 }
 
-.route-box a {
-    display: inline-block;
-    margin-top: 12px;
-    color: #52775a;
-    text-decoration: none;
-    border-bottom: 1px solid #91aa93;
+.route-panel .form-grid {
+    margin-top: 15px;
 }
 
-.favorite-card {
-    background: white;
-    padding: 15px 20px;
-    border-radius: 10px;
-    margin-bottom: 12px;
+.favorite-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-}
-
-.favorite-card a {
-    color: #64836a;
-    text-decoration: none;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    background: #e5eee5;
-    color: #819083;
+    gap: 12px;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    padding: 17px 20px;
     font-size: 13px;
 }
 
-@media (max-width: 800px) {
-    .cards {
+.favorite-item a {
+    color: var(--green-light);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.empty {
+    padding: 28px;
+    text-align: center;
+    border: 1px dashed #cfc6b5;
+    color: var(--muted);
+    font-size: 12px;
+    background: #faf7f0;
+}
+
+footer {
+    padding: 35px 8%;
+    background: #e9e2d3;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    color: #827d6f;
+}
+
+footer strong {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--green);
+    letter-spacing: 2px;
+}
+
+footer p {
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 8%;
+    }
+
+    .hero-photo {
+        max-width: 500px;
+    }
+
+    .research-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .place-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-@media (max-width: 600px) {
-    .form-grid,
-    .cards {
-        grid-template-columns: 1fr;
+@media(max-width: 600px) {
+    .topbar {
+        height: auto;
+        padding: 17px 6%;
+        align-items: flex-start;
+        flex-direction: column;
     }
 
-    .hero h1 {
-        font-size: 32px;
+    nav {
+        gap: 13px;
+        flex-wrap: wrap;
     }
 
     nav a {
-        margin-left: 10px;
+        font-size: 11px;
+    }
+
+    .hero {
+        padding: 48px 7%;
+    }
+
+    .hero-photo img {
+        height: 260px;
+    }
+
+    .section {
+        padding: 55px 7%;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid,
+    .place-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .favorite-item {
+        align-items: flex-start;
+        flex-wrap: wrap;
     }
 }
 </style>
@@ -362,59 +632,66 @@ footer {
 
 <body>
 
-<header>
-    <div class="logo">✿ Tabi Note</div>
+<header class="topbar">
+    <div class="logo">Tabi Note <span>旅の記録</span></div>
     <nav>
         <a href="#home">首頁</a>
-        <a href="#planner">景點推薦</a>
+        <a href="#discover">景點推薦</a>
+        <a href="#research">景點研究室</a>
         <a href="#itinerary">每日行程</a>
-        <a href="#favorites">我的收藏</a>
+        <a href="#favorites">收藏</a>
     </nav>
 </header>
 
 <section class="hero" id="home">
-    <div class="hero-text">
-        <h1>把日本旅行<br>寫成自己的故事。</h1>
-        <p>
-            選擇想去的地區、季節與旅行日期，
-            找到適合自己的日本景點，慢慢完成專屬旅行手帳。
+    <div>
+        <div class="hero-kicker">JAPAN TRAVEL JOURNAL · 旅の記録</div>
+        <h1>把旅途中的<br>風景，好好收藏。</h1>
+        <p class="hero-description">
+            從想去的城市開始，尋找季節限定的風景，
+            收藏喜歡的店家，慢慢拼湊出屬於自己的日本旅行。
         </p>
-        <a href="#planner">
-            <button class="primary-btn">開始規劃旅行 →</button>
-        </a>
+        <a class="hero-link" href="#discover">開始我的旅行　→</a>
     </div>
-    <img
-        src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
-        alt="日本京都街景">
+
+    <div class="hero-photo">
+        <img
+            src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85"
+            alt="京都日本街景">
+        <div class="photo-note">A little trip to Japan.</div>
+    </div>
 </section>
 
-<section class="section" id="planner">
-    <div class="section-title">
-        <h2>Find Your Japan</h2>
-        <p>選擇旅行條件，尋找適合你的日本景點</p>
+<section class="section" id="discover">
+    <div class="section-heading">
+        <div>
+            <div class="section-number">01 — DISCOVER</div>
+            <h2>尋找旅行靈感</h2>
+            <p>依照旅行地點與日期，探索適合當季的景點。</p>
+        </div>
+        <p>YOUR NEXT DESTINATION</p>
     </div>
 
-    <div class="planner">
+    <div class="panel">
         <form id="searchForm">
             <div class="form-grid">
-
-                <div class="form-group">
+                <div class="field">
                     <label for="region">旅行地區</label>
                     <select id="region" required>
-                        <option value="">請選擇地區</option>
-                        <option value="東京">東京</option>
-                        <option value="大阪">大阪</option>
-                        <option value="京都">京都</option>
-                        <option value="北海道">北海道</option>
-                        <option value="沖繩">沖繩</option>
-                        <option value="福岡">福岡</option>
+                        <option value="">選擇地區</option>
+                        <option>東京</option>
+                        <option>大阪</option>
+                        <option>京都</option>
+                        <option>北海道</option>
+                        <option>沖繩</option>
+                        <option>福岡</option>
                     </select>
                 </div>
 
-                <div class="form-group">
+                <div class="field">
                     <label for="season">旅行季節</label>
                     <select id="season" required>
-                        <option value="">請選擇季節</option>
+                        <option value="">選擇季節</option>
                         <option value="春季">春季（3－5月）</option>
                         <option value="夏季">夏季（6－8月）</option>
                         <option value="秋季">秋季（9－11月）</option>
@@ -422,74 +699,145 @@ footer {
                     </select>
                 </div>
 
-                <div class="form-group">
+                <div class="field">
                     <label for="startDate">出發日期</label>
                     <input type="date" id="startDate" required>
                 </div>
 
-                <div class="form-group">
+                <div class="field">
                     <label for="endDate">結束日期</label>
                     <input type="date" id="endDate" required>
                 </div>
-
             </div>
 
-            <button class="primary-btn" type="submit">
-                搜尋推薦景點 →
-            </button>
+            <button class="action-btn" type="submit">搜尋推薦景點　→</button>
         </form>
 
-        <div class="results" id="recommendations" hidden>
-            <div class="results-heading">
-                <h3>為你推薦的景點 ✿</h3>
+        <div class="result-area" id="recommendations" hidden>
+            <div class="result-top">
+                <h3>為你的旅程挑選的風景</h3>
                 <span id="resultDescription"></span>
             </div>
-
-            <div class="cards" id="placeCards"></div>
+            <div class="place-grid" id="placeCards"></div>
+            <p class="note">
+                ※ 景點為網站內建推薦資料，建議參觀時間僅供行程規劃參考；
+                實際營業時間及季節活動請以官方公告為準。
+            </p>
         </div>
     </div>
 </section>
 
+<section class="section" id="research">
+    <div class="section-heading">
+        <div>
+            <div class="section-number">02 — PLACE RESEARCH</div>
+            <h2>我的景點研究室</h2>
+            <p>遇見感興趣的地方，就把網址收藏起來。</p>
+        </div>
+        <p>PLACES I WANT TO VISIT</p>
+    </div>
+
+    <div class="research-layout">
+        <div class="research-intro">
+            <div class="eyebrow">YOUR OWN GUIDEBOOK</div>
+            <h3>把想去的地方，<br>收進旅行筆記。</h3>
+            <p>
+                貼上 Google Maps 景點網址或餐廳官方網站，
+                建立自己的景點清單。之後可以查看原始網頁，
+                再把地點加入每日行程。
+            </p>
+            <p style="margin-top:20px;color:#d7c7a9;">
+                MAPS · RESTAURANTS · CAFÉS · SHOPS
+            </p>
+        </div>
+
+        <div class="research-form">
+            <form id="researchForm">
+                <div class="field">
+                    <label for="placeUrl">景點或餐廳網址</label>
+                    <input
+                        type="url"
+                        id="placeUrl"
+                        placeholder="貼上 Google Maps 或餐廳官網網址"
+                        required>
+                </div>
+
+                <div class="field" style="margin-top:16px;">
+                    <label for="placeName">地點名稱</label>
+                    <input
+                        type="text"
+                        id="placeName"
+                        placeholder="例如：京都某某咖啡廳"
+                        required>
+                </div>
+
+                <div class="field" style="margin-top:16px;">
+                    <label for="placeMemo">旅行備註（選填）</label>
+                    <textarea
+                        id="placeMemo"
+                        rows="3"
+                        placeholder="想吃的餐點、想去的原因、朋友推薦……"></textarea>
+                </div>
+
+                <button class="action-btn" type="submit">收藏這個地點　＋</button>
+            </form>
+
+            <div class="research-list" id="researchList">
+                <div class="empty">尚未收藏研究地點。</div>
+            </div>
+        </div>
+    </div>
+
+    <p class="note">
+        ※ 目前可保存網址與備註並開啟原始網站。自動讀取營業時間、
+        菜單及即時店家資訊，需要後續串接資料服務或安全後端；
+        不會把尚未取得的資訊當成真實資料。
+    </p>
+</section>
+
 <section class="section" id="itinerary">
-    <div class="section-title">
-        <h2>My Travel Itinerary</h2>
-        <p>把喜歡的景點加入每日行程，安排自己的旅行</p>
+    <div class="section-heading">
+        <div>
+            <div class="section-number">03 — MY ITINERARY</div>
+            <h2>每日旅行行程</h2>
+            <p>把喜歡的地方排進每天的旅程。</p>
+        </div>
+        <p>DAY BY DAY</p>
     </div>
 
     <div id="itineraryContainer">
-        <div class="empty">
-            搜尋景點後，將喜歡的景點加入每日行程吧！
-        </div>
+        <div class="empty">還沒有安排景點，先從推薦清單加入喜歡的地方吧。</div>
     </div>
 
-    <div class="route-box">
-        <h3>🚃 Google Maps 電車路線規劃</h3>
-        <p>
-            可以輸入出發地與目的地，查看兩個地點之間的交通方式。
-        </p>
+    <div class="route-panel">
+        <h3>電車路線規劃</h3>
+        <p>輸入出發地與目的地，使用 Google Maps 查看大眾運輸路線。</p>
 
-        <div class="form-grid" style="margin-top:15px;">
-            <div class="form-group">
+        <div class="form-grid">
+            <div class="field">
                 <label for="routeFrom">出發地</label>
-                <input id="routeFrom" type="text" placeholder="例如：東京車站">
+                <input id="routeFrom" placeholder="例如：京都車站">
             </div>
-
-            <div class="form-group">
+            <div class="field">
                 <label for="routeTo">目的地</label>
-                <input id="routeTo" type="text" placeholder="例如：淺草寺">
+                <input id="routeTo" placeholder="例如：清水寺">
             </div>
         </div>
 
-        <button class="primary-btn" onclick="openTransitRoute()">
-            查看 Google Maps 電車路線 →
+        <button class="action-btn" onclick="openTransitRoute()">
+            查看 Google Maps 電車路線　→
         </button>
     </div>
 </section>
 
 <section class="section" id="favorites">
-    <div class="section-title">
-        <h2>My Favorites</h2>
-        <p>收藏想去的景點，為旅行留下清單</p>
+    <div class="section-heading">
+        <div>
+            <div class="section-number">04 — MY COLLECTION</div>
+            <h2>旅行收藏</h2>
+            <p>把每個想去的地方留在這裡。</p>
+        </div>
+        <p>MY LITTLE COLLECTION</p>
     </div>
 
     <div id="favoriteContainer">
@@ -498,181 +846,146 @@ footer {
 </section>
 
 <footer>
-    © 2026 Tabi Note · Make Your Own Japan Story
+    <strong>Tabi Note</strong>
+    <p>小さな旅も、大切な思い出に。</p>
+    <p>Make your own Japan story.</p>
 </footer>
 
 <script>
 const places = [
     {
-        name: "上野公園",
-        region: "東京",
-        seasons: ["春季", "秋季"],
-        description: "欣賞櫻花、散步與感受東京的自然風景。",
-        time: "09:00",
-        duration: "約 2 小時",
-        icon: "🌸"
+        name:"上野公園", region:"東京",
+        seasons:["春季","秋季"], icon:"🌸",
+        description:"漫步公園，欣賞櫻花與東京的城市綠意。",
+        time:"09:00", duration:"約 2 小時"
     },
     {
-        name: "淺草寺",
-        region: "東京",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "東京代表性寺院，周邊有傳統商店街。",
-        time: "10:00",
-        duration: "約 1.5 小時",
-        icon: "🏮"
+        name:"淺草寺", region:"東京",
+        seasons:["春季","夏季","秋季","冬季"], icon:"⛩️",
+        description:"走訪東京代表性寺院與傳統商店街。",
+        time:"09:00", duration:"約 1.5 小時"
     },
     {
-        name: "東京晴空塔",
-        region: "東京",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "從高處欣賞東京城市景色。",
-        time: "16:00",
-        duration: "約 2 小時",
-        icon: "🗼"
+        name:"東京晴空塔", region:"東京",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🗼",
+        description:"從高處欣賞東京城市風景。",
+        time:"16:00", duration:"約 2 小時"
     },
     {
-        name: "大阪城公園",
-        region: "大阪",
-        seasons: ["春季", "秋季"],
-        description: "欣賞大阪城與周圍公園景色。",
-        time: "09:30",
-        duration: "約 2 小時",
-        icon: "🏯"
+        name:"隅田川", region:"東京",
+        seasons:["春季","夏季"], icon:"🌸",
+        description:"春天賞櫻，夏季可留意河岸煙火活動。",
+        time:"17:00", duration:"約 1.5 小時"
     },
     {
-        name: "道頓堀",
-        region: "大阪",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "熱鬧的美食與購物街區。",
-        time: "17:00",
-        duration: "約 2 小時",
-        icon: "🍜"
+        name:"大阪城公園", region:"大阪",
+        seasons:["春季","秋季"], icon:"🏯",
+        description:"欣賞大阪城與周圍公園風景。",
+        time:"09:30", duration:"約 2 小時"
     },
     {
-        name: "海遊館",
-        region: "大阪",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "大型水族館，適合安排半日行程。",
-        time: "10:00",
-        duration: "約 2.5 小時",
-        icon: "🐠"
+        name:"道頓堀", region:"大阪",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🍜",
+        description:"熱鬧美食街區，適合安排晚餐與逛街。",
+        time:"17:00", duration:"約 2 小時"
     },
     {
-        name: "伏見稻荷大社",
-        region: "京都",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "著名的千本鳥居與山間參道。",
-        time: "08:00",
-        duration: "約 2 小時",
-        icon: "⛩️"
+        name:"海遊館", region:"大阪",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🐠",
+        description:"欣賞大型水槽與各種海洋生物。",
+        time:"10:00", duration:"約 2.5 小時"
     },
     {
-        name: "嵐山竹林",
-        region: "京都",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "漫步竹林小徑，感受京都自然風景。",
-        time: "09:00",
-        duration: "約 1.5 小時",
-        icon: "🎋"
+        name:"伏見稻荷大社", region:"京都",
+        seasons:["春季","夏季","秋季","冬季"], icon:"⛩️",
+        description:"穿過經典的千本鳥居，感受京都氛圍。",
+        time:"08:00", duration:"約 2 小時"
     },
     {
-        name: "清水寺",
-        region: "京都",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "京都經典寺院與周邊古街。",
-        time: "10:00",
-        duration: "約 2 小時",
-        icon: "🍁"
+        name:"嵐山竹林", region:"京都",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🎋",
+        description:"漫步竹林小徑，欣賞四季自然景色。",
+        time:"08:30", duration:"約 1.5 小時"
     },
     {
-        name: "小樽運河",
-        region: "北海道",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "沿著運河散步，欣賞港口城市風景。",
-        time: "15:00",
-        duration: "約 1.5 小時",
-        icon: "❄️"
+        name:"清水寺", region:"京都",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🍁",
+        description:"欣賞寺院建築與京都古街風景。",
+        time:"09:00", duration:"約 2 小時"
     },
     {
-        name: "富良野花田",
-        region: "北海道",
-        seasons: ["夏季"],
-        description: "夏季欣賞色彩繽紛的花田。",
-        time: "10:00",
-        duration: "約 2 小時",
-        icon: "🌷"
+        name:"小樽運河", region:"北海道",
+        seasons:["春季","夏季","秋季","冬季"], icon:"❄️",
+        description:"沿著運河散步，感受港口城市的氣氛。",
+        time:"15:00", duration:"約 1.5 小時"
     },
     {
-        name: "札幌大通公園",
-        region: "北海道",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "札幌市中心的城市公園。",
-        time: "14:00",
-        duration: "約 1 小時",
-        icon: "🌳"
+        name:"富良野花田", region:"北海道",
+        seasons:["夏季"], icon:"🌷",
+        description:"夏季欣賞薰衣草與繽紛花田。",
+        time:"10:00", duration:"約 2 小時"
     },
     {
-        name: "美麗海水族館",
-        region: "沖繩",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "欣賞沖繩海洋生物與大型水槽。",
-        time: "10:00",
-        duration: "約 2.5 小時",
-        icon: "🐬"
+        name:"札幌大通公園", region:"北海道",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🌲",
+        description:"札幌市中心的城市公園與季節活動場地。",
+        time:"14:00", duration:"約 1 小時"
     },
     {
-        name: "古宇利島",
-        region: "沖繩",
-        seasons: ["春季", "夏季", "秋季"],
-        description: "欣賞海景、沙灘與跨海大橋。",
-        time: "11:00",
-        duration: "約 2 小時",
-        icon: "🏝️"
+        name:"美麗海水族館", region:"沖繩",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🐬",
+        description:"認識沖繩海洋生態與大型水槽。",
+        time:"10:00", duration:"約 2.5 小時"
     },
     {
-        name: "首里城公園",
-        region: "沖繩",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "認識琉球歷史與文化。",
-        time: "09:30",
-        duration: "約 1.5 小時",
-        icon: "🏯"
+        name:"古宇利島", region:"沖繩",
+        seasons:["春季","夏季","秋季"], icon:"🏝️",
+        description:"欣賞海景、沙灘與跨海大橋。",
+        time:"11:00", duration:"約 2 小時"
     },
     {
-        name: "太宰府天滿宮",
-        region: "福岡",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "福岡著名神社與參道商店街。",
-        time: "09:00",
-        duration: "約 2 小時",
-        icon: "⛩️"
+        name:"首里城公園", region:"沖繩",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🏯",
+        description:"認識琉球歷史與文化。",
+        time:"09:30", duration:"約 1.5 小時"
     },
     {
-        name: "大濠公園",
-        region: "福岡",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "適合散步、休息與欣賞湖景。",
-        time: "14:00",
-        duration: "約 1.5 小時",
-        icon: "🌿"
+        name:"太宰府天滿宮", region:"福岡",
+        seasons:["春季","夏季","秋季","冬季"], icon:"⛩️",
+        description:"走訪神社與參道商店街。",
+        time:"09:00", duration:"約 2 小時"
     },
     {
-        name: "門司港懷舊區",
-        region: "福岡",
-        seasons: ["春季", "夏季", "秋季", "冬季"],
-        description: "欣賞復古建築與港口風景。",
-        time: "13:00",
-        duration: "約 2 小時",
-        icon: "🚢"
+        name:"大濠公園", region:"福岡",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🌿",
+        description:"適合散步、休息與欣賞湖景。",
+        time:"14:00", duration:"約 1.5 小時"
+    },
+    {
+        name:"門司港懷舊區", region:"福岡",
+        seasons:["春季","夏季","秋季","冬季"], icon:"🚢",
+        description:"欣賞復古建築與港口風景。",
+        time:"13:00", duration:"約 2 小時"
     }
 ];
 
 let favorites = JSON.parse(localStorage.getItem("tabiFavorites") || "[]");
 let itinerary = JSON.parse(localStorage.getItem("tabiItinerary") || "{}");
+let research = JSON.parse(localStorage.getItem("tabiResearch") || "[]");
 
-const searchForm = document.getElementById("searchForm");
+function mapUrl(name) {
+    return "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(name + " 日本");
+}
 
-searchForm.addEventListener("submit", function(event) {
+function safeText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;",
+        '"':"&quot;", "'":"&#039;"
+    })[char]);
+}
+
+document.getElementById("searchForm").addEventListener("submit", event => {
     event.preventDefault();
 
     const region = document.getElementById("region").value;
@@ -680,89 +993,65 @@ searchForm.addEventListener("submit", function(event) {
     const start = document.getElementById("startDate").value;
     const end = document.getElementById("endDate").value;
 
-    if (!region || !season || !start || !end) {
-        alert("請完整選擇旅行地區、季節及日期！");
-        return;
-    }
-
     if (end < start) {
-        alert("結束日期不能早於出發日期！");
+        alert("結束日期不能早於出發日期。");
         return;
     }
 
     const matched = places.filter(place =>
-        place.region === region &&
-        place.seasons.includes(season)
+        place.region === region && place.seasons.includes(season)
     );
 
     document.getElementById("recommendations").hidden = false;
-
     document.getElementById("resultDescription").textContent =
-        `${region}｜${season}｜${start} 至 ${end}`;
+        region + "｜" + season + "｜" + start + " 至 " + end;
 
     const container = document.getElementById("placeCards");
     container.innerHTML = "";
 
-    if (matched.length === 0) {
-        container.innerHTML =
-            '<div class="empty">目前沒有符合條件的景點推薦。</div>';
+    if (!matched.length) {
+        container.innerHTML = '<div class="empty">目前沒有符合條件的推薦景點。</div>';
         return;
     }
 
     matched.forEach(place => {
-        const mapUrl =
-            "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(place.name + " 日本");
-
         const card = document.createElement("article");
         card.className = "place-card";
 
         card.innerHTML = `
-            <div class="place-image">${place.icon}</div>
-            <div class="place-content">
-                <h4>${place.name}</h4>
-                <p>${place.description}</p>
-
-                <div class="place-info">
-                    🕒 建議參觀時間：${place.time}<br>
-                    ⏳ 建議停留時間：${place.duration}
+            <div class="place-visual">
+                <small>${safeText(place.region)}</small>
+                ${place.icon}
+            </div>
+            <div class="place-body">
+                <h4>${safeText(place.name)}</h4>
+                <p>${safeText(place.description)}</p>
+                <div class="place-meta">
+                    建議參觀時間：${place.time}<br>
+                    建議停留時間：${place.duration}
                 </div>
-
                 <div class="place-links">
-                    <a href="${mapUrl}" target="_blank" rel="noopener">
-                        📍 Google Maps 景點位置
+                    <a href="${mapUrl(place.name)}" target="_blank" rel="noopener">
+                        查看 Google Maps 位置 ↗
                     </a>
                 </div>
-
-                <label>
-                    <select class="day-select">
-                        <option value="第 1 天">第 1 天</option>
-                        <option value="第 2 天">第 2 天</option>
-                        <option value="第 3 天">第 3 天</option>
-                        <option value="第 4 天">第 4 天</option>
-                        <option value="第 5 天">第 5 天</option>
-                        <option value="第 6 天">第 6 天</option>
-                        <option value="第 7 天">第 7 天</option>
-                    </select>
-                </label>
-
-                <br>
-                <button class="save-btn" type="button">
-                    ＋ 加入每日行程
-                </button>
-                <button class="save-btn favorite-button" type="button">
-                    ♡ 收藏景點
-                </button>
+                <div class="place-actions">
+                    <button class="add-day">加入每日行程 ＋</button>
+                    <button class="add-fav">收藏 ♡</button>
+                </div>
+                <select class="day-select" aria-label="選擇行程日">
+                    ${Array.from({length:14},(_,i) =>
+                        `<option>第 ${i+1} 天</option>`
+                    ).join("")}
+                </select>
             </div>
         `;
 
-        const daySelect = card.querySelector(".day-select");
-
-        card.querySelector(".save-btn").addEventListener("click", () => {
-            addToItinerary(place, daySelect.value);
+        card.querySelector(".add-day").addEventListener("click", () => {
+            addToItinerary(place, card.querySelector(".day-select").value);
         });
 
-        card.querySelector(".favorite-button").addEventListener("click", () => {
+        card.querySelector(".add-fav").addEventListener("click", () => {
             addFavorite(place);
         });
 
@@ -771,70 +1060,54 @@ searchForm.addEventListener("submit", function(event) {
 });
 
 function addToItinerary(place, day) {
-    if (!itinerary[day]) {
-        itinerary[day] = [];
-    }
+    if (!itinerary[day]) itinerary[day] = [];
 
     if (itinerary[day].some(item => item.name === place.name)) {
-        alert("這個景點已經加入該日行程！");
+        alert("這個景點已經在該日行程中。");
         return;
     }
 
     itinerary[day].push(place);
     localStorage.setItem("tabiItinerary", JSON.stringify(itinerary));
     renderItinerary();
-    alert("已加入 " + day + " 行程！");
 }
 
 function renderItinerary() {
     const container = document.getElementById("itineraryContainer");
     container.innerHTML = "";
 
-    const days = Object.keys(itinerary);
+    const days = Object.keys(itinerary).sort((a,b) =>
+        Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0])
+    );
 
-    if (days.length === 0) {
-        container.innerHTML =
-            '<div class="empty">目前還沒有安排景點。</div>';
+    if (!days.length) {
+        container.innerHTML = '<div class="empty">還沒有安排景點。</div>';
         return;
     }
-
-    days.sort();
 
     days.forEach(day => {
         const section = document.createElement("div");
         section.className = "itinerary-day";
+        section.innerHTML = `<h3>${safeText(day)}</h3>`;
 
-        const heading = document.createElement("h3");
-        heading.textContent = "✿ " + day;
-        section.appendChild(heading);
-
-        itinerary[day].forEach((place, index) => {
+        itinerary[day].forEach((place,index) => {
             const item = document.createElement("div");
             item.className = "itinerary-item";
 
-            const text = document.createElement("span");
-            text.textContent =
-                place.time + "｜" + place.name + "｜" + place.duration;
+            const label = document.createElement("span");
+            label.textContent = place.time + "　" + place.name +
+                "　／　" + place.duration;
 
             const remove = document.createElement("button");
             remove.textContent = "移除";
             remove.addEventListener("click", () => {
-                itinerary[day].splice(index, 1);
-
-                if (itinerary[day].length === 0) {
-                    delete itinerary[day];
-                }
-
-                localStorage.setItem(
-                    "tabiItinerary",
-                    JSON.stringify(itinerary)
-                );
-
+                itinerary[day].splice(index,1);
+                if (!itinerary[day].length) delete itinerary[day];
+                localStorage.setItem("tabiItinerary", JSON.stringify(itinerary));
                 renderItinerary();
             });
 
-            item.appendChild(text);
-            item.appendChild(remove);
+            item.append(label,remove);
             section.appendChild(item);
         });
 
@@ -844,58 +1117,140 @@ function renderItinerary() {
 
 function addFavorite(place) {
     if (favorites.some(item => item.name === place.name)) {
-        alert("這個景點已經收藏過了！");
+        alert("已經收藏過這個景點了。");
         return;
     }
 
     favorites.push(place);
     localStorage.setItem("tabiFavorites", JSON.stringify(favorites));
     renderFavorites();
-    alert("已加入收藏！");
 }
 
 function renderFavorites() {
     const container = document.getElementById("favoriteContainer");
     container.innerHTML = "";
 
-    if (favorites.length === 0) {
-        container.innerHTML =
-            '<div class="empty">目前還沒有收藏景點。</div>';
+    if (!favorites.length) {
+        container.innerHTML = '<div class="empty">目前還沒有收藏景點。</div>';
         return;
     }
 
-    favorites.forEach((place, index) => {
+    favorites.forEach((place,index) => {
         const item = document.createElement("div");
-        item.className = "favorite-card";
+        item.className = "favorite-item";
 
         const name = document.createElement("span");
-        name.textContent = place.icon + " " + place.name;
+        name.textContent = place.icon + "　" + place.name;
 
-        const map = document.createElement("a");
-        map.href =
-            "https://www.google.com/maps/search/?api=1&query=" +
-            encodeURIComponent(place.name + " 日本");
-        map.target = "_blank";
-        map.rel = "noopener";
-        map.textContent = "查看地圖";
+        const link = document.createElement("a");
+        link.href = mapUrl(place.name);
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Google Maps ↗";
 
         const remove = document.createElement("button");
-        remove.className = "save-btn";
+        remove.className = "secondary-btn";
         remove.textContent = "取消收藏";
-
         remove.addEventListener("click", () => {
-            favorites.splice(index, 1);
-            localStorage.setItem(
-                "tabiFavorites",
-                JSON.stringify(favorites)
-            );
+            favorites.splice(index,1);
+            localStorage.setItem("tabiFavorites", JSON.stringify(favorites));
             renderFavorites();
         });
 
-        item.appendChild(name);
-        item.appendChild(map);
-        item.appendChild(remove);
+        item.append(name,link,remove);
         container.appendChild(item);
+    });
+}
+
+document.getElementById("researchForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const url = document.getElementById("placeUrl").value.trim();
+    const name = document.getElementById("placeName").value.trim();
+    const memo = document.getElementById("placeMemo").value.trim();
+
+    let parsed;
+    try {
+        parsed = new URL(url);
+    } catch {
+        alert("請輸入有效網址。");
+        return;
+    }
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+        alert("目前只支援 HTTP 或 HTTPS 網址。");
+        return;
+    }
+
+    const allowed = [
+        "google.com", "maps.google.com", "goo.gl",
+        "maps.app.goo.gl"
+    ];
+
+    const isGoogleMaps = allowed.some(domain =>
+        parsed.hostname === domain || parsed.hostname.endsWith("." + domain)
+    );
+
+    const isWebsite = !isGoogleMaps;
+
+    if (isWebsite && !confirm("這個不是常見的 Google Maps 網址，確定要當作餐廳官方網站收藏嗎？")) {
+        return;
+    }
+
+    research.push({
+        name,
+        url,
+        memo,
+        type: isGoogleMaps ? "Google Maps 景點" : "餐廳／店家網站"
+    });
+
+    localStorage.setItem("tabiResearch", JSON.stringify(research));
+    document.getElementById("placeUrl").value = "";
+    document.getElementById("placeName").value = "";
+    document.getElementById("placeMemo").value = "";
+    renderResearch();
+});
+
+function renderResearch() {
+    const container = document.getElementById("researchList");
+    container.innerHTML = "";
+
+    if (!research.length) {
+        container.innerHTML = '<div class="empty">尚未收藏研究地點。</div>';
+        return;
+    }
+
+    research.forEach((item,index) => {
+        const block = document.createElement("div");
+        block.className = "research-item";
+
+        const heading = document.createElement("h4");
+        heading.textContent = item.name;
+
+        const type = document.createElement("p");
+        type.textContent = item.type;
+
+        const memo = document.createElement("p");
+        memo.textContent = item.memo || "尚未新增備註。";
+
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "開啟原始網站 ↗";
+
+        const remove = document.createElement("button");
+        remove.className = "secondary-btn";
+        remove.textContent = "刪除";
+        remove.style.marginLeft = "12px";
+        remove.addEventListener("click", () => {
+            research.splice(index,1);
+            localStorage.setItem("tabiResearch", JSON.stringify(research));
+            renderResearch();
+        });
+
+        block.append(heading,type,memo,link,remove);
+        container.appendChild(block);
     });
 }
 
@@ -904,21 +1259,21 @@ function openTransitRoute() {
     const to = document.getElementById("routeTo").value.trim();
 
     if (!from || !to) {
-        alert("請輸入出發地與目的地！");
+        alert("請輸入出發地與目的地。");
         return;
     }
 
-    const url =
-        "https://www.google.com/maps/dir/?api=1" +
+    const url = "https://www.google.com/maps/dir/?api=1" +
         "&origin=" + encodeURIComponent(from) +
         "&destination=" + encodeURIComponent(to) +
         "&travelmode=transit";
 
-    window.open(url, "_blank");
+    window.open(url,"_blank","noopener");
 }
 
 renderItinerary();
 renderFavorites();
+renderResearch();
 </script>
 
 </body>
