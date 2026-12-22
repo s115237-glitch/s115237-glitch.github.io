@@ -4,201 +4,922 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabi Note｜日本旅行規劃</title>
+<title>Tabi Note｜日本旅行手帳</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: #f7f7f2;
+    color: #39483f;
+    line-height: 1.7;
+}
+
+header {
+    background: #e5eee5;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #496653;
+}
+
+nav a {
+    color: #526b58;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #a47c58;
+}
+
+.hero {
+    padding: 75px 8%;
+    background: #edf1e9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-text {
+    max-width: 540px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.4;
+    margin-bottom: 18px;
+    color: #496653;
+}
+
+.hero p {
+    color: #748176;
+    margin-bottom: 25px;
+}
+
+.hero img {
+    width: 350px;
+    max-width: 100%;
+    border-radius: 45% 45% 15px 15px;
+    object-fit: cover;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 29px;
+    color: #496653;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #929b91;
+    font-size: 14px;
+}
+
+.planner {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    max-width: 900px;
+    margin: auto;
+    box-shadow: 0 5px 25px #dce4da70;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5dc;
+    border-radius: 9px;
+    background: #fafcf9;
+    color: #46594a;
+    font-size: 14px;
+}
+
+.primary-btn {
+    background: #78947b;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 25px;
+}
+
+.primary-btn:hover {
+    background: #58775e;
+}
+
+.results {
+    margin-top: 45px;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.results-heading h3 {
+    color: #496653;
+    font-size: 23px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.place-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px #dce4da70;
+}
+
+.place-image {
+    height: 175px;
+    background: #e6eee5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.place-content {
+    padding: 20px;
+}
+
+.place-content h4 {
+    color: #496653;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.place-content p {
+    font-size: 13px;
+    color: #899289;
+    margin-bottom: 12px;
+}
+
+.place-info {
+    font-size: 13px;
+    background: #f3f6f0;
+    border-radius: 9px;
+    padding: 10px;
+    margin-bottom: 12px;
+}
+
+.place-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.place-links a {
+    color: #64836a;
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid #9cb59e;
+}
+
+.save-btn {
+    margin-top: 15px;
+    border: 1px solid #91a993;
+    color: #64836a;
+    background: white;
+    border-radius: 20px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #edf3eb;
+}
+
+.empty {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    color: #929b91;
+    border-radius: 12px;
+}
+
+.itinerary-day {
+    background: white;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 18px;
+    border-left: 5px solid #a9bea8;
+}
+
+.itinerary-day h3 {
+    color: #58775e;
+    margin-bottom: 12px;
+}
+
+.day-select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #dce5dc;
+    margin-top: 10px;
+}
+
+.itinerary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #edf0eb;
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.itinerary-item button {
+    border: none;
+    background: #f5e9e5;
+    color: #a36e61;
+    border-radius: 15px;
+    padding: 5px 12px;
+    cursor: pointer;
+}
+
+.route-box {
+    background: #eaf0e8;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.route-box h3 {
+    color: #496653;
+    margin-bottom: 8px;
+}
+
+.route-box p {
+    color: #7d8b7e;
+    font-size: 14px;
+}
+
+.route-box a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #52775a;
+    text-decoration: none;
+    border-bottom: 1px solid #91aa93;
+}
+
+.favorite-card {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorite-card a {
+    color: #64836a;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #e5eee5;
+    color: #819083;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .form-grid,
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav a {
+        margin-left: 10px;
+    }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h1>✿ Tabi Note</h1>
-  <nav>
-    <a href="#discover">景點探索</a> |
-    <a href="#itinerary">每日行程</a> |
-    <a href="#collection">我的收藏</a>
-  </nav>
+    <div class="logo">✿ Tabi Note</div>
+    <nav>
+        <a href="#home">首頁</a>
+        <a href="#planner">景點推薦</a>
+        <a href="#itinerary">每日行程</a>
+        <a href="#favorites">我的收藏</a>
+    </nav>
 </header>
 
-<hr>
-
-<main>
-
-<section id="discover">
-  <h2>日本景點探索・發現好地方</h2>
-  <p>選擇旅遊地區、季節及日期，尋找適合你的日本旅行景點。</p>
-
-  <form>
-    <p>
-      <label for="area">旅遊地區：</label>
-      <select id="area" name="area">
-        <option>東京</option>
-        <option>大阪</option>
-        <option>京都</option>
-        <option>北海道</option>
-        <option>沖繩</option>
-        <option>福岡</option>
-      </select>
-    </p>
-
-    <p>
-      <label for="season">旅遊季節：</label>
-      <select id="season" name="season">
-        <option>春季</option>
-        <option>夏季</option>
-        <option>秋季</option>
-        <option>冬季</option>
-      </select>
-    </p>
-
-    <p>
-      <label for="startDate">出發日期：</label>
-      <input type="date" id="startDate">
-    </p>
-
-    <p>
-      <label for="endDate">結束日期：</label>
-      <input type="date" id="endDate">
-    </p>
-
-    <button type="button">查看推薦景點</button>
-  </form>
-
-  <hr>
-
-  <h3>推薦景點</h3>
-
-  <article>
-    <h4>淺草寺｜東京</h4>
-    <p>東京著名的歷史寺廟，可以感受日本傳統文化。</p>
-    <p>適合季節：春季、夏季、秋季、冬季</p>
-    <p>建議前往：上午 9:00－11:00</p>
-    <p>建議停留：約 1.5－2 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=淺草寺+東京+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
-  <article>
-    <h4>東京鐵塔｜東京</h4>
-    <p>東京代表性地標，適合欣賞城市夜景。</p>
-    <p>適合季節：全年</p>
-    <p>建議前往：傍晚 16:00－19:00</p>
-    <p>建議停留：約 1－2 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=東京鐵塔+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
-  <article>
-    <h4>伏見稻荷大社｜京都</h4>
-    <p>以連綿的朱紅色鳥居聞名，是京都經典景點。</p>
-    <p>適合季節：全年</p>
-    <p>建議前往：上午 7:00－10:00</p>
-    <p>建議停留：約 2－3 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=伏見稻荷大社+京都+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
-  <article>
-    <h4>道頓堀｜大阪</h4>
-    <p>大阪熱鬧美食與購物區，可以品嚐當地特色料理。</p>
-    <p>適合季節：全年</p>
-    <p>建議前往：晚上 17:00－21:00</p>
-    <p>建議停留：約 2－3 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=道頓堀+大阪+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
-  <article>
-    <h4>小樽運河｜北海道</h4>
-    <p>充滿懷舊氣氛的運河街景，冬季雪景很有特色。</p>
-    <p>適合季節：全年</p>
-    <p>建議前往：下午 15:00－18:00</p>
-    <p>建議停留：約 1－2 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=小樽運河+北海道+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
-  <article>
-    <h4>國際通｜沖繩</h4>
-    <p>沖繩那霸市區的購物、美食及伴手禮街道。</p>
-    <p>適合季節：全年</p>
-    <p>建議前往：下午 15:00－20:00</p>
-    <p>建議停留：約 2－3 小時</p>
-    <a href="https://www.google.com/maps/search/?api=1&query=國際通+沖繩+日本" target="_blank">Google Maps 地圖</a>
-    <p><button type="button">加入收藏</button> <button type="button">加入每日行程</button></p>
-  </article>
-
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>把日本旅行<br>寫成自己的故事。</h1>
+        <p>
+            選擇想去的地區、季節與旅行日期，
+            找到適合自己的日本景點，慢慢完成專屬旅行手帳。
+        </p>
+        <a href="#planner">
+            <button class="primary-btn">開始規劃旅行 →</button>
+        </a>
+    </div>
+    <img
+        src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85"
+        alt="日本京都街景">
 </section>
 
-<hr>
+<section class="section" id="planner">
+    <div class="section-title">
+        <h2>Find Your Japan</h2>
+        <p>選擇旅行條件，尋找適合你的日本景點</p>
+    </div>
 
-<section id="itinerary">
-  <h2>我的每日行程</h2>
-  <p>自行輸入每天想去的景點，並參考 Google Maps 調整順序。</p>
+    <div class="planner">
+        <form id="searchForm">
+            <div class="form-grid">
 
-  <h3>Day 1</h3>
-  <ol>
-    <li>景點一：________________</li>
-    <li>景點二：________________</li>
-    <li>景點三：________________</li>
-  </ol>
+                <div class="form-group">
+                    <label for="region">旅行地區</label>
+                    <select id="region" required>
+                        <option value="">請選擇地區</option>
+                        <option value="東京">東京</option>
+                        <option value="大阪">大阪</option>
+                        <option value="京都">京都</option>
+                        <option value="北海道">北海道</option>
+                        <option value="沖繩">沖繩</option>
+                        <option value="福岡">福岡</option>
+                    </select>
+                </div>
 
-  <h3>Day 2</h3>
-  <ol>
-    <li>景點一：________________</li>
-    <li>景點二：________________</li>
-    <li>景點三：________________</li>
-  </ol>
+                <div class="form-group">
+                    <label for="season">旅行季節</label>
+                    <select id="season" required>
+                        <option value="">請選擇季節</option>
+                        <option value="春季">春季（3－5月）</option>
+                        <option value="夏季">夏季（6－8月）</option>
+                        <option value="秋季">秋季（9－11月）</option>
+                        <option value="冬季">冬季（12－2月）</option>
+                    </select>
+                </div>
 
-  <h3>Day 3</h3>
-  <ol>
-    <li>景點一：________________</li>
-    <li>景點二：________________</li>
-    <li>景點三：________________</li>
-  </ol>
+                <div class="form-group">
+                    <label for="startDate">出發日期</label>
+                    <input type="date" id="startDate" required>
+                </div>
 
-  <h3>Day 4</h3>
-  <ol>
-    <li>景點一：________________</li>
-    <li>景點二：________________</li>
-    <li>景點三：________________</li>
-  </ol>
+                <div class="form-group">
+                    <label for="endDate">結束日期</label>
+                    <input type="date" id="endDate" required>
+                </div>
 
-  <h3>Day 5</h3>
-  <ol>
-    <li>景點一：________________</li>
-    <li>景點二：________________</li>
-    <li>景點三：________________</li>
-  </ol>
+            </div>
 
-  <h3>每日交通路線</h3>
-  <p>Day 1：
-    <a href="https://www.google.com/maps/dir/?api=1&origin=淺草寺&destination=東京鐵塔&travelmode=transit" target="_blank">查看電車路線</a>
-  </p>
+            <button class="primary-btn" type="submit">
+                搜尋推薦景點 →
+            </button>
+        </form>
 
-  <p>Day 2：
-    <a href="https://www.google.com/maps/dir/?api=1&origin=伏見稻荷大社&destination=清水寺&travelmode=transit" target="_blank">查看電車路線</a>
-  </p>
+        <div class="results" id="recommendations" hidden>
+            <div class="results-heading">
+                <h3>為你推薦的景點 ✿</h3>
+                <span id="resultDescription"></span>
+            </div>
 
-  <p>每日景點順序可依 Google Maps 顯示的交通時間及轉乘資訊自行調整。</p>
+            <div class="cards" id="placeCards"></div>
+        </div>
+    </div>
 </section>
 
-<hr>
+<section class="section" id="itinerary">
+    <div class="section-title">
+        <h2>My Travel Itinerary</h2>
+        <p>把喜歡的景點加入每日行程，安排自己的旅行</p>
+    </div>
 
-<section id="collection">
-  <h2>♡ 我的旅行收藏</h2>
-  <p>在這裡記錄想去的景點。</p>
+    <div id="itineraryContainer">
+        <div class="empty">
+            搜尋景點後，將喜歡的景點加入每日行程吧！
+        </div>
+    </div>
 
-  <ul>
-    <li>________________</li>
-    <li>________________</li>
-    <li>________________</li>
-  </ul>
+    <div class="route-box">
+        <h3>🚃 Google Maps 電車路線規劃</h3>
+        <p>
+            可以輸入出發地與目的地，查看兩個地點之間的交通方式。
+        </p>
+
+        <div class="form-grid" style="margin-top:15px;">
+            <div class="form-group">
+                <label for="routeFrom">出發地</label>
+                <input id="routeFrom" type="text" placeholder="例如：東京車站">
+            </div>
+
+            <div class="form-group">
+                <label for="routeTo">目的地</label>
+                <input id="routeTo" type="text" placeholder="例如：淺草寺">
+            </div>
+        </div>
+
+        <button class="primary-btn" onclick="openTransitRoute()">
+            查看 Google Maps 電車路線 →
+        </button>
+    </div>
 </section>
 
-</main>
+<section class="section" id="favorites">
+    <div class="section-title">
+        <h2>My Favorites</h2>
+        <p>收藏想去的景點，為旅行留下清單</p>
+    </div>
+
+    <div id="favoriteContainer">
+        <div class="empty">目前還沒有收藏景點。</div>
+    </div>
+</section>
 
 <footer>
-  <p>Tabi Note｜Make your own Japan journey.</p>
+    © 2026 Tabi Note · Make Your Own Japan Story
 </footer>
+
+<script>
+const places = [
+    {
+        name: "上野公園",
+        region: "東京",
+        seasons: ["春季", "秋季"],
+        description: "欣賞櫻花、散步與感受東京的自然風景。",
+        time: "09:00",
+        duration: "約 2 小時",
+        icon: "🌸"
+    },
+    {
+        name: "淺草寺",
+        region: "東京",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "東京代表性寺院，周邊有傳統商店街。",
+        time: "10:00",
+        duration: "約 1.5 小時",
+        icon: "🏮"
+    },
+    {
+        name: "東京晴空塔",
+        region: "東京",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "從高處欣賞東京城市景色。",
+        time: "16:00",
+        duration: "約 2 小時",
+        icon: "🗼"
+    },
+    {
+        name: "大阪城公園",
+        region: "大阪",
+        seasons: ["春季", "秋季"],
+        description: "欣賞大阪城與周圍公園景色。",
+        time: "09:30",
+        duration: "約 2 小時",
+        icon: "🏯"
+    },
+    {
+        name: "道頓堀",
+        region: "大阪",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "熱鬧的美食與購物街區。",
+        time: "17:00",
+        duration: "約 2 小時",
+        icon: "🍜"
+    },
+    {
+        name: "海遊館",
+        region: "大阪",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "大型水族館，適合安排半日行程。",
+        time: "10:00",
+        duration: "約 2.5 小時",
+        icon: "🐠"
+    },
+    {
+        name: "伏見稻荷大社",
+        region: "京都",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "著名的千本鳥居與山間參道。",
+        time: "08:00",
+        duration: "約 2 小時",
+        icon: "⛩️"
+    },
+    {
+        name: "嵐山竹林",
+        region: "京都",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "漫步竹林小徑，感受京都自然風景。",
+        time: "09:00",
+        duration: "約 1.5 小時",
+        icon: "🎋"
+    },
+    {
+        name: "清水寺",
+        region: "京都",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "京都經典寺院與周邊古街。",
+        time: "10:00",
+        duration: "約 2 小時",
+        icon: "🍁"
+    },
+    {
+        name: "小樽運河",
+        region: "北海道",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "沿著運河散步，欣賞港口城市風景。",
+        time: "15:00",
+        duration: "約 1.5 小時",
+        icon: "❄️"
+    },
+    {
+        name: "富良野花田",
+        region: "北海道",
+        seasons: ["夏季"],
+        description: "夏季欣賞色彩繽紛的花田。",
+        time: "10:00",
+        duration: "約 2 小時",
+        icon: "🌷"
+    },
+    {
+        name: "札幌大通公園",
+        region: "北海道",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "札幌市中心的城市公園。",
+        time: "14:00",
+        duration: "約 1 小時",
+        icon: "🌳"
+    },
+    {
+        name: "美麗海水族館",
+        region: "沖繩",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "欣賞沖繩海洋生物與大型水槽。",
+        time: "10:00",
+        duration: "約 2.5 小時",
+        icon: "🐬"
+    },
+    {
+        name: "古宇利島",
+        region: "沖繩",
+        seasons: ["春季", "夏季", "秋季"],
+        description: "欣賞海景、沙灘與跨海大橋。",
+        time: "11:00",
+        duration: "約 2 小時",
+        icon: "🏝️"
+    },
+    {
+        name: "首里城公園",
+        region: "沖繩",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "認識琉球歷史與文化。",
+        time: "09:30",
+        duration: "約 1.5 小時",
+        icon: "🏯"
+    },
+    {
+        name: "太宰府天滿宮",
+        region: "福岡",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "福岡著名神社與參道商店街。",
+        time: "09:00",
+        duration: "約 2 小時",
+        icon: "⛩️"
+    },
+    {
+        name: "大濠公園",
+        region: "福岡",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "適合散步、休息與欣賞湖景。",
+        time: "14:00",
+        duration: "約 1.5 小時",
+        icon: "🌿"
+    },
+    {
+        name: "門司港懷舊區",
+        region: "福岡",
+        seasons: ["春季", "夏季", "秋季", "冬季"],
+        description: "欣賞復古建築與港口風景。",
+        time: "13:00",
+        duration: "約 2 小時",
+        icon: "🚢"
+    }
+];
+
+let favorites = JSON.parse(localStorage.getItem("tabiFavorites") || "[]");
+let itinerary = JSON.parse(localStorage.getItem("tabiItinerary") || "{}");
+
+const searchForm = document.getElementById("searchForm");
+
+searchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const region = document.getElementById("region").value;
+    const season = document.getElementById("season").value;
+    const start = document.getElementById("startDate").value;
+    const end = document.getElementById("endDate").value;
+
+    if (!region || !season || !start || !end) {
+        alert("請完整選擇旅行地區、季節及日期！");
+        return;
+    }
+
+    if (end < start) {
+        alert("結束日期不能早於出發日期！");
+        return;
+    }
+
+    const matched = places.filter(place =>
+        place.region === region &&
+        place.seasons.includes(season)
+    );
+
+    document.getElementById("recommendations").hidden = false;
+
+    document.getElementById("resultDescription").textContent =
+        `${region}｜${season}｜${start} 至 ${end}`;
+
+    const container = document.getElementById("placeCards");
+    container.innerHTML = "";
+
+    if (matched.length === 0) {
+        container.innerHTML =
+            '<div class="empty">目前沒有符合條件的景點推薦。</div>';
+        return;
+    }
+
+    matched.forEach(place => {
+        const mapUrl =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(place.name + " 日本");
+
+        const card = document.createElement("article");
+        card.className = "place-card";
+
+        card.innerHTML = `
+            <div class="place-image">${place.icon}</div>
+            <div class="place-content">
+                <h4>${place.name}</h4>
+                <p>${place.description}</p>
+
+                <div class="place-info">
+                    🕒 建議參觀時間：${place.time}<br>
+                    ⏳ 建議停留時間：${place.duration}
+                </div>
+
+                <div class="place-links">
+                    <a href="${mapUrl}" target="_blank" rel="noopener">
+                        📍 Google Maps 景點位置
+                    </a>
+                </div>
+
+                <label>
+                    <select class="day-select">
+                        <option value="第 1 天">第 1 天</option>
+                        <option value="第 2 天">第 2 天</option>
+                        <option value="第 3 天">第 3 天</option>
+                        <option value="第 4 天">第 4 天</option>
+                        <option value="第 5 天">第 5 天</option>
+                        <option value="第 6 天">第 6 天</option>
+                        <option value="第 7 天">第 7 天</option>
+                    </select>
+                </label>
+
+                <br>
+                <button class="save-btn" type="button">
+                    ＋ 加入每日行程
+                </button>
+                <button class="save-btn favorite-button" type="button">
+                    ♡ 收藏景點
+                </button>
+            </div>
+        `;
+
+        const daySelect = card.querySelector(".day-select");
+
+        card.querySelector(".save-btn").addEventListener("click", () => {
+            addToItinerary(place, daySelect.value);
+        });
+
+        card.querySelector(".favorite-button").addEventListener("click", () => {
+            addFavorite(place);
+        });
+
+        container.appendChild(card);
+    });
+});
+
+function addToItinerary(place, day) {
+    if (!itinerary[day]) {
+        itinerary[day] = [];
+    }
+
+    if (itinerary[day].some(item => item.name === place.name)) {
+        alert("這個景點已經加入該日行程！");
+        return;
+    }
+
+    itinerary[day].push(place);
+    localStorage.setItem("tabiItinerary", JSON.stringify(itinerary));
+    renderItinerary();
+    alert("已加入 " + day + " 行程！");
+}
+
+function renderItinerary() {
+    const container = document.getElementById("itineraryContainer");
+    container.innerHTML = "";
+
+    const days = Object.keys(itinerary);
+
+    if (days.length === 0) {
+        container.innerHTML =
+            '<div class="empty">目前還沒有安排景點。</div>';
+        return;
+    }
+
+    days.sort();
+
+    days.forEach(day => {
+        const section = document.createElement("div");
+        section.className = "itinerary-day";
+
+        const heading = document.createElement("h3");
+        heading.textContent = "✿ " + day;
+        section.appendChild(heading);
+
+        itinerary[day].forEach((place, index) => {
+            const item = document.createElement("div");
+            item.className = "itinerary-item";
+
+            const text = document.createElement("span");
+            text.textContent =
+                place.time + "｜" + place.name + "｜" + place.duration;
+
+            const remove = document.createElement("button");
+            remove.textContent = "移除";
+            remove.addEventListener("click", () => {
+                itinerary[day].splice(index, 1);
+
+                if (itinerary[day].length === 0) {
+                    delete itinerary[day];
+                }
+
+                localStorage.setItem(
+                    "tabiItinerary",
+                    JSON.stringify(itinerary)
+                );
+
+                renderItinerary();
+            });
+
+            item.appendChild(text);
+            item.appendChild(remove);
+            section.appendChild(item);
+        });
+
+        container.appendChild(section);
+    });
+}
+
+function addFavorite(place) {
+    if (favorites.some(item => item.name === place.name)) {
+        alert("這個景點已經收藏過了！");
+        return;
+    }
+
+    favorites.push(place);
+    localStorage.setItem("tabiFavorites", JSON.stringify(favorites));
+    renderFavorites();
+    alert("已加入收藏！");
+}
+
+function renderFavorites() {
+    const container = document.getElementById("favoriteContainer");
+    container.innerHTML = "";
+
+    if (favorites.length === 0) {
+        container.innerHTML =
+            '<div class="empty">目前還沒有收藏景點。</div>';
+        return;
+    }
+
+    favorites.forEach((place, index) => {
+        const item = document.createElement("div");
+        item.className = "favorite-card";
+
+        const name = document.createElement("span");
+        name.textContent = place.icon + " " + place.name;
+
+        const map = document.createElement("a");
+        map.href =
+            "https://www.google.com/maps/search/?api=1&query=" +
+            encodeURIComponent(place.name + " 日本");
+        map.target = "_blank";
+        map.rel = "noopener";
+        map.textContent = "查看地圖";
+
+        const remove = document.createElement("button");
+        remove.className = "save-btn";
+        remove.textContent = "取消收藏";
+
+        remove.addEventListener("click", () => {
+            favorites.splice(index, 1);
+            localStorage.setItem(
+                "tabiFavorites",
+                JSON.stringify(favorites)
+            );
+            renderFavorites();
+        });
+
+        item.appendChild(name);
+        item.appendChild(map);
+        item.appendChild(remove);
+        container.appendChild(item);
+    });
+}
+
+function openTransitRoute() {
+    const from = document.getElementById("routeFrom").value.trim();
+    const to = document.getElementById("routeTo").value.trim();
+
+    if (!from || !to) {
+        alert("請輸入出發地與目的地！");
+        return;
+    }
+
+    const url =
+        "https://www.google.com/maps/dir/?api=1" +
+        "&origin=" + encodeURIComponent(from) +
+        "&destination=" + encodeURIComponent(to) +
+        "&travelmode=transit";
+
+    window.open(url, "_blank");
+}
+
+renderItinerary();
+renderFavorites();
+</script>
 
 </body>
 </html>
