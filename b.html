@@ -4,481 +4,573 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>日々手帳 | My Life Planner</title>
+<title>Little Days — 我的生活手帳</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Sans+TC:wght@400;500;600;700&family=Patrick+Hand&display=swap');
 
 :root {
-  --paper: #f5f1e8;
-  --white: #fffdf8;
-  --cream: #eee7d9;
-  --brown: #705b47;
-  --dark: #403a30;
-  --muted: #998b78;
-  --green: #9da58a;
-  --green-light: #e8ebdf;
-  --pink: #e9d5ca;
-  --yellow: #eee1bb;
-  --line: #ded5c5;
-  --shadow: 0 5px 20px rgba(80,65,45,.06);
+  --paper: #f7f3e9;
+  --card: #fffdf7;
+  --ink: #51483d;
+  --brown: #806b55;
+  --muted: #a99b88;
+  --green: #89977b;
+  --green-pale: #e8ecdf;
+  --pink: #d9b7aa;
+  --pink-pale: #f4e8e2;
+  --yellow: #e7d6a9;
+  --line: #e5ddcf;
+  --shadow: 0 8px 25px rgba(83,68,48,.07);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
+  color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif;
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(160,145,120,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(160,145,120,.07) 1px, transparent 1px);
-  background-size: 25px 25px;
-  color: var(--dark);
-  font-family: 'Noto Sans TC', sans-serif;
-  font-size: 14px;
-  line-height: 1.8;
+    linear-gradient(rgba(151,135,108,.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(151,135,108,.075) 1px, transparent 1px);
+  background-size: 22px 22px;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+input, select, textarea { accent-color: var(--green); }
+
+.layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0,1fr);
+  min-height: 100vh;
 }
 
-button, input, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+/* SIDEBAR */
 
 .sidebar {
-  width: 245px;
-  position: fixed;
-  left: 0;
+  background: #eae3d5;
+  border-right: 1px solid #d9cebc;
+  padding: 27px 19px;
+  position: sticky;
   top: 0;
-  bottom: 0;
-  background: #eae4d7;
-  border-right: 1px solid var(--line);
-  padding: 30px 20px;
+  height: 100vh;
   overflow-y: auto;
-  z-index: 5;
 }
 
-.brand {
+.logo {
   text-align: center;
-  padding: 15px 0 28px;
-  border-bottom: 1px dashed #b9aa96;
+  padding: 14px 5px 25px;
+  border-bottom: 1px dashed #bcae98;
 }
 
-.brand h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 30px;
-  letter-spacing: 2px;
-  margin: 5px 0;
+.logo-mark {
+  font-size: 25px;
+  color: var(--green);
+}
+
+.logo h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 8px 0;
   color: var(--brown);
 }
 
-.brand p {
-  font-size: 10px;
+.logo p {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
   letter-spacing: 3px;
   color: var(--muted);
   margin: 0;
 }
 
-.brand .japanese {
-  font-size: 17px;
-  letter-spacing: 5px;
-  margin-bottom: 8px;
-}
-
-.nav-title {
-  font-size: 10px;
+.nav-label {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
   letter-spacing: 2px;
-  color: var(--muted);
-  margin: 25px 10px 10px;
+  color: #a18f77;
+  margin: 27px 10px 9px;
 }
 
-.nav-link {
+.nav a {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 11px 13px;
+  padding: 10px 12px;
   margin: 4px 0;
   border-radius: 9px;
-  color: #716451;
+  font-size: 13px;
+  color: #756653;
   transition: .2s;
 }
 
-.nav-link:hover {
-  background: var(--white);
-  color: var(--brown);
+.nav a:hover {
+  background: rgba(255,253,247,.8);
+  transform: translateX(3px);
 }
 
-.nav-link .symbol {
+.nav-icon {
+  width: 24px;
+  text-align: center;
   font-size: 17px;
-  width: 23px;
-  text-align: center;
 }
 
-.sidebar-note {
+.sidebar-bottom {
   margin-top: 35px;
-  padding: 15px;
-  background: #f5eee1;
-  border: 1px dashed #c5b69e;
-  border-radius: 10px;
+  padding: 16px 12px;
   text-align: center;
-  color: var(--muted);
+  background: #f6f0e5;
+  border: 1px dashed #c9bba5;
+  border-radius: 10px;
+  color: #978773;
   font-size: 11px;
+  line-height: 2;
 }
 
-.sidebar-note strong {
+.sidebar-bottom strong {
   display: block;
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
   color: var(--brown);
-  font-family: 'Playfair Display', serif;
-  font-size: 16px;
-  margin-bottom: 5px;
 }
+
+/* MAIN */
 
 main {
-  margin-left: 245px;
-  padding: 35px 5%;
-  max-width: 1600px;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 30px clamp(18px,4vw,58px) 60px;
 }
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.breadcrumb {
+  gap: 15px;
+  margin-bottom: 24px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
-.top-date {
-  color: var(--brown);
-  background: var(--white);
-  padding: 8px 17px;
+.topbar-right {
+  background: var(--card);
   border: 1px solid var(--line);
+  padding: 7px 14px;
   border-radius: 30px;
-  font-size: 12px;
 }
+
+/* HERO */
 
 .hero {
-  background: var(--white);
-  border: 1px solid var(--line);
+  min-height: 270px;
+  padding: 37px 42px;
   border-radius: 16px;
-  padding: 35px 40px;
+  border: 1px solid #e4d9c8;
+  background:
+    linear-gradient(110deg, rgba(255,253,247,.97), rgba(255,253,247,.83)),
+    repeating-linear-gradient(0deg, transparent, transparent 23px, #e9dfcf 24px);
+  box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow);
-  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
 }
 
-.hero:after {
-  content: "✿";
-  position: absolute;
-  right: 45px;
-  top: 10px;
-  font-size: 110px;
-  color: #e9e2d5;
-  transform: rotate(15deg);
+.hero-content {
+  max-width: 520px;
+  position: relative;
+  z-index: 2;
 }
 
-.hero small {
-  color: var(--green);
+.hero-kicker {
+  font-family: 'Patrick Hand', cursive;
   letter-spacing: 3px;
+  color: var(--green);
+  font-size: 16px;
 }
 
 .hero h2 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(27px, 4vw, 42px);
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(34px,5vw,54px);
+  line-height: 1.13;
+  font-weight: 400;
   color: var(--brown);
-  margin: 10px 0;
+  margin: 13px 0;
 }
 
 .hero p {
-  color: var(--muted);
-  position: relative;
-  z-index: 1;
+  font-size: 13px;
+  line-height: 2;
+  color: #978773;
 }
+
+.hero-art {
+  position: absolute;
+  right: 8%;
+  bottom: -15px;
+  font-size: 150px;
+  color: #d8d9c8;
+  transform: rotate(-12deg);
+  opacity: .75;
+}
+
+.tape {
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 90px;
+  height: 22px;
+  background: rgba(218,190,159,.48);
+  transform: rotate(-4deg);
+}
+
+.stamp {
+  display: inline-block;
+  padding: 5px 12px;
+  border: 1px solid #c9bba6;
+  color: var(--brown);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  transform: rotate(-3deg);
+  margin-top: 8px;
+}
+
+/* COMMON */
 
 .section {
-  margin: 55px 0;
-  scroll-margin-top: 25px;
+  margin-top: 48px;
+  scroll-margin-top: 20px;
 }
 
-.section-heading {
+.section-head {
   display: flex;
-  align-items: end;
   justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 14px;
-  margin-bottom: 22px;
-  flex-wrap: wrap;
+  align-items: end;
+  border-bottom: 1px solid #d8cdbb;
+  padding-bottom: 13px;
+  margin-bottom: 20px;
+  gap: 12px;
 }
 
-.section-heading small {
+.section-head small {
+  display: block;
   color: var(--green);
+  font-family: 'Patrick Hand', cursive;
+  font-size: 14px;
   letter-spacing: 2px;
-  font-size: 10px;
 }
 
-.section-heading h2 {
-  font-size: 24px;
+.section-head h2 {
+  font-size: 23px;
+  font-weight: 600;
   color: var(--brown);
-  margin: 3px 0;
+  margin: 3px 0 0;
 }
 
-.section-heading span {
-  color: var(--muted);
-  font-family: 'Playfair Display', serif;
-  font-size: 12px;
-  letter-spacing: 2px;
+.section-head .english {
+  font-family: 'DM Serif Display', serif;
+  color: #b4a58f;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 .card {
-  background: var(--white);
+  background: var(--card);
   border: 1px solid var(--line);
   border-radius: 13px;
-  padding: 22px;
+  padding: 21px;
   box-shadow: var(--shadow);
   min-width: 0;
+  position: relative;
 }
 
-.card h3 {
+.card-title {
+  font-size: 14px;
   color: var(--brown);
-  font-size: 15px;
+  font-weight: 600;
   margin: 0 0 15px;
 }
 
-.grid-2 {
+.card-sub {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.two-col {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
   gap: 18px;
 }
 
-.grid-3 {
+.three-col {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 16px;
+  gap: 15px;
 }
 
-.grid-4 {
+.four-col {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 14px;
+  gap: 13px;
 }
 
-input, select, textarea {
-  width: 100%;
-  padding: 10px 12px;
-  background: #fcfaf5;
-  border: 1px solid #ded5c7;
-  border-radius: 7px;
-  color: var(--dark);
-  outline: none;
-  margin-top: 5px;
+.pill {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 10px;
 }
+
+.pill-green { background: var(--green-pale); color: #647354; }
+.pill-pink { background: var(--pink-pale); color: #9c7465; }
+.pill-yellow { background: #f4efd9; color: #947e4f; }
+.pill-brown { background: #eee7dc; color: #806b55; }
+
+.field { margin-bottom: 12px; }
+
+.field label {
+  display: block;
+  color: #93836e;
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+input[type="month"],
+input[type="number"],
+select,
+textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid #e3dbcf;
+  background: #fcfaf5;
+  border-radius: 7px;
+  padding: 10px 11px;
+  color: var(--ink);
+  font-size: 12px;
+  outline: none;
+}
+
+textarea { resize: vertical; min-height: 70px; }
 
 input:focus, select:focus, textarea:focus {
-  border-color: var(--green);
-}
-
-input[type="checkbox"] {
-  width: auto;
-  accent-color: var(--green);
-  margin-right: 8px;
-}
-
-input[type="file"] {
-  font-size: 11px;
-}
-
-label {
-  display: block;
-  color: #857763;
-  font-size: 12px;
-  margin: 12px 0 5px;
-}
-
-textarea {
-  resize: vertical;
+  border-color: #aab39a;
 }
 
 .btn {
   display: inline-block;
-  border: none;
   background: var(--brown);
   color: white;
-  padding: 9px 19px;
+  border: 0;
   border-radius: 7px;
+  padding: 10px 17px;
   font-size: 12px;
-  margin-top: 12px;
 }
 
-.btn-soft {
+.btn-light {
   display: inline-block;
-  background: var(--green-light);
-  color: #59634b;
-  padding: 8px 15px;
+  background: var(--green-pale);
+  color: #647354;
   border-radius: 7px;
+  padding: 9px 14px;
   font-size: 12px;
-  margin-top: 10px;
 }
 
-.tag {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 20px;
-  font-size: 10px;
-  margin-right: 5px;
-}
-
-.tag-green { background: var(--green-light); color: #62704f; }
-.tag-pink { background: #f4e5de; color: #986e61; }
-.tag-yellow { background: #f5eed7; color: #927b45; }
-.tag-brown { background: #eee5d8; color: #826b52; }
-
-.task-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.note-line {
+  border-bottom: 1px dashed #e2d9cb;
   padding: 11px 0;
+}
+
+/* DASHBOARD */
+
+.date-panel {
+  background: #e9ecdf;
+  border-radius: 13px;
+  padding: 20px;
+  min-height: 165px;
+  position: relative;
+  overflow: hidden;
+}
+
+.date-panel .day {
+  font-family: 'DM Serif Display', serif;
+  font-size: 54px;
+  color: #758265;
+  line-height: 1.1;
+}
+
+.date-panel .month {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 16px;
+  color: #879276;
+  letter-spacing: 2px;
+}
+
+.date-panel p {
+  color: #7c866e;
+  font-size: 11px;
+}
+
+.date-flower {
+  position: absolute;
+  right: 15px;
+  bottom: 0;
+  font-size: 65px;
+  opacity: .35;
+}
+
+.mini-task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
   border-bottom: 1px dashed var(--line);
   gap: 8px;
+  font-size: 12px;
 }
 
-.task-row:last-child {
-  border-bottom: none;
-}
+.mini-task:last-child { border-bottom: 0; }
 
-.task-row label {
+.mini-task label {
   display: flex;
   align-items: center;
-  gap: 5px;
-  margin: 0;
-  color: var(--dark);
+  gap: 7px;
 }
 
-.task-row input:checked + span {
+input[type="checkbox"] { accent-color: var(--green); }
+
+.mini-task input:checked + span {
   text-decoration: line-through;
-  color: #aaa;
-}
-
-.task-category {
-  padding: 15px;
-  border-radius: 10px;
-  background: #faf7f0;
-  border: 1px solid var(--line);
-  margin-bottom: 14px;
-}
-
-.task-category h4 {
-  margin: 0 0 8px;
-  color: var(--brown);
+  color: #b5ad9f;
 }
 
 .progress {
-  height: 8px;
+  height: 7px;
   background: #eee9df;
-  border-radius: 10px;
+  border-radius: 20px;
   overflow: hidden;
   margin: 12px 0;
 }
 
 .progress span {
   display: block;
+  width: 45%;
   height: 100%;
-  width: 40%;
   background: var(--green);
+}
+
+.quote-card {
+  background: #f4e8e2;
+  border-radius: 13px;
+  padding: 20px;
+  color: #98796d;
+  text-align: center;
+  min-height: 165px;
+}
+
+.quote-card strong {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  font-weight: 400;
+  display: block;
+  margin: 12px 0;
+}
+
+/* TODO */
+
+.category-card {
+  border: 1px solid var(--line);
   border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fffdf8;
 }
 
-.stat-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  padding: 19px;
-  border-radius: 12px;
-}
-
-.stat-card small {
-  color: var(--muted);
-}
-
-.stat-card strong {
-  display: block;
-  font-family: 'Playfair Display', serif;
+.category-title {
   color: var(--brown);
-  font-size: 25px;
-  margin-top: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
 }
 
-.calendar-tabs input {
-  display: none;
-}
-
-.calendar-tabs {
+.task {
   display: flex;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.calendar-tabs label {
-  display: inline-block;
-  padding: 8px 17px;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  cursor: pointer;
-  margin: 0;
-  color: var(--brown);
-}
-
-.calendar-tabs input:checked + label {
-  background: var(--brown);
-  color: white;
-  border-color: var(--brown);
-}
-
-.calendar-panel {
-  display: none;
-}
-
-#tab-day:checked ~ .calendar-content #view-day,
-#tab-week:checked ~ .calendar-content #view-week,
-#tab-month:checked ~ .calendar-content #view-month {
-  display: block;
-}
-
-.time-row {
-  display: grid;
-  grid-template-columns: 85px 1fr;
-  border-bottom: 1px dashed var(--line);
-  min-height: 58px;
   align-items: center;
-}
-
-.time-row time {
-  color: var(--muted);
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px dashed #e9e0d3;
+  padding: 10px 0;
   font-size: 12px;
 }
 
-.time-row input {
-  margin: 5px 0;
+.task label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
+
+/* CALENDAR */
+
+.calendar-switch input { display: none; }
+
+.calendar-switch {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.calendar-switch label {
+  cursor: pointer;
+  background: #f1ede4;
+  border: 1px solid #e2d8c9;
+  padding: 7px 16px;
+  border-radius: 20px;
+  color: #82735f;
+  font-size: 12px;
+}
+
+#day:checked ~ .calendar-switch label[for="day"],
+#week:checked ~ .calendar-switch label[for="week"],
+#month:checked ~ .calendar-switch label[for="month"] {
+  background: var(--brown);
+  color: white;
+}
+
+.calendar-view { display: none; }
+
+#day:checked ~ .calendar-views #day-view,
+#week:checked ~ .calendar-views #week-view,
+#month:checked ~ .calendar-views #month-view {
+  display: block;
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0,1fr);
+  min-height: 57px;
+  border-bottom: 1px dashed #e6ded1;
+  align-items: center;
+  gap: 10px;
+}
+
+.schedule-row time {
+  color: #a3947f;
+  font-size: 11px;
+}
+
+.schedule-row input { margin: 0; }
 
 .week-grid {
   display: grid;
@@ -487,23 +579,25 @@ textarea {
 }
 
 .week-day {
-  background: #faf7f0;
+  background: #f8f5ed;
   border: 1px solid var(--line);
-  padding: 10px 5px;
   border-radius: 8px;
-  text-align: center;
+  padding: 8px 5px;
   min-width: 0;
 }
 
 .week-day strong {
   display: block;
+  text-align: center;
+  font-size: 11px;
   color: var(--brown);
-  font-size: 12px;
+  margin-bottom: 8px;
 }
 
 .week-day textarea {
-  min-height: 110px;
-  font-size: 11px;
+  min-height: 125px;
+  font-size: 10px;
+  padding: 6px;
 }
 
 .month-grid {
@@ -513,840 +607,1021 @@ textarea {
 }
 
 .month-grid div {
-  background: #faf8f2;
-  border: 1px solid #e8e0d4;
-  min-height: 85px;
+  min-height: 78px;
   padding: 7px;
+  background: #faf8f2;
+  border: 1px solid #ebe3d7;
   border-radius: 5px;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .month-grid .weekday {
   min-height: auto;
   text-align: center;
-  background: #e9e7dc;
+  background: #eae9de;
   color: var(--brown);
-  font-weight: bold;
 }
 
-.month-grid .marked {
-  background: #f3e7de;
+.month-grid .event {
+  background: #f3e7e0;
 }
 
 .month-grid small {
   display: block;
-  color: #9a7767;
+  color: #9c7768;
   font-size: 9px;
+  margin-top: 5px;
 }
+
+/* GOALS */
 
 .goal-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 10px;
+  gap: 11px;
 }
 
 .goal {
-  min-height: 170px;
-  padding: 15px;
-  background: #f8f5ed;
-  border: 1px dashed #c7bba7;
-  border-radius: 9px;
+  min-height: 155px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px dashed #cfc1ac;
+  background: #f8f4e9;
   text-align: center;
+  position: relative;
 }
 
-.goal:nth-child(2n) {
-  background: #edf0e7;
-}
+.goal:nth-child(2),
+.goal:nth-child(4),
+.goal:nth-child(8) { background: #edf0e7; }
 
-.goal:nth-child(3n) {
-  background: #f4e9e2;
-}
+.goal:nth-child(3),
+.goal:nth-child(6) { background: #f4e9e3; }
 
-.goal-number {
-  color: var(--muted);
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
+.goal:nth-child(5) { background: #eee6d8; }
+
+.goal .number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  color: #a28e72;
+  margin-bottom: 7px;
 }
 
 .goal input[type="text"] {
   text-align: center;
-  background: rgba(255,255,255,.7);
+  background: rgba(255,255,255,.65);
+  padding: 8px 4px;
 }
 
-.goal label {
+.goal-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 12px;
+  color: #7c896d;
   margin-top: 10px;
 }
 
-.goal input[type="checkbox"]:checked + span {
-  color: #758364;
-  text-decoration: line-through;
-}
-
 .goal-center {
-  background: #e9e1d3 !important;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
-.photo-placeholder {
-  min-height: 130px;
-  background: repeating-linear-gradient(
-    45deg,
-    #f1ece2,
-    #f1ece2 8px,
-    #e9e2d6 8px,
-    #e9e2d6 9px
-  );
-  border: 1px dashed #c6b69f;
-  border-radius: 8px;
+.goal-center strong {
+  font-family: 'DM Serif Display', serif;
+  font-size: 23px;
+  color: var(--brown);
+  font-weight: 400;
+}
+
+/* BUDGET */
+
+.budget-highlight {
+  background: #e9ecdf;
+  border-radius: 11px;
+  padding: 18px;
+}
+
+.budget-highlight small {
+  color: #7f896e;
+}
+
+.budget-highlight strong {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  color: #687657;
+  font-size: 27px;
+  margin-top: 4px;
+}
+
+.expense-row {
   display: flex;
-  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 12px;
+}
+
+.expense-row strong { color: #96715f; }
+
+/* PHOTO */
+
+.photo-board {
+  background: #f0eadf;
+  border: 1px dashed #c9baa4;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+}
+
+.photo-card {
+  background: #fffdf8;
+  padding: 10px 10px 17px;
+  box-shadow: 0 5px 13px rgba(80,65,45,.1);
+  transform: rotate(-1deg);
+}
+
+.photo-card:nth-child(2) { transform: rotate(2deg); }
+.photo-card:nth-child(3) { transform: rotate(-2deg); }
+
+.photo-placeholder {
+  height: 145px;
+  display: flex;
   justify-content: center;
-  color: var(--muted);
+  align-items: center;
+  background:
+    repeating-linear-gradient(45deg,#eee8dc,#eee8dc 8px,#e7dfd1 8px,#e7dfd1 9px);
+  color: #a49580;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 16px;
   margin-bottom: 10px;
 }
 
-.expense-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 11px 0;
-  border-bottom: 1px dashed var(--line);
+.photo-card input[type="file"] {
+  font-size: 10px;
+  width: 100%;
 }
 
-.expense-item strong {
-  color: #8e6a57;
+.sticker {
+  display: inline-block;
+  font-size: 28px;
+  padding: 8px;
+  margin: 5px;
+  background: #f7eee3;
+  border-radius: 50%;
 }
 
-.special-item {
+.photo-caption {
+  font-family: 'Patrick Hand', cursive;
+  text-align: center;
+  color: #927d66;
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+/* SPECIAL DAYS */
+
+.special-row {
   display: flex;
-  gap: 15px;
   align-items: center;
+  gap: 14px;
   padding: 13px 0;
   border-bottom: 1px dashed var(--line);
 }
 
-.date-box {
-  width: 55px;
-  height: 58px;
-  background: #eee7da;
+.date-tile {
+  width: 56px;
+  min-width: 56px;
+  height: 60px;
+  background: #f0e8db;
   border-radius: 8px;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   color: var(--brown);
-  flex-shrink: 0;
 }
 
-.date-box strong {
-  font-size: 19px;
-  line-height: 1.2;
+.date-tile strong {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  line-height: 1.1;
 }
 
-.date-box small {
-  font-size: 9px;
+.date-tile small {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 11px;
 }
 
-footer {
-  text-align: center;
-  padding: 35px 10px;
-  border-top: 1px dashed #b9aa96;
-  color: var(--muted);
-  margin-top: 65px;
-}
-
-footer strong {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
+.special-info strong {
+  font-size: 12px;
   color: var(--brown);
 }
 
-@media(max-width: 950px) {
-  .sidebar {
-    width: 190px;
-    padding: 20px 12px;
-  }
-
-  main {
-    margin-left: 190px;
-    padding: 25px 3%;
-  }
-
-  .grid-4 {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
+.special-info p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 3px 0 0;
 }
 
-@media(max-width: 650px) {
+footer {
+  margin-top: 60px;
+  padding: 28px;
+  border-top: 1px dashed #c8baa4;
+  text-align: center;
+  color: #a2937e;
+  font-size: 11px;
+}
+
+footer strong {
+  display: block;
+  font-family: 'DM Serif Display', serif;
+  font-size: 25px;
+  color: var(--brown);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1050px) {
+  .layout { grid-template-columns: 205px minmax(0,1fr); }
+  .sidebar { padding: 20px 13px; }
+  .week-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .four-col { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
+@media(max-width: 700px) {
+  .layout { display: block; }
   .sidebar {
     position: relative;
-    width: 100%;
     height: auto;
     padding: 12px;
   }
-
-  .brand {
-    padding: 5px;
-  }
-
-  .nav-title,
-  .sidebar-note {
-    display: none;
-  }
-
-  .sidebar nav {
+  .logo { padding: 7px; }
+  .logo h1 { font-size: 25px; }
+  .nav-label, .sidebar-bottom { display: none; }
+  .nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 3px;
   }
-
-  .nav-link {
-    padding: 6px 9px;
-    margin: 2px;
-    font-size: 11px;
-  }
-
-  main {
-    margin-left: 0;
-    padding: 20px 14px;
-  }
-
-  .grid-2,
-  .grid-3,
-  .grid-4 {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 25px 20px;
-  }
-
-  .hero:after {
-    right: 12px;
-    font-size: 65px;
-  }
-
-  .week-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .month-grid div {
-    min-height: 55px;
-    padding: 4px;
-    font-size: 10px;
-  }
-
-  .month-grid small {
-    font-size: 8px;
-  }
-
-  .goal {
-    min-height: 140px;
-    padding: 8px;
-  }
-
-  .goal input[type="text"] {
-    font-size: 11px;
-    padding: 7px 3px;
-  }
-
-  .section-heading h2 {
-    font-size: 20px;
-  }
+  .nav a { padding: 7px 9px; font-size: 11px; }
+  .nav-icon { width: auto; }
+  main { padding: 20px 14px 40px; }
+  .hero { min-height: 230px; padding: 25px 20px; }
+  .hero-art { font-size: 90px; right: 2%; }
+  .two-col, .three-col, .four-col { grid-template-columns: 1fr; }
+  .week-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-card { max-width: 300px; width: 100%; margin: auto; }
+  .section-head h2 { font-size: 19px; }
+  .section-head .english { display: none; }
+  .goal { min-height: 125px; padding: 8px; }
+  .goal-grid { gap: 7px; }
+  .goal input[type="text"] { font-size: 10px; }
+  .month-grid div { min-height: 55px; padding: 4px; font-size: 9px; }
+  .month-grid small { font-size: 8px; }
 }
 </style>
 </head>
 
 <body>
+<div class="layout">
 
+<!-- LEFT NAVIGATION -->
 <aside class="sidebar">
-  <div class="brand">
-    <div class="japanese">日々手帳</div>
-    <h1>My Planner</h1>
-    <p>MY LITTLE UNIVERSE</p>
+  <div class="logo">
+    <div class="logo-mark">✿</div>
+    <h1>Little Days</h1>
+    <p>MY DAILY JOURNAL</p>
   </div>
 
-  <nav>
-    <p class="nav-title">MAIN MENU / 主選單</p>
-    <a class="nav-link" href="#home"><span class="symbol">⌂</span> 首頁 Overview</a>
-    <a class="nav-link" href="#todo"><span class="symbol">☑</span> 每日待辦 To-do</a>
-    <a class="nav-link" href="#calendar"><span class="symbol">▦</span> 生活日曆 Calendar</a>
+  <nav class="nav">
+    <div class="nav-label">MY LITTLE SPACE</div>
+    <a href="#home"><span class="nav-icon">⌂</span> 首頁・Overview</a>
+    <a href="#todo"><span class="nav-icon">☑</span> 每日待辦</a>
+    <a href="#calendar"><span class="nav-icon">▦</span> 生活日曆</a>
 
-    <p class="nav-title">MY LIFE / 我的生活</p>
-    <a class="nav-link" href="#goals"><span class="symbol">✿</span> 年度目標 Goals</a>
-    <a class="nav-link" href="#budget"><span class="symbol">♡</span> 生活記帳 Budget</a>
-    <a class="nav-link" href="#photo"><span class="symbol">▧</span> 照片手帳 Photo</a>
-    <a class="nav-link" href="#special"><span class="symbol">☆</span> 重要日子 Special</a>
+    <div class="nav-label">MY DAILY LIFE</div>
+    <a href="#goals"><span class="nav-icon">✿</span> 年度目標九宮格</a>
+    <a href="#budget"><span class="nav-icon">♡</span> 生活記帳本</a>
+    <a href="#photo"><span class="nav-icon">▧</span> 照片與貼紙</a>
+    <a href="#special"><span class="nav-icon">☆</span> 重要日子</a>
   </nav>
 
-  <div class="sidebar-note">
-    <strong>今日の小さな幸せ</strong>
-    每天都留一點時間給自己。
-    <p>✿ ♡ ✿</p>
+  <div class="sidebar-bottom">
+    <strong>今日のひとこと</strong>
+    不用每天都很厲害，<br>
+    只要每天都有一點進步。
+    <br>♡ ─ ✿ ─ ♡
   </div>
 </aside>
 
 <main>
 
 <div class="topbar">
-  <div class="breadcrumb">MY PLANNER / HOME</div>
-  <div class="top-date">✿ MY PERSONAL SPACE</div>
+  <span>MY LITTLE WORLD　/　PERSONAL PLANNER</span>
+  <span class="topbar-right">✿ A PLACE FOR MY DAYS</span>
 </div>
 
 <!-- HOME -->
 <section id="home">
   <div class="hero">
-    <small>WELCOME TO MY LITTLE WORLD</small>
-    <h2>Make today a lovely day.</h2>
-    <p>慢慢來也沒關係，把每個小日子過成自己喜歡的樣子。</p>
-    <span class="tag tag-green">A NEW DAY</span>
-    <span class="tag tag-pink">LITTLE MOMENTS</span>
+    <div class="tape"></div>
+    <div class="hero-content">
+      <div class="hero-kicker">WELCOME TO MY LITTLE JOURNAL</div>
+      <h2>Make your days<br>beautiful.</h2>
+      <p>把生活中的計畫、目標與小小回憶，<br>
+      都好好收藏在自己的手帳裡。</p>
+      <span class="stamp">MY HAPPY PLACE ♡</span>
+    </div>
+    <div class="hero-art">✿</div>
   </div>
 
-  <div class="section-heading">
-    <div>
-      <small>YOUR DAILY DASHBOARD</small>
-      <h2>今天的生活概覽</h2>
-    </div>
-    <span>Today's Overview</span>
-  </div>
-
-  <div class="grid-3">
-    <div class="stat-card">
-      <small>☑ 待辦事項</small>
-      <strong>03 / 08</strong>
-      <div class="progress"><span style="width:37.5%"></span></div>
-      <small>今日完成進度示意</small>
-    </div>
-    <div class="stat-card">
-      <small>♡ 本月預算</small>
-      <strong>NT$ 20,000</strong>
-      <small>記得留意日常花費</small>
-    </div>
-    <div class="stat-card">
-      <small>✿ 年度目標</small>
-      <strong>02 / 09</strong>
-      <small>一步一步實現夢想</small>
-    </div>
-  </div>
-
-  <div class="grid-2" style="margin-top:18px">
-    <div class="card">
-      <h3>☀ TODAY'S NOTE</h3>
-      <label>選擇日期</label>
-      <input type="date">
-      <label>今日心情</label>
-      <select>
-        <option>選擇今天的心情</option>
-        <option>☀ 開心</option>
-        <option>☁ 平靜</option>
-        <option>♡ 期待</option>
-        <option>☂ 疲憊</option>
-        <option>✿ 充實</option>
-      </select>
-      <label>今天想記錄的事情</label>
-      <textarea rows="4" placeholder="今天發生了什麼小事？"></textarea>
+  <div class="section">
+    <div class="section-head">
+      <div>
+        <small>01 / YOUR LITTLE DASHBOARD</small>
+        <h2>今天的生活概覽</h2>
+      </div>
+      <span class="english">TODAY OVERVIEW</span>
     </div>
 
-    <div class="card">
-      <h3>✎ TODAY'S FOCUS</h3>
-      <div class="task-row">
-        <label><input type="checkbox"><span>完成今天的重要任務</span></label>
-        <span class="tag tag-pink">重要</span>
+    <div class="three-col">
+      <div class="date-panel">
+        <div class="month">MY DAILY PAGE</div>
+        <div class="day">28</div>
+        <div class="month">DECEMBER · MONDAY</div>
+        <p>今天也要好好照顧自己。</p>
+        <div class="date-flower">✿</div>
       </div>
-      <div class="task-row">
-        <label><input type="checkbox"><span>整理工作與課業</span></label>
-        <span class="tag tag-green">一般</span>
+
+      <div class="card">
+        <div class="card-sub">TODAY'S TASKS</div>
+        <h3 class="card-title">今日待辦進度</h3>
+        <div class="mini-task">
+          <label><input type="checkbox"><span>整理今日工作</span></label>
+          <span class="pill pill-green">工作</span>
+        </div>
+        <div class="mini-task">
+          <label><input type="checkbox"><span>完成課堂作業</span></label>
+          <span class="pill pill-pink">作業</span>
+        </div>
+        <div class="mini-task">
+          <label><input type="checkbox"><span>閱讀 30 分鐘</span></label>
+          <span class="pill pill-yellow">生活</span>
+        </div>
+        <div class="progress"><span></span></div>
+        <div class="card-sub">A LITTLE PROGRESS EVERY DAY</div>
       </div>
-      <div class="task-row">
-        <label><input type="checkbox"><span>安排明天的計畫</span></label>
-        <span class="tag tag-yellow">備忘</span>
+
+      <div class="quote-card">
+        <div>✿　A LITTLE REMINDER　✿</div>
+        <strong>Enjoy the little things.</strong>
+        <p>生活不需要時時刻刻都很充實，<br>也要記得享受平凡的小事。</p>
+        ♡　☁　♡
       </div>
-      <div class="task-row">
-        <label><input type="checkbox"><span>留一點時間給自己</span></label>
-        <span class="tag tag-brown">生活</span>
+    </div>
+
+    <div class="two-col" style="margin-top:17px">
+      <div class="card">
+        <div class="card-sub">UPCOMING PLAN</div>
+        <h3 class="card-title">近期計畫・行程預覽</h3>
+        <div class="note-line">12/29　整理房間 <span class="pill pill-green">生活</span></div>
+        <div class="note-line">12/30　完成報告 <span class="pill pill-pink">截止日</span></div>
+        <div class="note-line">01/02　朋友聚餐 <span class="pill pill-yellow">約會</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-sub">MY LITTLE DIARY</div>
+        <h3 class="card-title">今日心情與日記</h3>
+        <div class="field">
+          <label>今天的心情</label>
+          <select>
+            <option>選擇今天的心情 ♡</option>
+            <option>☀ 很開心</option>
+            <option>☁ 平靜</option>
+            <option>✿ 充實</option>
+            <option>☂ 有點疲憊</option>
+            <option>♡ 期待明天</option>
+          </select>
+        </div>
+        <textarea placeholder="今天有什麼值得記錄的小事？"></textarea>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TO DO -->
+<!-- 1 TODO -->
 <section id="todo" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>01 / ORGANIZE YOUR LIFE</small>
-      <h2>每日待辦清單</h2>
+      <small>02 / ORGANIZE YOUR DAY</small>
+      <h2>每日 To-do List</h2>
     </div>
-    <span>MY TO-DO LIST</span>
+    <span class="english">MY TASK BOOK</span>
   </div>
 
-  <div class="grid-2">
+  <div class="two-col">
     <div class="card">
-      <h3>＋ 新增待辦事項</h3>
-      <label>事項名稱</label>
-      <input type="text" placeholder="今天要完成什麼？">
-      <label>選擇日期</label>
-      <input type="date">
-      <label>事項分類</label>
-      <select>
-        <option>工作事項</option>
-        <option>作業</option>
-        <option>考試</option>
-        <option>截止日</option>
-        <option>備註</option>
-        <option>其他自訂分類</option>
-      </select>
-      <label>自訂分類名稱</label>
-      <input type="text" placeholder="自行輸入分類">
-      <div class="grid-2">
-        <div>
+      <div class="card-sub">WRITE IT DOWN</div>
+      <h3 class="card-title">＋ 新增一件待辦事項</h3>
+
+      <div class="field">
+        <label>事項名稱</label>
+        <input type="text" placeholder="今天想完成什麼？">
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label>日期</label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>分類</label>
+          <select>
+            <option>工作事項</option>
+            <option>作業</option>
+            <option>考試</option>
+            <option>截止日</option>
+            <option>備註</option>
+            <option>自訂分類</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
           <label>開始時間</label>
           <input type="time">
         </div>
-        <div>
+        <div class="field">
           <label>結束時間</label>
           <input type="time">
         </div>
       </div>
-      <label>優先程度</label>
-      <select>
-        <option>一般</option>
-        <option>重要</option>
-        <option>緊急</option>
-      </select>
-      <label>備註</label>
-      <textarea rows="3" placeholder="補充事項..."></textarea>
-      <button class="btn" type="button">＋ 新增事項（靜態展示）</button>
+
+      <div class="field">
+        <label>優先程度</label>
+        <select>
+          <option>一般</option>
+          <option>重要</option>
+          <option>緊急</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>自訂分類名稱（選填）</label>
+        <input type="text" placeholder="例如：運動、閱讀、家事">
+      </div>
+
+      <div class="field">
+        <label>備註</label>
+        <textarea placeholder="補充說明..."></textarea>
+      </div>
+
+      <button class="btn" type="button">＋ ADD TASK</button>
     </div>
 
     <div class="card">
-      <h3>☑ MY TASK COLLECTION</h3>
+      <div class="card-sub">MY TASK COLLECTION</div>
+      <h3 class="card-title">我的待辦清單</h3>
 
-      <div class="task-category">
-        <h4>▣ 工作事項</h4>
-        <div class="task-row">
-          <label><input type="checkbox"><span>整理工作資料</span></label>
-          <span class="tag tag-green">一般</span>
+      <div class="category-card">
+        <div class="category-title">▣ 工作事項</div>
+        <div class="task">
+          <label><input type="checkbox">整理工作資料</label>
+          <span class="pill pill-green">一般</span>
         </div>
-        <div class="task-row">
-          <label><input type="checkbox"><span>回覆重要郵件</span></label>
-          <span class="tag tag-pink">重要</span>
-        </div>
-      </div>
-
-      <div class="task-category">
-        <h4>▤ 作業</h4>
-        <div class="task-row">
-          <label><input type="checkbox"><span>完成課堂報告</span></label>
-          <span class="tag tag-yellow">作業</span>
+        <div class="task">
+          <label><input type="checkbox">回覆重要郵件</label>
+          <span class="pill pill-pink">重要</span>
         </div>
       </div>
 
-      <div class="task-category">
-        <h4>✎ 考試</h4>
-        <div class="task-row">
-          <label><input type="checkbox"><span>複習考試範圍</span></label>
-          <span class="tag tag-pink">重要</span>
+      <div class="category-card">
+        <div class="category-title">▤ 作業</div>
+        <div class="task">
+          <label><input type="checkbox">完成課堂報告</label>
+          <span class="pill pill-yellow">作業</span>
         </div>
       </div>
 
-      <div class="task-category">
-        <h4>◷ 截止日</h4>
-        <div class="task-row">
-          <label><input type="checkbox"><span>繳交專案</span></label>
-          <span class="tag tag-pink">緊急</span>
+      <div class="category-card">
+        <div class="category-title">✎ 考試</div>
+        <div class="task">
+          <label><input type="checkbox">複習考試範圍</label>
+          <span class="pill pill-pink">重要</span>
         </div>
       </div>
 
-      <div class="task-category">
-        <h4>♡ 備註</h4>
-        <textarea rows="2" placeholder="其他想記住的事..."></textarea>
+      <div class="category-card">
+        <div class="category-title">◷ 截止日</div>
+        <div class="task">
+          <label><input type="checkbox">繳交專題作業</label>
+          <span class="pill pill-pink">緊急</span>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <div class="category-title">♡ 備註與自訂事項</div>
+        <textarea placeholder="其他想記住的事情..."></textarea>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CALENDAR -->
+<!-- 2 CALENDAR -->
 <section id="calendar" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>02 / PLAN YOUR TIME</small>
-      <h2>我的生活日曆</h2>
+      <small>03 / PLAN YOUR TIME</small>
+      <h2>生活日曆</h2>
     </div>
-    <span>MY CALENDAR</span>
+    <span class="english">MY CALENDAR</span>
   </div>
 
-  <div class="card calendar-tabs">
-    <input type="radio" name="calendar-view" id="tab-day" checked>
-    <label for="tab-day">☀ 每日</label>
+  <div class="card">
+    <div class="card-sub">DAILY · WEEKLY · MONTHLY</div>
+    <h3 class="card-title">選擇你的時間視圖</h3>
 
-    <input type="radio" name="calendar-view" id="tab-week">
-    <label for="tab-week">☁ 每週</label>
+    <input type="radio" name="calendar" id="day" checked>
+    <input type="radio" name="calendar" id="week">
+    <input type="radio" name="calendar" id="month">
 
-    <input type="radio" name="calendar-view" id="tab-month">
-    <label for="tab-month">✿ 每月</label>
+    <div class="calendar-switch">
+      <label for="day">☀ 每日</label>
+      <label for="week">☁ 每週</label>
+      <label for="month">✿ 每月</label>
+    </div>
 
-    <div class="calendar-content" style="width:100%">
-      <div class="calendar-panel" id="view-day">
-        <h3>DAILY VIEW｜每日時間表</h3>
-        <label>選擇日期</label>
-        <input type="date">
+    <div class="calendar-views">
 
-        <div class="time-row"><time>08:00</time><input type="text" placeholder="上午計畫"></div>
-        <div class="time-row"><time>09:00</time><input type="text"></div>
-        <div class="time-row"><time>10:00</time><input type="text"></div>
-        <div class="time-row"><time>11:00</time><input type="text"></div>
-        <div class="time-row"><time>12:00</time><input type="text" placeholder="午餐時間"></div>
-        <div class="time-row"><time>13:00</time><input type="text"></div>
-        <div class="time-row"><time>14:00</time><input type="text"></div>
-        <div class="time-row"><time>15:00</time><input type="text"></div>
-        <div class="time-row"><time>16:00</time><input type="text"></div>
-        <div class="time-row"><time>17:00</time><input type="text"></div>
-        <div class="time-row"><time>18:00</time><input type="text" placeholder="晚餐時間"></div>
-        <div class="time-row"><time>19:00</time><input type="text"></div>
-        <div class="time-row"><time>20:00</time><input type="text"></div>
-        <div class="time-row"><time>21:00</time><input type="text"></div>
-        <div class="time-row"><time>22:00</time><input type="text"></div>
-      </div>
-
-      <div class="calendar-panel" id="view-week">
-        <h3>WEEKLY VIEW｜每週計畫</h3>
-        <label>選擇週起始日期</label>
-        <input type="date">
-        <div class="week-grid">
-          <div class="week-day"><strong>MON 一</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>TUE 二</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>WED 三</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>THU 四</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>FRI 五</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>SAT 六</strong><textarea placeholder="計畫..."></textarea></div>
-          <div class="week-day"><strong>SUN 日</strong><textarea placeholder="計畫..."></textarea></div>
+      <div class="calendar-view" id="day-view">
+        <h3 class="card-title">DAILY SCHEDULE / 每日時間表</h3>
+        <div class="field">
+          <label>選擇日期</label>
+          <input type="date">
         </div>
-        <label>本週重點</label>
-        <textarea rows="3" placeholder="這週最重要的事情..."></textarea>
+        <div class="schedule-row"><time>08:00</time><input type="text" placeholder="早晨計畫"></div>
+        <div class="schedule-row"><time>09:00</time><input type="text"></div>
+        <div class="schedule-row"><time>10:00</time><input type="text"></div>
+        <div class="schedule-row"><time>11:00</time><input type="text"></div>
+        <div class="schedule-row"><time>12:00</time><input type="text" placeholder="午餐時間"></div>
+        <div class="schedule-row"><time>13:00</time><input type="text"></div>
+        <div class="schedule-row"><time>14:00</time><input type="text"></div>
+        <div class="schedule-row"><time>15:00</time><input type="text"></div>
+        <div class="schedule-row"><time>16:00</time><input type="text"></div>
+        <div class="schedule-row"><time>17:00</time><input type="text"></div>
+        <div class="schedule-row"><time>18:00</time><input type="text" placeholder="晚餐時間"></div>
+        <div class="schedule-row"><time>19:00</time><input type="text"></div>
+        <div class="schedule-row"><time>20:00</time><input type="text"></div>
+        <div class="schedule-row"><time>21:00</time><input type="text"></div>
+        <div class="schedule-row"><time>22:00</time><input type="text"></div>
       </div>
 
-      <div class="calendar-panel" id="view-month">
-        <h3>MONTHLY VIEW｜每月日曆</h3>
-        <label>選擇月份</label>
-        <input type="month">
+      <div class="calendar-view" id="week-view">
+        <h3 class="card-title">WEEKLY PLANNER / 每週計畫</h3>
+        <div class="field">
+          <label>本週起始日期</label>
+          <input type="date">
+        </div>
+        <div class="week-grid">
+          <div class="week-day"><strong>MON 一</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>TUE 二</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>WED 三</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>THU 四</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>FRI 五</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>SAT 六</strong><textarea placeholder="今日計畫"></textarea></div>
+          <div class="week-day"><strong>SUN 日</strong><textarea placeholder="今日計畫"></textarea></div>
+        </div>
+        <div class="field" style="margin-top:15px">
+          <label>本週重點</label>
+          <textarea placeholder="這週最重要的三件事..."></textarea>
+        </div>
+      </div>
+
+      <div class="calendar-view" id="month-view">
+        <h3 class="card-title">MONTHLY PLANNER / 每月日曆</h3>
+        <div class="field">
+          <label>選擇月份</label>
+          <input type="month">
+        </div>
         <div class="month-grid">
           <div class="weekday">SUN</div><div class="weekday">MON</div>
           <div class="weekday">TUE</div><div class="weekday">WED</div>
           <div class="weekday">THU</div><div class="weekday">FRI</div>
           <div class="weekday">SAT</div>
-
           <div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div>
-          <div>8</div><div>9</div><div class="marked">10<small>✿ 計畫</small></div><div>11</div><div>12</div><div>13</div><div>14</div>
+          <div>8</div><div>9</div><div class="event">10<small>✿ 重要事項</small></div><div>11</div><div>12</div><div>13</div><div>14</div>
           <div>15</div><div>16</div><div>17</div><div>18</div><div>19</div><div>20</div><div>21</div>
           <div>22</div><div>23</div><div>24</div><div>25</div><div>26</div><div>27</div><div>28</div>
           <div>29</div><div>30</div><div>31</div>
         </div>
-        <label>本月備忘</label>
-        <textarea rows="3" placeholder="本月的重要計畫..."></textarea>
+        <div class="field" style="margin-top:15px">
+          <label>本月備忘</label>
+          <textarea placeholder="這個月想完成的事情..."></textarea>
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
-<!-- GOALS -->
+<!-- 3 GOALS -->
 <section id="goals" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>03 / DREAM BIG</small>
+      <small>04 / DREAMS INTO PLANS</small>
       <h2>年度目標九宮格</h2>
     </div>
-    <span>MY YEARLY GOALS</span>
+    <span class="english">MY YEARLY GOALS</span>
   </div>
 
   <div class="card">
-    <div class="grid-2">
-      <div>
-        <label>今年的年份</label>
+    <div class="two-col">
+      <div class="field">
+        <label>年度</label>
         <input type="number" placeholder="2027">
       </div>
-      <div>
+      <div class="field">
         <label>今年的主題</label>
-        <input type="text" placeholder="成為更好的自己">
+        <input type="text" placeholder="成為更喜歡的自己">
       </div>
     </div>
 
-    <p style="text-align:center;color:#998b78">NINE LITTLE DREAMS · ONE BIG YEAR</p>
+    <p class="card-sub" style="text-align:center;margin:18px 0">
+      NINE DREAMS · NINE LITTLE PROMISES
+    </p>
 
     <div class="goal-grid">
       <div class="goal">
-        <div class="goal-number">01 ✿</div>
-        <input type="text" placeholder="目標一">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">01 ✿</div>
+        <input type="text" placeholder="年度目標一">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">02 ✿</div>
-        <input type="text" placeholder="目標二">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">02 ✿</div>
+        <input type="text" placeholder="年度目標二">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">03 ✿</div>
-        <input type="text" placeholder="目標三">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">03 ✿</div>
+        <input type="text" placeholder="年度目標三">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">04 ✿</div>
-        <input type="text" placeholder="目標四">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">04 ✿</div>
+        <input type="text" placeholder="年度目標四">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal goal-center">
-        <h3>MY YEAR</h3>
+        <strong>MY YEAR</strong>
         <p>Believe in yourself.</p>
-        <p>♡ ♡ ♡</p>
+        <div style="font-size:23px;color:#a18b6d">♡ ✿ ♡</div>
       </div>
       <div class="goal">
-        <div class="goal-number">05 ✿</div>
-        <input type="text" placeholder="目標五">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">05 ✿</div>
+        <input type="text" placeholder="年度目標五">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">06 ✿</div>
-        <input type="text" placeholder="目標六">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">06 ✿</div>
+        <input type="text" placeholder="年度目標六">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">07 ✿</div>
-        <input type="text" placeholder="目標七">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">07 ✿</div>
+        <input type="text" placeholder="年度目標七">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
       <div class="goal">
-        <div class="goal-number">08 ✿</div>
-        <input type="text" placeholder="目標八">
-        <label><input type="checkbox"><span>DONE</span></label>
+        <div class="number">08 ✿</div>
+        <input type="text" placeholder="年度目標八">
+        <label class="goal-check"><input type="checkbox"> DONE</label>
       </div>
     </div>
 
-    <div class="goal" style="margin-top:10px">
-      <div class="goal-number">09 ✿</div>
-      <input type="text" placeholder="目標九">
-      <label><input type="checkbox"><span>DONE</span></label>
+    <div class="goal" style="margin-top:11px;min-height:115px">
+      <div class="number">09 ✿</div>
+      <input type="text" placeholder="年度目標九">
+      <label class="goal-check"><input type="checkbox"> DONE</label>
     </div>
 
-    <p style="text-align:center;color:#998b78;margin-top:20px">
-      ✿ 一個一個完成，讓今年變得不一樣。✿
-    </p>
-    <label>年度回顧</label>
-    <textarea rows="4" placeholder="今年最值得驕傲的事情..."></textarea>
+    <div class="field" style="margin-top:20px">
+      <label>年度回顧・給年底的自己</label>
+      <textarea rows="4" placeholder="今年完成了什麼？有什麼想感謝自己的事？"></textarea>
+    </div>
   </div>
 </section>
 
-<!-- BUDGET -->
+<!-- 4 BUDGET -->
 <section id="budget" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>04 / TAKE CARE OF YOUR MONEY</small>
+      <small>05 / TAKE CARE OF YOUR MONEY</small>
       <h2>生活記帳本</h2>
     </div>
-    <span>MY EXPENSE NOTEBOOK</span>
+    <span class="english">MY EXPENSE BOOK</span>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <h3>✎ NEW TRANSACTION</h3>
-      <label>日期</label>
-      <input type="date">
-      <label>收支類型</label>
-      <select><option>支出</option><option>收入</option></select>
-      <label>金額 NT$</label>
-      <input type="number" placeholder="0">
-      <label>消費分類</label>
-      <select>
-        <option>飲食</option><option>交通</option><option>購物</option>
-        <option>娛樂</option><option>生活用品</option><option>學習</option>
-        <option>住宿</option><option>其他</option>
-      </select>
-      <label>項目名稱</label>
-      <input type="text" placeholder="今天買了什麼？">
-      <label>備註</label>
-      <textarea rows="3" placeholder="補充說明..."></textarea>
-      <button class="btn" type="button">＋ 新增紀錄（靜態展示）</button>
+  <div class="three-col">
+    <div class="budget-highlight">
+      <small>MONTHLY BUDGET / 每月預算</small>
+      <strong>NT$ 20,000</strong>
     </div>
-
-    <div class="card">
-      <h3>♡ MONTHLY BUDGET</h3>
-      <label>選擇月份</label>
-      <input type="month">
-      <label>每月預算</label>
-      <input type="number" placeholder="20000">
-      <label>本月收入</label>
-      <input type="number" placeholder="0">
-      <label>本月支出</label>
-      <input type="number" placeholder="0">
-      <label>儲蓄目標</label>
-      <input type="number" placeholder="5000">
-      <hr style="border:0;border-top:1px dashed #ded5c5;margin:20px 0">
-      <p>每一筆小小的儲蓄，都是未來的禮物。</p>
-      <span class="tag tag-green">SAVE LITTLE BY LITTLE</span>
+    <div class="budget-highlight" style="background:#f4e8e2">
+      <small>MONTHLY EXPENSE / 本月支出</small>
+      <strong style="color:#a07869">NT$ 8,500</strong>
+    </div>
+    <div class="budget-highlight" style="background:#f3edda">
+      <small>REMAINING / 剩餘預算</small>
+      <strong style="color:#9b8554">NT$ 11,500</strong>
     </div>
   </div>
 
-  <div class="grid-3" style="margin-top:18px">
+  <div class="two-col" style="margin-top:17px">
     <div class="card">
-      <h3>☀ DAILY EXPENSE</h3>
-      <textarea rows="5" placeholder="每日消費紀錄..."></textarea>
+      <div class="card-sub">NEW EXPENSE</div>
+      <h3 class="card-title">＋ 新增收支紀錄</h3>
+
+      <div class="field">
+        <label>日期</label>
+        <input type="date">
+      </div>
+      <div class="field">
+        <label>收支類型</label>
+        <select><option>支出</option><option>收入</option></select>
+      </div>
+      <div class="field">
+        <label>金額 NT$</label>
+        <input type="number" placeholder="輸入金額">
+      </div>
+      <div class="field">
+        <label>消費分類</label>
+        <select>
+          <option>飲食</option><option>交通</option>
+          <option>購物</option><option>娛樂</option>
+          <option>生活用品</option><option>學習</option>
+          <option>住宿</option><option>其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>項目名稱</label>
+        <input type="text" placeholder="今天買了什麼？">
+      </div>
+      <div class="field">
+        <label>備註</label>
+        <textarea placeholder="記錄一下這筆花費..."></textarea>
+      </div>
+      <button class="btn" type="button">＋ ADD EXPENSE</button>
     </div>
+
     <div class="card">
-      <h3>☁ WEEKLY EXPENSE</h3>
-      <textarea rows="5" placeholder="每週消費紀錄..."></textarea>
+      <div class="card-sub">MONTHLY MONEY PLAN</div>
+      <h3 class="card-title">每月預算設定</h3>
+
+      <div class="field">
+        <label>選擇月份</label>
+        <input type="month">
+      </div>
+      <div class="field">
+        <label>每月預算 NT$</label>
+        <input type="number" placeholder="20000">
+      </div>
+      <div class="field">
+        <label>收入 NT$</label>
+        <input type="number" placeholder="0">
+      </div>
+      <div class="field">
+        <label>儲蓄目標 NT$</label>
+        <input type="number" placeholder="5000">
+      </div>
+      <div class="field">
+        <label>本月記帳備註</label>
+        <textarea rows="4" placeholder="這個月想控制的花費..."></textarea>
+      </div>
+      <span class="pill pill-green">SAVE A LITTLE EVERY DAY</span>
     </div>
-    <div class="card">
-      <h3>✿ MONTHLY EXPENSE</h3>
-      <textarea rows="5" placeholder="每月消費紀錄..."></textarea>
-    </div>
+  </div>
+
+  <div class="card" style="margin-top:17px">
+    <div class="card-sub">MY TRANSACTION HISTORY</div>
+    <h3 class="card-title">近期收支紀錄</h3>
+    <div class="expense-row"><span>12/26　午餐</span><strong>- NT$ 120</strong></div>
+    <div class="expense-row"><span>12/25　交通</span><strong>- NT$ 80</strong></div>
+    <div class="expense-row"><span>12/24　生活用品</span><strong>- NT$ 350</strong></div>
+    <div class="expense-row"><span>12/23　薪資收入</span><strong style="color:#758665">+ NT$ 5,000</strong></div>
   </div>
 </section>
 
-<!-- PHOTO -->
+<!-- 5 PHOTO -->
 <section id="photo" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>05 / COLLECT YOUR MEMORIES</small>
-      <h2>照片與貼紙收藏</h2>
+      <small>06 / KEEP YOUR MEMORIES</small>
+      <h2>照片與貼紙手帳</h2>
     </div>
-    <span>MY PHOTO DIARY</span>
+    <span class="english">MY MEMORY ALBUM</span>
   </div>
 
   <div class="card">
-    <h3>♡ ADD YOUR MEMORY</h3>
-    <label>選擇照片</label>
-    <input type="file" accept="image/*" multiple>
-    <label>照片日期</label>
-    <input type="date">
-    <label>照片分類</label>
-    <select>
-      <option>日常生活</option>
-      <option>旅行</option>
-      <option>朋友</option>
-      <option>家人</option>
-      <option>美食</option>
-      <option>其他</option>
-    </select>
-    <label>照片故事</label>
-    <textarea rows="3" placeholder="為這個瞬間留下文字..."></textarea>
-  </div>
+    <div class="card-sub">COLLECT LITTLE MOMENTS</div>
+    <h3 class="card-title">把喜歡的照片放進手帳裡</h3>
 
-  <h3 style="color:#705b47;margin:25px 0 15px">✿ MY MEMORY COLLECTION</h3>
-
-  <div class="grid-3">
-    <div class="card">
-      <div class="photo-placeholder">♡ PHOTO 01</div>
-      <input type="file" accept="image/*">
-      <input type="text" placeholder="照片名稱">
-    </div>
-    <div class="card">
-      <div class="photo-placeholder">♡ PHOTO 02</div>
-      <input type="file" accept="image/*">
-      <input type="text" placeholder="照片名稱">
-    </div>
-    <div class="card">
-      <div class="photo-placeholder">♡ PHOTO 03</div>
-      <input type="file" accept="image/*">
-      <input type="text" placeholder="照片名稱">
+    <div class="two-col">
+      <div>
+        <div class="field">
+          <label>選擇照片</label>
+          <input type="file" accept="image/*" multiple>
+        </div>
+        <div class="field">
+          <label>照片日期</label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>照片分類</label>
+          <select>
+            <option>日常生活</option><option>旅行</option>
+            <option>朋友</option><option>家人</option>
+            <option>美食</option><option>其他</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="field">
+          <label>照片標題</label>
+          <input type="text" placeholder="為照片取個名字">
+        </div>
+        <div class="field">
+          <label>照片故事</label>
+          <textarea rows="5" placeholder="記錄這個瞬間的故事..."></textarea>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:18px">
-    <h3>✂ STICKER STYLE</h3>
-    <select>
-      <option>拍立得風格</option>
-      <option>復古底片</option>
-      <option>日系生活</option>
-      <option>手帳拼貼</option>
-      <option>可愛貼紙</option>
-    </select>
-    <p style="color:#998b78;font-size:12px">
-      照片收藏區提供版面展示與檔案選取欄位。
-      真正的照片去背、裁切與貼紙移動需要 JavaScript 或圖片處理工具。
-    </p>
+  <div class="photo-board" style="margin-top:17px">
+    <div class="card-sub">MY LITTLE PHOTO WALL</div>
+    <h3 class="card-title">♡ 我的回憶收藏</h3>
+
+    <div class="photo-grid">
+      <div class="photo-card">
+        <div class="photo-placeholder">PHOTO 01</div>
+        <input type="file" accept="image/*">
+        <div class="photo-caption">A lovely day</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-placeholder">PHOTO 02</div>
+        <input type="file" accept="image/*">
+        <div class="photo-caption">Sweet memories</div>
+      </div>
+      <div class="photo-card">
+        <div class="photo-placeholder">PHOTO 03</div>
+        <input type="file" accept="image/*">
+        <div class="photo-caption">Little moments</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:17px">
+    <div class="card-sub">STICKER COLLECTION</div>
+    <h3 class="card-title">✂ 手帳裝飾貼紙</h3>
+    <p style="font-size:12px;color:#9b8d79">選擇喜歡的裝飾元素，作為你的手帳風格參考。</p>
+    <div>
+      <span class="sticker">🌷</span>
+      <span class="sticker">☁️</span>
+      <span class="sticker">🍮</span>
+      <span class="sticker">🎀</span>
+      <span class="sticker">🌿</span>
+      <span class="sticker">☕</span>
+      <span class="sticker">🐈</span>
+      <span class="sticker">🍓</span>
+      <span class="sticker">✿</span>
+    </div>
+    <div class="field" style="margin-top:15px">
+      <label>想把照片貼在哪一天？</label>
+      <input type="date">
+    </div>
+    <textarea placeholder="這張照片想搭配什麼文字？"></textarea>
   </div>
 </section>
 
-<!-- SPECIAL DAYS -->
+<!-- 6 SPECIAL DAYS -->
 <section id="special" class="section">
-  <div class="section-heading">
+  <div class="section-head">
     <div>
-      <small>06 / REMEMBER THIS DAY</small>
-      <h2>重要的日子</h2>
+      <small>07 / DON'T FORGET THE IMPORTANT DAYS</small>
+      <h2>生日與重要紀念日</h2>
     </div>
-    <span>SPECIAL DAYS</span>
+    <span class="english">SPECIAL MOMENTS</span>
   </div>
 
-  <div class="grid-2">
+  <div class="two-col">
     <div class="card">
-      <h3>♡ ADD A SPECIAL DAY</h3>
-      <label>事件名稱</label>
-      <input type="text" placeholder="例如：媽媽生日">
-      <label>日期</label>
-      <input type="date">
-      <label>事件類型</label>
-      <select>
-        <option>生日</option>
-        <option>紀念日</option>
-        <option>重要約會</option>
-        <option>節日</option>
-        <option>其他</option>
-      </select>
-      <label>重複方式</label>
-      <select>
-        <option>不重複</option>
-        <option>每年</option>
-      </select>
-      <label>提醒備註</label>
-      <textarea rows="3" placeholder="記得準備什麼..."></textarea>
+      <div class="card-sub">SAVE A SPECIAL DATE</div>
+      <h3 class="card-title">＋ 新增重要日子</h3>
+
+      <div class="field">
+        <label>事件名稱</label>
+        <input type="text" placeholder="例如：媽媽生日">
+      </div>
+      <div class="field">
+        <label>日期</label>
+        <input type="date">
+      </div>
+      <div class="field">
+        <label>事件類型</label>
+        <select>
+          <option>生日</option>
+          <option>紀念日</option>
+          <option>重要約會</option>
+          <option>節日</option>
+          <option>其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>重複方式</label>
+        <select>
+          <option>不重複</option>
+          <option>每年</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>提醒設定</label>
+        <select>
+          <option>提前三天</option>
+          <option>提前一天</option>
+          <option>當天</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>備註</label>
+        <textarea placeholder="要準備的禮物、行程或提醒..."></textarea>
+      </div>
+      <button class="btn" type="button">＋ SAVE DATE</button>
     </div>
 
     <div class="card">
-      <h3>✿ UPCOMING SPECIAL DAYS</h3>
+      <div class="card-sub">NEVER FORGET</div>
+      <h3 class="card-title">我的重要日子</h3>
 
-      <div class="special-item">
-        <div class="date-box"><strong>12</strong><small>DEC</small></div>
-        <div>
-          <strong>♡ 重要生日</strong>
-          <div><small>記得準備生日禮物</small></div>
+      <div class="special-row">
+        <div class="date-tile"><strong>12</strong><small>DEC</small></div>
+        <div class="special-info">
+          <strong>♡ 家人的生日</strong>
+          <p>記得準備生日禮物</p>
+          <span class="pill pill-pink">生日</span>
         </div>
       </div>
 
-      <div class="special-item">
-        <div class="date-box"><strong>18</strong><small>JAN</small></div>
-        <div>
-          <strong>♡ 紀念日</strong>
-          <div><small>一起度過特別的一天</small></div>
+      <div class="special-row">
+        <div class="date-tile"><strong>18</strong><small>JAN</small></div>
+        <div class="special-info">
+          <strong>✿ 重要紀念日</strong>
+          <p>安排一場特別的約會</p>
+          <span class="pill pill-green">紀念日</span>
         </div>
       </div>
 
-      <div class="special-item">
-        <div class="date-box"><strong>25</strong><small>MAR</small></div>
-        <div>
-          <strong>✿ 特別約會</strong>
-          <div><small>安排一場小旅行</small></div>
+      <div class="special-row">
+        <div class="date-tile"><strong>25</strong><small>MAR</small></div>
+        <div class="special-info">
+          <strong>♡ 好友生日</strong>
+          <p>準備卡片與小禮物</p>
+          <span class="pill pill-yellow">生日</span>
         </div>
       </div>
 
-      <p style="color:#998b78;font-size:11px">
-        提醒設定：希望在重要日期前三天提醒。
-        此區為靜態展示，尚未啟用自動通知。
-      </p>
+      <div style="background:#f4e9e2;border-radius:9px;padding:14px;margin-top:18px">
+        <strong style="font-size:12px;color:#956f61">✉ REMINDER NOTE</strong>
+        <p style="font-size:11px;color:#987e70;margin-bottom:0">
+          希望在重要日期前三天收到提醒，別忘了為重要的人與日子預留時間。
+        </p>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <strong>日々手帳</strong>
-  <p>MY LITTLE LIFE PLANNER</p>
+  <strong>Little Days ✿</strong>
+  MY DAILY JOURNAL · MY LITTLE UNIVERSE
   <p>今日もお疲れ様。今天也辛苦了。</p>
-  <p>✿ ───────────── ✿</p>
+  ♡ ───────── ✿ ───────── ♡
+  <p>Made with love, for my everyday.</p>
   <a href="#home">↑ BACK TO TOP</a>
-  <p>MADE WITH LOVE ♡</p>
 </footer>
 
 </main>
+</div>
 </body>
 </html>
