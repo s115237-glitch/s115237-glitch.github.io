@@ -1,360 +1,536 @@
-
+```html
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabi Note｜日本旅行手帖</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
-
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#f5f1e8;
- color:#403e35;
- font-family:"Noto Serif TC",serif;
-}
-a{color:inherit;text-decoration:none}
-header{
- padding:22px 8%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #d8d0c2;
-}
-.logo{font-family:"DM Serif Display";font-size:27px;color:#455747}
-nav{display:flex;gap:25px;font-size:13px}
-nav a:hover{color:#96745b}
-.hero{
- min-height:450px;
- padding:90px 10%;
- background:linear-gradient(90deg,rgba(35,40,31,.65),rgba(35,40,31,.1)),
- url("https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1600") center/cover;
- color:#fff;
- display:flex;
- flex-direction:column;
- justify-content:center;
-}
-.hero small{letter-spacing:4px}
-.hero h1{font-size:clamp(38px,6vw,70px);font-weight:500;margin:20px 0}
-.hero p{line-height:2;font-size:15px}
-.section{padding:75px 9%}
-.section-title{margin-bottom:35px}
-.section-title small{color:#96745b;letter-spacing:3px}
-.section-title h2{font-size:32px;font-weight:500;margin:10px 0}
-.intro{line-height:2;color:#777}
-.region-nav{
- display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 50px
-}
-.region-nav a{
- border:1px solid #b9b09f;
- padding:10px 22px;
- font-size:13px;
- transition:.2s;
-}
-.region-nav a:hover{background:#455747;color:white}
-.region{margin-bottom:80px;scroll-margin-top:30px}
-.region-heading{
- display:flex;align-items:center;gap:18px;
- border-bottom:1px solid #c9c0b1;padding-bottom:15px;
- margin-bottom:25px;
-}
-.region-heading h3{font-size:27px;font-weight:500;margin:0}
-.region-heading span{font-family:"DM Serif Display";font-size:17px;color:#96745b}
-.cards{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- gap:25px;
-}
-.card{
- background:#fffdf8;
- border:1px solid #e4ded3;
- padding-bottom:20px;
-}
-.card img{width:100%;height:190px;object-fit:cover;display:block}
-.card-content{padding:17px 18px}
-.card small{color:#96745b;letter-spacing:1px}
-.card h4{font-size:18px;font-weight:500;margin:9px 0}
-.card p{font-size:13px;line-height:1.9;color:#777;min-height:50px}
-.meta{
- font-size:12px;color:#777;
- border-top:1px solid #e8e2d8;
- padding-top:12px;margin-top:14px;line-height:2
-}
-.map{
- display:inline-block;margin-top:12px;
- font-size:12px;color:#455747;
- border-bottom:1px solid #455747;padding-bottom:3px
-}
-.season{
- background:#e9e5da;padding:55px 9%;
-}
-.season-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:25px
-}
-.season-card{background:#f8f5ed;padding:22px}
-.season-card h3{font-weight:500;color:#455747}
-.season-card p{font-size:13px;line-height:2;color:#777}
-footer{
- background:#455747;color:#f5f1e8;
- padding:40px 9%;text-align:center;
- font-size:12px;line-height:2
-}
-@media(max-width:850px){
- .cards{grid-template-columns:repeat(2,1fr)}
- .season-grid{grid-template-columns:repeat(2,1fr)}
- header{padding:18px 5%}
- nav{gap:12px}
-}
-@media(max-width:550px){
- nav{display:none}
- .section{padding:50px 6%}
- .cards{grid-template-columns:1fr}
- .season-grid{grid-template-columns:1fr 1fr}
- .hero{padding:70px 8%}
-}
-</style>
+<title>My Life Planner｜我的生活手帳</title>
 </head>
 
 <body>
 
 <header>
- <a class="logo" href="#">Tabi Note.</a>
- <nav>
-  <a href="#destinations">推薦景點</a>
-  <a href="#seasons">四季旅行</a>
-  <a href="#research">景點研究</a>
- </nav>
+  <h1>MY LIFE PLANNER</h1>
+  <p>私の暮らし手帳</p>
+  <p>── A LITTLE PLAN FOR A BETTER DAY ──</p>
+
+  <nav>
+    <a href="#todo">每日待辦</a> |
+    <a href="#calendar">生活日曆</a> |
+    <a href="#goals">年度目標</a> |
+    <a href="#budget">生活記帳</a> |
+    <a href="#stickers">照片貼紙</a> |
+    <a href="#special">重要日子</a>
+  </nav>
 </header>
 
-<section class="hero">
- <small>YOUR JAPAN TRAVEL JOURNAL</small>
- <h1>把旅行，寫成一頁風景。</h1>
- <p>收藏想去的地方，慢慢走進日本的四季。<br>
-   從城市街角到山海風景，開始你的日本旅行手帖。</p>
+<hr>
+
+<main>
+
+<!-- 今日首頁 -->
+
+<section id="home">
+  <h2>今日生活｜TODAY</h2>
+  <p>今天也好好生活吧。</p>
+
+  <p>今日日期：
+    <input type="date">
+  </p>
+
+  <p>今日心情：
+    <select>
+      <option>選擇今天的心情</option>
+      <option>開心</option>
+      <option>平靜</option>
+      <option>疲憊</option>
+      <option>期待</option>
+      <option>有點煩躁</option>
+    </select>
+  </p>
+
+  <p>今天想完成的事情：</p>
+  <textarea rows="3" cols="35"
+    placeholder="寫下今天最想完成的事情..."></textarea>
+
+  <h3>今日完成進度</h3>
+  <progress value="0" max="10"></progress>
+  <p>每天一點點，慢慢累積。</p>
 </section>
 
-<section class="section" id="destinations">
- <div class="section-title">
-  <small>DISCOVER JAPAN</small>
-  <h2>尋找下一站目的地</h2>
-  <p class="intro">挑選你想去的地區，探索值得收藏的日本景點。</p>
- </div>
+<hr>
 
- <div class="region-nav">
-  <a href="#tokyo">東京 Tokyo</a>
-  <a href="#osaka">大阪 Osaka</a>
-  <a href="#kyoto">京都 Kyoto</a>
-  <a href="#hokkaido">北海道 Hokkaido</a>
-  <a href="#okinawa">沖繩 Okinawa</a>
-  <a href="#fukuoka">福岡 Fukuoka</a>
- </div>
+<!-- 01 每日待辦 -->
 
- <!-- 東京 -->
- <section class="region" id="tokyo">
-  <div class="region-heading"><h3>東京</h3><span>TOKYO</span></div>
-  <div class="cards">
+<section id="todo">
+  <h2>01. 每日待辦清單</h2>
+  <p>MY DAILY TO-DO LIST</p>
+  <p>把腦袋裡的事情，一件一件整理下來。</p>
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=700" alt="淺草寺">
-    <div class="card-content"><small>文化・歷史</small><h4>淺草寺</h4>
-    <p>東京最具代表性的古老寺院，可以逛仲見世通商店街。</p>
-    <div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Sensoji+Tokyo" target="_blank">Google Maps →</a></div>
-   </article>
+  <label>選擇日期：</label>
+  <input type="date">
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700" alt="東京晴空塔">
-    <div class="card-content"><small>城市・展望</small><h4>東京晴空塔</h4>
-    <p>從高處欣賞東京城市景色，周邊也有購物與美食。</p>
-    <div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Skytree" target="_blank">Google Maps →</a></div>
-   </article>
+  <h3>新增待辦事項</h3>
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700" alt="上野公園">
-    <div class="card-content"><small>自然・公園</small><h4>上野公園</h4>
-    <p>春天可以欣賞櫻花，也有博物館與美術館。</p>
-    <div class="meta">建議停留：2～3 小時<br>推薦季節：春季、秋季</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Ueno+Park+Tokyo" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>事項名稱：</p>
+  <input type="text" placeholder="今天要完成什麼？">
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?w=700" alt="明治神宮">
-    <div class="card-content"><small>文化・神社</small><h4>明治神宮</h4>
-    <p>藏身於城市森林中的神社，適合散步感受寧靜氛圍。</p>
-    <div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Meiji+Jingu" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>事項分類：</p>
+  <select>
+    <option>工作事項</option>
+    <option>作業</option>
+    <option>考試</option>
+    <option>截止日</option>
+    <option>備註</option>
+    <option>自訂分類</option>
+  </select>
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=700" alt="澀谷">
-    <div class="card-content"><small>購物・街區</small><h4>澀谷十字路口</h4>
-    <p>感受東京繁忙的城市節奏，也能逛街與尋找特色店舖。</p>
-    <div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Shibuya+Scramble+Crossing" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>自訂分類：</p>
+  <input type="text" placeholder="輸入自己的分類">
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="東京鐵塔">
-    <div class="card-content"><small>城市・夜景</small><h4>東京鐵塔</h4>
-    <p>經典東京地標，夜晚點燈後特別適合欣賞城市夜景。</p>
-    <div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Tower" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>開始時間：</p>
+  <input type="time">
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=700" alt="新宿御苑">
-    <div class="card-content"><small>自然・庭園</small><h4>新宿御苑</h4>
-    <p>遠離繁忙街區的城市綠洲，春季櫻花與秋季楓葉都很迷人。</p>
-    <div class="meta">建議停留：1.5～2 小時<br>推薦季節：春季、秋季</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Shinjuku+Gyoen" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>結束時間：</p>
+  <input type="time">
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?w=700" alt="秋葉原">
-    <div class="card-content"><small>購物・文化</small><h4>秋葉原</h4>
-    <p>動漫、電玩、模型與電器愛好者不能錯過的街區。</p>
-    <div class="meta">建議停留：2～4 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Akihabara+Tokyo" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>優先程度：</p>
+  <select>
+    <option>一般</option>
+    <option>重要</option>
+    <option>緊急</option>
+  </select>
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1513407030348-c983a97b98d8?w=700" alt="代代木公園">
-    <div class="card-content"><small>自然・公園</small><h4>代代木公園</h4>
-    <p>適合野餐、散步與欣賞季節植物的城市公園。</p>
-    <div class="meta">建議停留：1～2 小時<br>推薦季節：春季、秋季</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Yoyogi+Park+Tokyo" target="_blank">Google Maps →</a></div>
-   </article>
+  <p>備註：</p>
+  <textarea rows="3" cols="35"
+    placeholder="補充事項..."></textarea>
 
-   <article class="card">
-    <img src="https://images.unsplash.com/photo-1532236395709-7d70320fec2d?w=700" alt="台場">
-    <div class="card-content"><small>海景・購物</small><h4>台場海濱公園</h4>
-    <p>欣賞東京灣海景與彩虹大橋，也有大型購物設施。</p>
-    <div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div>
-    <a class="map" href="https://www.google.com/maps/search/?api=1&query=Odaiba+Marine+Park" target="_blank">Google Maps →</a></div>
-   </article>
+  <h3>我的待辦清單</h3>
 
-  </div>
- </section>
+  <h4>工作事項</h4>
+  <p><input type="checkbox"> 工作事項範例</p>
 
- <!-- 大阪 -->
- <section class="region" id="osaka">
-  <div class="region-heading"><h3>大阪</h3><span>OSAKA</span></div>
-  <div class="cards">
-   <article class="card"><img src="https://images.unsplash.com/photo-1590559899731-a382839e5549?w=700" alt="大阪城"><div class="card-content"><small>文化・歷史</small><h4>大阪城公園</h4><p>大阪代表性地標，可以欣賞城堡與四季景色。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Osaka+Castle" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?w=700" alt="道頓堀"><div class="card-content"><small>美食・街區</small><h4>道頓堀</h4><p>大阪美食集中地，可以尋找章魚燒、大阪燒與特色店家。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Dotonbori+Osaka" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=700" alt="海遊館"><div class="card-content"><small>水族館・親子</small><h4>大阪海遊館</h4><p>大型水族館，可以近距離觀察各種海洋生物。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Osaka+Aquarium+Kaiyukan" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=700" alt="心齋橋"><div class="card-content"><small>購物・街區</small><h4>心齋橋筋商店街</h4><p>藥妝、服飾、伴手禮與各種美食都能在這裡找到。</p><div class="meta">建議停留：2～4 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shinsaibashi+Osaka" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1578469645742-46cae010e5d4?w=700" alt="通天閣"><div class="card-content"><small>城市・展望</small><h4>通天閣與新世界</h4><p>充滿復古氣氛的街區，能品嚐大阪在地串炸。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tsutenkaku+Tower" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700" alt="梅田"><div class="card-content"><small>購物・展望</small><h4>梅田藍天大廈</h4><p>從空中庭園展望台欣賞大阪城市景色。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Umeda+Sky+Building" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="天王寺"><div class="card-content"><small>城市・公園</small><h4>天王寺公園</h4><p>綠意與城市景觀交織，周邊還有美術館與動物園。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tennoji+Park+Osaka" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="住吉大社"><div class="card-content"><small>文化・神社</small><h4>住吉大社</h4><p>歷史悠久的神社，可以欣賞特色的紅色太鼓橋。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Sumiyoshi+Taisha" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="萬博紀念公園"><div class="card-content"><small>自然・公園</small><h4>萬博紀念公園</h4><p>以太陽之塔聞名，適合散步與欣賞季節花卉。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Expo+70+Commemorative+Park" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=700" alt="環球影城"><div class="card-content"><small>主題樂園</small><h4>日本環球影城</h4><p>電影主題遊樂設施與特色園區，是熱門旅遊目的地。</p><div class="meta">建議停留：一整天<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Universal+Studios+Japan" target="_blank">Google Maps →</a></div></article>
-  </div>
- </section>
+  <h4>作業</h4>
+  <p><input type="checkbox"> 完成課堂作業</p>
 
- <!-- 京都 -->
- <section class="region" id="kyoto">
-  <div class="region-heading"><h3>京都</h3><span>KYOTO</span></div>
-  <div class="cards">
-   <article class="card"><img src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=700" alt="伏見稻荷"><div class="card-content"><small>文化・神社</small><h4>伏見稻荷大社</h4><p>以綿延山道的千本鳥居聞名，是京都經典景點。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Fushimi+Inari+Taisha" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="清水寺"><div class="card-content"><small>文化・寺院</small><h4>清水寺</h4><p>從清水舞台欣賞京都景色，附近也有許多古色古香的街道。</p><div class="meta">建議停留：2 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kiyomizu+dera" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="嵐山"><div class="card-content"><small>自然・景觀</small><h4>嵐山竹林小徑</h4><p>漫步在高聳竹林之間，感受京都特有的自然氛圍。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Arashiyama+Bamboo+Forest" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="金閣寺"><div class="card-content"><small>文化・寺院</small><h4>金閣寺</h4><p>金色建築倒映在池水之中，是京都著名的代表景觀。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kinkakuji+Kyoto" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="祇園"><div class="card-content"><small>街區・文化</small><h4>祇園花見小路</h4><p>充滿傳統建築與京都風情的街區，適合慢慢散步。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Gion+Hanamikoji" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="二條城"><div class="card-content"><small>文化・歷史</small><h4>二條城</h4><p>了解日本歷史與幕府文化的重要城跡。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：春季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nijo+Castle+Kyoto" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=700" alt="貴船神社"><div class="card-content"><small>自然・神社</small><h4>貴船神社</h4><p>位於山林中的神社，夏季清涼，冬季雪景也很有氣氛。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：夏季、冬季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kifune+Shrine+Kyoto" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?w=700" alt="平安神宮"><div class="card-content"><small>文化・神社</small><h4>平安神宮</h4><p>以鮮明的朱紅色建築與寬闊庭園聞名。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：春季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Heian+Jingu" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="錦市場"><div class="card-content"><small>美食・市場</small><h4>錦市場</h4><p>京都在地美食與特色食材聚集地，可以邊走邊品嚐。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="東寺"><div class="card-content"><small>文化・寺院</small><h4>東寺</h4><p>以五重塔聞名的古老寺院，周邊充滿歷史氛圍。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Toji+Temple+Kyoto" target="_blank">Google Maps →</a></div></article>
-  </div>
- </section>
+  <h4>考試</h4>
+  <p><input type="checkbox"> 準備考試</p>
 
- <!-- 北海道 -->
- <section class="region" id="hokkaido">
-  <div class="region-heading"><h3>北海道</h3><span>HOKKAIDO</span></div>
-  <div class="cards">
-   <article class="card"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=700" alt="小樽運河"><div class="card-content"><small>城市・景觀</small><h4>小樽運河</h4><p>復古倉庫與運河景色交織，夜晚點燈後格外浪漫。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：冬季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Otaru+Canal" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="富良野花田"><div class="card-content"><small>自然・花田</small><h4>富良野花田</h4><p>夏季欣賞大片薰衣草與繽紛花海。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：夏季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Farm+Tomita+Furano" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="大通公園"><div class="card-content"><small>自然・城市</small><h4>札幌大通公園</h4><p>札幌市中心的綠地，冬季雪祭期間特別熱鬧。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：冬季、夏季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Odori+Park+Sapporo" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="美瑛青池"><div class="card-content"><small>自然・湖泊</small><h4>美瑛青池</h4><p>夢幻的藍色池水與枯木形成獨特景觀。</p><div class="meta">建議停留：1 小時<br>推薦季節：夏季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shirogane+Blue+Pond+Biei" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=700" alt="函館山"><div class="card-content"><small>夜景・展望</small><h4>函館山展望台</h4><p>欣賞函館市區與海灣交織的經典夜景。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Mount+Hakodate+Observatory" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="登別地獄谷"><div class="card-content"><small>自然・溫泉</small><h4>登別地獄谷</h4><p>觀賞火山地形與溫泉蒸氣，感受北海道自然力量。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Noboribetsu+Jigokudani" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=700" alt="旭山動物園"><div class="card-content"><small>動物・親子</small><h4>旭山動物園</h4><p>以特色動物展示方式聞名的北海道人氣動物園。</p><div class="meta">建議停留：2～4 小時<br>推薦季節：全年，依園區開放時間</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Asahiyama+Zoo" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?w=700" alt="摩周湖"><div class="card-content"><small>自然・湖泊</small><h4>摩周湖</h4><p>以清澈湖水與神秘霧氣聞名的火山湖。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：夏季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Lake+Mashu+Hokkaido" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="支笏湖"><div class="card-content"><small>自然・湖泊</small><h4>支笏湖</h4><p>湖水清澈，適合欣賞湖畔景色與戶外活動。</p><div class="meta">建議停留：2 小時<br>推薦季節：夏季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Lake+Shikotsu" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?w=700" alt="白色戀人公園"><div class="card-content"><small>甜點・體驗</small><h4>白色戀人公園</h4><p>欣賞甜點主題建築，也能體驗北海道巧克力文化。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shiroi+Koibito+Park" target="_blank">Google Maps →</a></div></article>
-  </div>
- </section>
+  <h4>截止日</h4>
+  <p><input type="checkbox"> 專案繳交期限</p>
 
- <!-- 沖繩 -->
- <section class="region" id="okinawa">
-  <div class="region-heading"><h3>沖繩</h3><span>OKINAWA</span></div>
-  <div class="cards">
-   <article class="card"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700" alt="美麗海水族館"><div class="card-content"><small>水族館・海洋</small><h4>沖繩美麗海水族館</h4><p>欣賞大型水槽中的鯨鯊與各種海洋生物。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Okinawa+Churaumi+Aquarium" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="古宇利島"><div class="card-content"><small>海島・自然</small><h4>古宇利島</h4><p>以清澈海水與跨海大橋景色聞名。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：夏季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kouri+Island+Okinawa" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700" alt="萬座毛"><div class="card-content"><small>自然・海景</small><h4>萬座毛</h4><p>著名海岸岩壁與遼闊海景，是沖繩經典觀景地。</p><div class="meta">建議停留：1 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Manzamo+Okinawa" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700" alt="美國村"><div class="card-content"><small>購物・街區</small><h4>美國村</h4><p>充滿美式風格的購物與餐飲區域，適合傍晚散步。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=American+Village+Okinawa" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="瀨長島"><div class="card-content"><small>海景・購物</small><h4>瀨長島 Umikaji Terrace</h4><p>白色建築與海景相伴，可以享受咖啡與夕陽。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Senagajima+Umikaji+Terrace" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="首里城"><div class="card-content"><small>文化・歷史</small><h4>首里城公園</h4><p>認識琉球王國歷史與沖繩傳統文化。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Shurijo+Castle+Park" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700" alt="殘波岬"><div class="card-content"><small>自然・海岸</small><h4>殘波岬</h4><p>欣賞壯觀海岸線與燈塔，適合看夕陽。</p><div class="meta">建議停留：1 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Zanpa+Cape+Okinawa" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=700" alt="波上宮"><div class="card-content"><small>文化・神社</small><h4>波上宮</h4><p>位於海岸懸崖上的神社，是沖繩特色文化景點。</p><div class="meta">建議停留：1 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Naminoue+Shrine" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=700" alt="備瀨福木林道"><div class="card-content"><small>自然・散步</small><h4>備瀨福木林道</h4><p>走在綠意盎然的福木林間，感受沖繩悠閒生活。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Bise+Fukugi+Tree+Road" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700" alt="知念岬"><div class="card-content"><small>自然・海景</small><h4>知念岬公園</h4><p>眺望太平洋的開闊景點，適合欣賞海天一色。</p><div class="meta">建議停留：1 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Chinen+Misaki+Park" target="_blank">Google Maps →</a></div></article>
-  </div>
- </section>
+  <h4>備註</h4>
+  <p><input type="checkbox"> 記得買生活用品</p>
 
- <!-- 福岡 -->
- <section class="region" id="fukuoka">
-  <div class="region-heading"><h3>福岡</h3><span>FUKUOKA</span></div>
-  <div class="cards">
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="太宰府天滿宮"><div class="card-content"><small>文化・神社</small><h4>太宰府天滿宮</h4><p>知名學問之神神社，參道上也有許多特色美食。</p><div class="meta">建議停留：2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Dazaifu+Tenmangu" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="大濠公園"><div class="card-content"><small>自然・公園</small><h4>大濠公園</h4><p>以湖泊為中心的城市公園，適合散步與休息。</p><div class="meta">建議停留：1～2 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Fukuoka" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="門司港"><div class="card-content"><small>歷史・街區</small><h4>門司港懷舊區</h4><p>欣賞復古建築與港口景色，感受懷舊氛圍。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Mojiko+Retro" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=700" alt="博多運河城"><div class="card-content"><small>購物・娛樂</small><h4>博多運河城</h4><p>大型複合式購物中心，適合安排購物與用餐。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Canal+City+Hakata" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700" alt="福岡塔"><div class="card-content"><small>城市・展望</small><h4>福岡塔</h4><p>從展望台欣賞福岡市區與海灣景色。</p><div class="meta">建議停留：1～1.5 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Tower" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=700" alt="櫛田神社"><div class="card-content"><small>文化・神社</small><h4>櫛田神社</h4><p>福岡博多的重要神社，能感受當地祭典文化。</p><div class="meta">建議停留：45～60 分鐘<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Kushida+Shrine+Fukuoka" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=700" alt="海之中道"><div class="card-content"><small>自然・休閒</small><h4>海之中道海濱公園</h4><p>大型海濱公園，適合賞花、騎單車與戶外活動。</p><div class="meta">建議停留：3～4 小時<br>推薦季節：春季、夏季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Uminonakamichi+Seaside+Park" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=700" alt="柳川"><div class="card-content"><small>水鄉・文化</small><h4>柳川遊船</h4><p>搭乘傳統小船遊覽水道，欣賞水鄉風景。</p><div class="meta">建議停留：2～3 小時<br>推薦季節：春季、秋季</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Yanagawa+River+Cruise" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?w=700" alt="福岡市博物館"><div class="card-content"><small>文化・博物館</small><h4>福岡市博物館</h4><p>認識福岡的歷史、文化與地方特色。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Fukuoka+City+Museum" target="_blank">Google Maps →</a></div></article>
-   <article class="card"><img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=700" alt="天神地下街"><div class="card-content"><small>購物・街區</small><h4>天神地下街</h4><p>充滿歐風設計的地下購物街，適合逛街與尋找甜點。</p><div class="meta">建議停留：1.5～2 小時<br>推薦季節：全年</div><a class="map" href="https://www.google.com/maps/search/?api=1&query=Tenjin+Underground+Shopping+Mall" target="_blank">Google Maps →</a></div></article>
-  </div>
- </section>
+  <p>其他事項：</p>
+  <textarea rows="5" cols="35"
+    placeholder="自由記錄其他待辦..."></textarea>
 </section>
 
-<section class="season" id="seasons">
- <div class="section-title">
-  <small>FOUR SEASONS</small>
-  <h2>跟著季節去旅行</h2>
-  <p class="intro">不同季節，遇見不同的日本。</p>
- </div>
- <div class="season-grid">
-  <div class="season-card"><h3>春季 · 春</h3><p>櫻花、粉色花海、春日庭園。<br>推薦：東京上野公園、京都清水寺周邊。</p></div>
-  <div class="season-card"><h3>夏季 · 夏</h3><p>薰衣草、海島、祭典與煙火。<br>推薦：北海道富良野、沖繩古宇利島。</p></div>
-  <div class="season-card"><h3>秋季 · 秋</h3><p>紅葉、銀杏、山林散步。<br>推薦：京都嵐山、東京新宿御苑。</p></div>
-  <div class="season-card"><h3>冬季 · 冬</h3><p>雪景、溫泉、冬季燈飾。<br>推薦：北海道小樽、札幌大通公園。</p></div>
- </div>
+<hr>
+
+<!-- 02 日曆 -->
+
+<section id="calendar">
+  <h2>02. 我的生活日曆</h2>
+  <p>MY CALENDAR</p>
+
+  <p>選擇日曆模式：</p>
+
+  <nav>
+    <a href="#daily">每日</a> |
+    <a href="#weekly">每週</a> |
+    <a href="#monthly">每月</a>
+  </nav>
+
+  <hr>
+
+  <section id="daily">
+    <h3>DAILY VIEW｜每日行程</h3>
+
+    <p>選擇日期：</p>
+    <input type="date">
+
+    <table border="1">
+      <tr>
+        <th>時間</th>
+        <th>行程安排</th>
+      </tr>
+      <tr>
+        <td>08:00 - 09:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>09:00 - 10:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>10:00 - 11:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>11:00 - 12:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>12:00 - 13:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>13:00 - 14:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>14:00 - 15:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>15:00 - 16:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>16:00 - 17:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>17:00 - 18:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>18:00 - 19:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>19:00 - 20:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="weekly">
+    <h3>WEEKLY VIEW｜每週行程</h3>
+
+    <p>選擇該週日期：</p>
+    <input type="date">
+
+    <table border="1">
+      <tr>
+        <th>星期</th>
+        <th>計畫</th>
+      </tr>
+      <tr>
+        <td>星期一</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期二</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期三</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期四</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期五</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期六</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期日</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="monthly">
+    <h3>MONTHLY VIEW｜每月日曆</h3>
+
+    <p>選擇月份：</p>
+    <input type="month">
+
+    <table border="1">
+      <tr>
+        <th>日</th>
+        <th>一</th>
+        <th>二</th>
+        <th>三</th>
+        <th>四</th>
+        <th>五</th>
+        <th>六</th>
+      </tr>
+      <tr>
+        <td>1</td><td>2</td><td>3</td><td>4</td>
+        <td>5</td><td>6</td><td>7</td>
+      </tr>
+      <tr>
+        <td>8</td><td>9</td><td>10</td><td>11</td>
+        <td>12</td><td>13</td><td>14</td>
+      </tr>
+      <tr>
+        <td>15</td><td>16</td><td>17</td><td>18</td>
+        <td>19</td><td>20</td><td>21</td>
+      </tr>
+      <tr>
+        <td>22</td><td>23</td><td>24</td><td>25</td>
+        <td>26</td><td>27</td><td>28</td>
+      </tr>
+      <tr>
+        <td>29</td><td>30</td><td>31</td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+    </table>
+
+    <p>本月重要計畫：</p>
+    <textarea rows="5" cols="35"></textarea>
+  </section>
 </section>
 
-<section class="section" id="research">
- <div class="section-title">
-  <small>MY PLACE RESEARCH</small>
-  <h2>我的景點研究室</h2>
-  <p class="intro">找到感興趣的景點或餐廳後，可以將網址收藏起來，方便之後查看官方資訊。</p>
-  <p class="intro">你可以使用 Google Maps 景點網址或餐廳官方網站，整理營業時間、地址、價格與備註。</p>
- </div>
- <p><a class="map" href="https://www.google.com/maps" target="_blank">開啟 Google Maps →</a></p>
+<hr>
+
+<!-- 03 年度目標九宮格 -->
+
+<section id="goals">
+  <h2>03. 我的年度目標</h2>
+  <p>MY YEARLY GOALS</p>
+  <p>把想完成的事情，變成今年的小小約定。</p>
+
+  <p>年度：</p>
+  <input type="number" placeholder="2027">
+
+  <p>今年的主題：</p>
+  <input type="text" placeholder="例如：成為更好的自己">
+
+  <table border="1">
+    <tr>
+      <td>
+        <p>GOAL 01</p>
+        <input type="text" placeholder="目標一">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 02</p>
+        <input type="text" placeholder="目標二">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 03</p>
+        <input type="text" placeholder="目標三">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <p>GOAL 04</p>
+        <input type="text" placeholder="目標四">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <h3>MY YEAR</h3>
+        <p>今年想成為怎樣的人？</p>
+        <textarea rows="3" cols="15"></textarea>
+      </td>
+      <td>
+        <p>GOAL 05</p>
+        <input type="text" placeholder="目標五">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <p>GOAL 06</p>
+        <input type="text" placeholder="目標六">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 07</p>
+        <input type="text" placeholder="目標七">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 08</p>
+        <input type="text" placeholder="目標八">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+  </table>
+
+  <p>九個目標的其他補充：</p>
+  <textarea rows="4" cols="35"></textarea>
+
+  <p>完成目標後，記得為自己留下一個紀錄！</p>
+  <p>※ 九宮格連線特效在純 HTML 中無法自動觸發。</p>
 </section>
+
+<hr>
+
+<!-- 04 記帳本 -->
+
+<section id="budget">
+  <h2>04. 生活記帳本</h2>
+  <p>MY EXPENSE NOTEBOOK</p>
+  <p>好好記錄每一筆生活支出。</p>
+
+  <p>選擇記帳日期：</p>
+  <input type="date">
+
+  <p>收支類型：</p>
+  <select>
+    <option>支出</option>
+    <option>收入</option>
+  </select>
+
+  <p>金額：</p>
+  <input type="number" placeholder="輸入金額">
+
+  <p>消費分類：</p>
+  <select>
+    <option>飲食</option>
+    <option>交通</option>
+    <option>購物</option>
+    <option>娛樂</option>
+    <option>生活用品</option>
+    <option>學習</option>
+    <option>住宿</option>
+    <option>其他</option>
+  </select>
+
+  <p>項目名稱：</p>
+  <input type="text" placeholder="今天買了什麼？">
+
+  <p>備註：</p>
+  <textarea rows="3" cols="35"></textarea>
+
+  <h3>記帳時間分類</h3>
+
+  <h4>每日記帳</h4>
+  <textarea rows="4" cols="35"
+    placeholder="每日消費紀錄"></textarea>
+
+  <h4>每週記帳</h4>
+  <textarea rows="4" cols="35"
+    placeholder="每週消費紀錄"></textarea>
+
+  <h4>每月記帳</h4>
+  <input type="month">
+  <textarea rows="4" cols="35"
+    placeholder="每月消費紀錄"></textarea>
+
+  <h3>預算規劃</h3>
+
+  <p>每月預算：</p>
+  <input type="number" placeholder="例如 20000">
+
+  <p>本月支出：</p>
+  <input type="number" placeholder="輸入支出">
+
+  <p>備註：純 HTML 無法自動計算餘額與統計圖表。</p>
+</section>
+
+<hr>
+
+<!-- 05 照片貼紙 -->
+
+<section id="stickers">
+  <h2>05. 我的照片貼紙收藏</h2>
+  <p>PHOTO STICKER DIARY</p>
+  <p>把喜歡的回憶貼進生活裡。</p>
+
+  <h3>選擇照片</h3>
+
+  <input type="file" accept="image/*" multiple>
+
+  <p>選擇貼紙風格：</p>
+  <select>
+    <option>拍立得風格</option>
+    <option>手帳拼貼風格</option>
+    <option>復古底片風格</option>
+    <option>可愛插畫風格</option>
+    <option>日系生活風格</option>
+  </select>
+
+  <p>貼紙備註：</p>
+  <textarea rows="3" cols="35"
+    placeholder="為這張照片留下紀錄..."></textarea>
+
+  <h3>我的貼紙展示區</h3>
+  <p>在這裡收藏喜歡的照片。</p>
+
+  <p>※ 純 HTML 可以選擇照片，但無法自動去背或將照片貼到日曆。</p>
+</section>
+
+<hr>
+
+<!-- 06 重要日子 -->
+
+<section id="special">
+  <h2>06. 特別的日子</h2>
+  <p>SPECIAL DAYS</p>
+  <p>記住那些值得紀念的日子。</p>
+
+  <h3>新增重要日期</h3>
+
+  <p>事件名稱：</p>
+  <input type="text" placeholder="例如：媽媽生日">
+
+  <p>事件類型：</p>
+  <select>
+    <option>生日</option>
+    <option>紀念日</option>
+    <option>重要約會</option>
+    <option>節日</option>
+    <option>其他</option>
+  </select>
+
+  <p>日期：</p>
+  <input type="date">
+
+  <p>重複方式：</p>
+  <select>
+    <option>不重複</option>
+    <option>每年</option>
+    <option>每月</option>
+  </select>
+
+  <p>提醒備註：</p>
+  <textarea rows="3" cols="35"></textarea>
+
+  <h3>重要日期紀錄</h3>
+
+  <p><input type="checkbox"> 生日範例</p>
+  <p><input type="checkbox"> 紀念日範例</p>
+  <p><input type="checkbox"> 重要約會範例</p>
+
+  <p>提醒設定：希望提前三天提醒。</p>
+  <p>※ 純 HTML 無法自動計算日期或發送提醒。</p>
+</section>
+
+<hr>
+
+<!-- 結尾 -->
 
 <footer>
- <div class="logo" style="color:#f5f1e8">Tabi Note.</div>
- <p>Collect moments, keep memories.</p>
- <p>日本旅行手帖｜讓每一趟旅程都有自己的故事。</p>
+  <h2>THANK YOU FOR TODAY.</h2>
+  <p>今天也辛苦了。</p>
+  <p>小小的進步，也是進步。</p>
+  <p>MY LIFE PLANNER © 2027</p>
+  <a href="#home">回到首頁 ↑</a>
 </footer>
+
+</main>
 
 </body>
 </html>
+```
