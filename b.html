@@ -1,0 +1,536 @@
+```html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life Planner｜我的生活手帳</title>
+</head>
+
+<body>
+
+<header>
+  <h1>MY LIFE PLANNER</h1>
+  <p>私の暮らし手帳</p>
+  <p>── A LITTLE PLAN FOR A BETTER DAY ──</p>
+
+  <nav>
+    <a href="#todo">每日待辦</a> |
+    <a href="#calendar">生活日曆</a> |
+    <a href="#goals">年度目標</a> |
+    <a href="#budget">生活記帳</a> |
+    <a href="#stickers">照片貼紙</a> |
+    <a href="#special">重要日子</a>
+  </nav>
+</header>
+
+<hr>
+
+<main>
+
+<!-- 今日首頁 -->
+
+<section id="home">
+  <h2>今日生活｜TODAY</h2>
+  <p>今天也好好生活吧。</p>
+
+  <p>今日日期：
+    <input type="date">
+  </p>
+
+  <p>今日心情：
+    <select>
+      <option>選擇今天的心情</option>
+      <option>開心</option>
+      <option>平靜</option>
+      <option>疲憊</option>
+      <option>期待</option>
+      <option>有點煩躁</option>
+    </select>
+  </p>
+
+  <p>今天想完成的事情：</p>
+  <textarea rows="3" cols="35"
+    placeholder="寫下今天最想完成的事情..."></textarea>
+
+  <h3>今日完成進度</h3>
+  <progress value="0" max="10"></progress>
+  <p>每天一點點，慢慢累積。</p>
+</section>
+
+<hr>
+
+<!-- 01 每日待辦 -->
+
+<section id="todo">
+  <h2>01. 每日待辦清單</h2>
+  <p>MY DAILY TO-DO LIST</p>
+  <p>把腦袋裡的事情，一件一件整理下來。</p>
+
+  <label>選擇日期：</label>
+  <input type="date">
+
+  <h3>新增待辦事項</h3>
+
+  <p>事項名稱：</p>
+  <input type="text" placeholder="今天要完成什麼？">
+
+  <p>事項分類：</p>
+  <select>
+    <option>工作事項</option>
+    <option>作業</option>
+    <option>考試</option>
+    <option>截止日</option>
+    <option>備註</option>
+    <option>自訂分類</option>
+  </select>
+
+  <p>自訂分類：</p>
+  <input type="text" placeholder="輸入自己的分類">
+
+  <p>開始時間：</p>
+  <input type="time">
+
+  <p>結束時間：</p>
+  <input type="time">
+
+  <p>優先程度：</p>
+  <select>
+    <option>一般</option>
+    <option>重要</option>
+    <option>緊急</option>
+  </select>
+
+  <p>備註：</p>
+  <textarea rows="3" cols="35"
+    placeholder="補充事項..."></textarea>
+
+  <h3>我的待辦清單</h3>
+
+  <h4>工作事項</h4>
+  <p><input type="checkbox"> 工作事項範例</p>
+
+  <h4>作業</h4>
+  <p><input type="checkbox"> 完成課堂作業</p>
+
+  <h4>考試</h4>
+  <p><input type="checkbox"> 準備考試</p>
+
+  <h4>截止日</h4>
+  <p><input type="checkbox"> 專案繳交期限</p>
+
+  <h4>備註</h4>
+  <p><input type="checkbox"> 記得買生活用品</p>
+
+  <p>其他事項：</p>
+  <textarea rows="5" cols="35"
+    placeholder="自由記錄其他待辦..."></textarea>
+</section>
+
+<hr>
+
+<!-- 02 日曆 -->
+
+<section id="calendar">
+  <h2>02. 我的生活日曆</h2>
+  <p>MY CALENDAR</p>
+
+  <p>選擇日曆模式：</p>
+
+  <nav>
+    <a href="#daily">每日</a> |
+    <a href="#weekly">每週</a> |
+    <a href="#monthly">每月</a>
+  </nav>
+
+  <hr>
+
+  <section id="daily">
+    <h3>DAILY VIEW｜每日行程</h3>
+
+    <p>選擇日期：</p>
+    <input type="date">
+
+    <table border="1">
+      <tr>
+        <th>時間</th>
+        <th>行程安排</th>
+      </tr>
+      <tr>
+        <td>08:00 - 09:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>09:00 - 10:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>10:00 - 11:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>11:00 - 12:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>12:00 - 13:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>13:00 - 14:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>14:00 - 15:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>15:00 - 16:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>16:00 - 17:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>17:00 - 18:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>18:00 - 19:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+      <tr>
+        <td>19:00 - 20:00</td>
+        <td><input type="text" placeholder="行程"></td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="weekly">
+    <h3>WEEKLY VIEW｜每週行程</h3>
+
+    <p>選擇該週日期：</p>
+    <input type="date">
+
+    <table border="1">
+      <tr>
+        <th>星期</th>
+        <th>計畫</th>
+      </tr>
+      <tr>
+        <td>星期一</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期二</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期三</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期四</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期五</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期六</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+      <tr>
+        <td>星期日</td>
+        <td><textarea rows="3"></textarea></td>
+      </tr>
+    </table>
+  </section>
+
+  <hr>
+
+  <section id="monthly">
+    <h3>MONTHLY VIEW｜每月日曆</h3>
+
+    <p>選擇月份：</p>
+    <input type="month">
+
+    <table border="1">
+      <tr>
+        <th>日</th>
+        <th>一</th>
+        <th>二</th>
+        <th>三</th>
+        <th>四</th>
+        <th>五</th>
+        <th>六</th>
+      </tr>
+      <tr>
+        <td>1</td><td>2</td><td>3</td><td>4</td>
+        <td>5</td><td>6</td><td>7</td>
+      </tr>
+      <tr>
+        <td>8</td><td>9</td><td>10</td><td>11</td>
+        <td>12</td><td>13</td><td>14</td>
+      </tr>
+      <tr>
+        <td>15</td><td>16</td><td>17</td><td>18</td>
+        <td>19</td><td>20</td><td>21</td>
+      </tr>
+      <tr>
+        <td>22</td><td>23</td><td>24</td><td>25</td>
+        <td>26</td><td>27</td><td>28</td>
+      </tr>
+      <tr>
+        <td>29</td><td>30</td><td>31</td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+    </table>
+
+    <p>本月重要計畫：</p>
+    <textarea rows="5" cols="35"></textarea>
+  </section>
+</section>
+
+<hr>
+
+<!-- 03 年度目標九宮格 -->
+
+<section id="goals">
+  <h2>03. 我的年度目標</h2>
+  <p>MY YEARLY GOALS</p>
+  <p>把想完成的事情，變成今年的小小約定。</p>
+
+  <p>年度：</p>
+  <input type="number" placeholder="2027">
+
+  <p>今年的主題：</p>
+  <input type="text" placeholder="例如：成為更好的自己">
+
+  <table border="1">
+    <tr>
+      <td>
+        <p>GOAL 01</p>
+        <input type="text" placeholder="目標一">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 02</p>
+        <input type="text" placeholder="目標二">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 03</p>
+        <input type="text" placeholder="目標三">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <p>GOAL 04</p>
+        <input type="text" placeholder="目標四">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <h3>MY YEAR</h3>
+        <p>今年想成為怎樣的人？</p>
+        <textarea rows="3" cols="15"></textarea>
+      </td>
+      <td>
+        <p>GOAL 05</p>
+        <input type="text" placeholder="目標五">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+
+    <tr>
+      <td>
+        <p>GOAL 06</p>
+        <input type="text" placeholder="目標六">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 07</p>
+        <input type="text" placeholder="目標七">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+      <td>
+        <p>GOAL 08</p>
+        <input type="text" placeholder="目標八">
+        <p><input type="checkbox"> 已完成</p>
+      </td>
+    </tr>
+  </table>
+
+  <p>九個目標的其他補充：</p>
+  <textarea rows="4" cols="35"></textarea>
+
+  <p>完成目標後，記得為自己留下一個紀錄！</p>
+  <p>※ 九宮格連線特效在純 HTML 中無法自動觸發。</p>
+</section>
+
+<hr>
+
+<!-- 04 記帳本 -->
+
+<section id="budget">
+  <h2>04. 生活記帳本</h2>
+  <p>MY EXPENSE NOTEBOOK</p>
+  <p>好好記錄每一筆生活支出。</p>
+
+  <p>選擇記帳日期：</p>
+  <input type="date">
+
+  <p>收支類型：</p>
+  <select>
+    <option>支出</option>
+    <option>收入</option>
+  </select>
+
+  <p>金額：</p>
+  <input type="number" placeholder="輸入金額">
+
+  <p>消費分類：</p>
+  <select>
+    <option>飲食</option>
+    <option>交通</option>
+    <option>購物</option>
+    <option>娛樂</option>
+    <option>生活用品</option>
+    <option>學習</option>
+    <option>住宿</option>
+    <option>其他</option>
+  </select>
+
+  <p>項目名稱：</p>
+  <input type="text" placeholder="今天買了什麼？">
+
+  <p>備註：</p>
+  <textarea rows="3" cols="35"></textarea>
+
+  <h3>記帳時間分類</h3>
+
+  <h4>每日記帳</h4>
+  <textarea rows="4" cols="35"
+    placeholder="每日消費紀錄"></textarea>
+
+  <h4>每週記帳</h4>
+  <textarea rows="4" cols="35"
+    placeholder="每週消費紀錄"></textarea>
+
+  <h4>每月記帳</h4>
+  <input type="month">
+  <textarea rows="4" cols="35"
+    placeholder="每月消費紀錄"></textarea>
+
+  <h3>預算規劃</h3>
+
+  <p>每月預算：</p>
+  <input type="number" placeholder="例如 20000">
+
+  <p>本月支出：</p>
+  <input type="number" placeholder="輸入支出">
+
+  <p>備註：純 HTML 無法自動計算餘額與統計圖表。</p>
+</section>
+
+<hr>
+
+<!-- 05 照片貼紙 -->
+
+<section id="stickers">
+  <h2>05. 我的照片貼紙收藏</h2>
+  <p>PHOTO STICKER DIARY</p>
+  <p>把喜歡的回憶貼進生活裡。</p>
+
+  <h3>選擇照片</h3>
+
+  <input type="file" accept="image/*" multiple>
+
+  <p>選擇貼紙風格：</p>
+  <select>
+    <option>拍立得風格</option>
+    <option>手帳拼貼風格</option>
+    <option>復古底片風格</option>
+    <option>可愛插畫風格</option>
+    <option>日系生活風格</option>
+  </select>
+
+  <p>貼紙備註：</p>
+  <textarea rows="3" cols="35"
+    placeholder="為這張照片留下紀錄..."></textarea>
+
+  <h3>我的貼紙展示區</h3>
+  <p>在這裡收藏喜歡的照片。</p>
+
+  <p>※ 純 HTML 可以選擇照片，但無法自動去背或將照片貼到日曆。</p>
+</section>
+
+<hr>
+
+<!-- 06 重要日子 -->
+
+<section id="special">
+  <h2>06. 特別的日子</h2>
+  <p>SPECIAL DAYS</p>
+  <p>記住那些值得紀念的日子。</p>
+
+  <h3>新增重要日期</h3>
+
+  <p>事件名稱：</p>
+  <input type="text" placeholder="例如：媽媽生日">
+
+  <p>事件類型：</p>
+  <select>
+    <option>生日</option>
+    <option>紀念日</option>
+    <option>重要約會</option>
+    <option>節日</option>
+    <option>其他</option>
+  </select>
+
+  <p>日期：</p>
+  <input type="date">
+
+  <p>重複方式：</p>
+  <select>
+    <option>不重複</option>
+    <option>每年</option>
+    <option>每月</option>
+  </select>
+
+  <p>提醒備註：</p>
+  <textarea rows="3" cols="35"></textarea>
+
+  <h3>重要日期紀錄</h3>
+
+  <p><input type="checkbox"> 生日範例</p>
+  <p><input type="checkbox"> 紀念日範例</p>
+  <p><input type="checkbox"> 重要約會範例</p>
+
+  <p>提醒設定：希望提前三天提醒。</p>
+  <p>※ 純 HTML 無法自動計算日期或發送提醒。</p>
+</section>
+
+<hr>
+
+<!-- 結尾 -->
+
+<footer>
+  <h2>THANK YOU FOR TODAY.</h2>
+  <p>今天也辛苦了。</p>
+  <p>小小的進步，也是進步。</p>
+  <p>MY LIFE PLANNER © 2027</p>
+  <a href="#home">回到首頁 ↑</a>
+</footer>
+
+</main>
+
+</body>
+</html>
+```
