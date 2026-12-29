@@ -3,369 +3,561 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sweet Bakery - Cake Maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bakery｜蛋糕九宮格挑戰</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background: #fff7ed;
-  color: #76594c;
-  font-family: Georgia, serif;
-  text-align: center;
   margin: 0;
+  min-height: 100vh;
+  padding: 25px 14px;
+  font-family: "Trebuchet MS", "Noto Sans TC", sans-serif;
+  background: #d9959e;
+  color: #805653;
+}
+
+.game {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 20px;
+  background: #fff8ef;
+  border: 3px solid #c98289;
+  border-radius: 24px;
+  box-shadow: 0 9px 0 #bd7d85;
 }
 
 header {
-  background: #f4ded6;
-  padding: 25px;
-  border-bottom: 3px dotted #bd9180;
+  text-align: center;
+  background: #f4d9d4;
+  padding: 23px 12px;
+  border-radius: 17px;
+  margin-bottom: 18px;
 }
 
-h1 {
-  color: #a66d65;
-  font-size: 35px;
+header h1 {
+  color: #874b52;
+  font-family: Georgia, serif;
+  font-size: 29px;
+  margin: 0 0 7px;
 }
 
-h2 {
-  color: #a66d65;
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #9b6265;
 }
 
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 20px;
+header h2 {
+  color: #874b52;
+  font-size: 19px;
+  margin: 13px 0 5px;
 }
 
-.panel {
-  background: #fffdf8;
-  border: 2px dashed #d9b9a9;
-  border-radius: 18px;
-  padding: 20px;
-  margin: 20px 0;
+header p {
+  font-size: 12px;
+  margin: 0;
+  color: #9b6265;
 }
 
-.choice {
-  display: inline-block;
-  background: #f8e9e1;
-  border: 2px solid #e5c7b8;
-  border-radius: 12px;
+.stats {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  flex: 1;
+  background: #f6e8df;
   padding: 12px;
+  border-radius: 12px;
+}
+
+.stat small {
+  display: block;
+  color: #a17c70;
+  margin-bottom: 4px;
+}
+
+.stat strong {
+  font-size: 22px;
+  color: #92575d;
+}
+
+.mission {
+  background: #f9e9e1;
+  border: 2px dashed #d7a4a0;
+  padding: 17px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.mission small {
+  letter-spacing: 2px;
+  color: #96666a;
+}
+
+.target {
+  font-size: 43px;
+  margin: 8px;
+}
+
+.mission h2 {
+  color: #874b52;
   margin: 5px;
-  cursor: pointer;
+  font-size: 20px;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
-  accent-color: #bd817b;
+.rule {
+  font-size: 12px;
+  color: #a17c70;
+  margin-top: 9px;
 }
 
-input:checked + label {
-  background: #f0d0ca;
-  border-color: #b87870;
+.timer-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 15px 2px 8px;
+  font-size: 13px;
 }
 
-input:checked + label.choice {
-  outline: 2px solid #b87870;
+#time {
+  font-size: 20px;
+  font-weight: bold;
+  color: #a65d65;
 }
 
-.cake-stage {
-  background: #f9eee5;
-  border: 2px dashed #d9b9a9;
+.timer-track {
+  height: 9px;
+  background: #eadbd3;
   border-radius: 20px;
-  min-height: 330px;
+  overflow: hidden;
+}
+
+#timerBar {
+  width: 100%;
+  height: 100%;
+  background: #cf858b;
+  border-radius: 20px;
+  transition: width .05s linear;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  margin-top: 16px;
+  background: #f8eee5;
+  border: 1px solid #e7d4c1;
+  border-radius: 17px;
+}
+
+.cake {
+  min-width: 0;
+  height: 112px;
+  border: 1px solid #e4cbb7;
+  border-radius: 13px;
+  background: #fff5eb;
+  color: #805653;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  gap: 3px;
+  transition: .15s;
+  font-family: inherit;
 }
 
-.plate {
-  position: relative;
-  width: 260px;
-  height: 45px;
-  background: #fff;
-  border: 5px solid #e8d6ca;
-  border-radius: 50%;
-  margin-top: 10px;
+.cake:hover:not(:disabled) {
+  background: #f5ded5;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 0 #d7aaa0;
 }
 
-.cake {
-  position: relative;
-  width: 190px;
-  height: 125px;
-  margin-top: 55px;
+.cake:active:not(:disabled) {
+  transform: scale(.94);
 }
 
-.cake-base {
-  position: absolute;
-  bottom: 0;
-  width: 190px;
-  height: 95px;
-  border-radius: 15px 15px 25px 25px;
-  background: #e9bd83;
-  border-bottom: 12px solid #d49a62;
-  box-sizing: border-box;
+.cake:disabled {
+  cursor: default;
+  opacity: .8;
 }
 
-.cream {
-  position: absolute;
-  top: -12px;
-  left: -5px;
-  width: 200px;
-  height: 30px;
-  border-radius: 50%;
-  background: #fffaf0;
-  z-index: 2;
+.flavor {
+  font-size: 12px;
+  font-weight: bold;
 }
 
-.cream-side {
-  position: absolute;
-  top: 12px;
-  left: 0;
-  width: 190px;
-  height: 25px;
-  background: #fffaf0;
-  z-index: 1;
+.fruit {
+  font-size: 25px;
+  line-height: 1.1;
 }
 
-.topping {
-  display: none;
-  position: absolute;
-  z-index: 5;
-  font-size: 28px;
+.cake-icon {
+  font-size: 27px;
+  line-height: 1;
 }
 
-.strawberry1 { top: -36px; left: 25px; }
-.strawberry2 { top: -45px; left: 78px; }
-.strawberry3 { top: -36px; left: 132px; }
-.cherry { top: -45px; left: 78px; }
-.blueberry { top: -35px; left: 48px; }
-.chocolate { top: -43px; left: 90px; }
-.macaron { top: -35px; left: 125px; }
-.cookie { top: -43px; left: 25px; }
-
-#base-original:checked ~ .cake-stage .cake-base {
-  background: #e9bd83;
-  border-color: #d49a62;
-}
-
-#base-chocolate:checked ~ .cake-stage .cake-base {
-  background: #80503d;
-  border-color: #5c382c;
-}
-
-#base-matcha:checked ~ .cake-stage .cake-base {
-  background: #a3aa75;
-  border-color: #77804e;
-}
-
-#cream-white:checked ~ .cake-stage .cream,
-#cream-white:checked ~ .cake-stage .cream-side {
-  background: #fffaf0;
-}
-
-#cream-pink:checked ~ .cake-stage .cream,
-#cream-pink:checked ~ .cake-stage .cream-side {
-  background: #f4b7bd;
-}
-
-#cream-green:checked ~ .cake-stage .cream,
-#cream-green:checked ~ .cake-stage .cream-side {
-  background: #a9bc8b;
-}
-
-#cream-choco:checked ~ .cake-stage .cream,
-#cream-choco:checked ~ .cake-stage .cream-side {
-  background: #80503d;
-}
-
-#strawberry:checked ~ .cake-stage .strawberry1,
-#strawberry:checked ~ .cake-stage .strawberry2,
-#strawberry:checked ~ .cake-stage .strawberry3,
-#cherry:checked ~ .cake-stage .cherry,
-#blueberry:checked ~ .cake-stage .blueberry,
-#chocolate:checked ~ .cake-stage .chocolate,
-#macaron:checked ~ .cake-stage .macaron,
-#cookie:checked ~ .cake-stage .cookie {
-  display: block;
-}
-
-#strawberry:checked ~ .cake-stage .strawberry1,
-#strawberry:checked ~ .cake-stage .strawberry2,
-#strawberry:checked ~ .cake-stage .strawberry3 {
-  display: block;
-}
-
-button {
-  background: #c68e85;
-  color: white;
+button.main-btn {
+  width: 100%;
   border: none;
-  padding: 12px 25px;
-  border-radius: 20px;
-  cursor: pointer;
+  border-radius: 30px;
+  padding: 14px;
+  margin-top: 17px;
+  background: #b96f78;
+  color: white;
   font-size: 16px;
-  margin: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 0 #94535d;
 }
 
-footer {
-  background: #f4ded6;
-  padding: 20px;
-  margin-top: 30px;
+button.main-btn:hover {
+  background: #a65f69;
+}
+
+button.main-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+.message {
+  display: none;
+  text-align: center;
+  padding: 23px 12px;
+  margin-top: 15px;
+  background: #f9e9e1;
+  border-radius: 15px;
+}
+
+.message h2 {
+  color: #98545d;
+}
+
+.message p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.note {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #ae8c7b;
+  margin-top: 20px;
+}
+
+@media (max-width: 420px) {
+  .game {
+    padding: 13px;
+  }
+
+  .grid {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .cake {
+    height: 100px;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<main class="game">
+
 <header>
-<h1>🍰 Sweet Bakery</h1>
-<p>♡ Cake Decorating Studio ♡</p>
-<p>今天來製作一個專屬於你的蛋糕吧！</p>
+  <h1>🍰 Sweet Bakery</h1>
+  <div class="subtitle">✦ CAKE FINDING CHALLENGE ✦</div>
+  <h2>蛋糕九宮格挑戰</h2>
+  <p>尋找指定蛋糕，挑戰你的眼力！</p>
 </header>
 
-<main>
-
-<h2>🍓 ROUND 01</h2>
-<h3>草莓鮮奶油蛋糕</h3>
-
-<div class="panel">
-<h3>📋 今日蛋糕題目</h3>
-<p>蛋糕底座：原味海綿蛋糕</p>
-<p>奶油：白色</p>
-<p>水果：草莓</p>
-<p>裝飾：巧克力片</p>
+<div class="stats">
+  <div class="stat">
+    <small>目前關卡</small>
+    <strong id="round">1</strong>
+  </div>
+  <div class="stat">
+    <small>成功次數</small>
+    <strong id="score">0</strong>
+  </div>
 </div>
 
-<h2>🎂 我的蛋糕製作區</h2>
+<section class="mission">
+  <small>TODAY'S CAKE</small>
+  <div class="target" id="target">❔</div>
+  <h2 id="instruction">準備好開始了嗎？</h2>
+  <div class="rule" id="rule">
+    請在九宮格中找出指定口味
+  </div>
+</section>
 
-<!-- 蛋糕底座 -->
-<input hidden type="radio" name="base" id="base-original" checked>
-<input hidden type="radio" name="base" id="base-chocolate">
-<input hidden type="radio" name="base" id="base-matcha">
-
-<!-- 奶油 -->
-<input hidden type="radio" name="cream" id="cream-white" checked>
-<input hidden type="radio" name="cream" id="cream-pink">
-<input hidden type="radio" name="cream" id="cream-green">
-<input hidden type="radio" name="cream" id="cream-choco">
-
-<!-- 裝飾 -->
-<input hidden type="checkbox" id="strawberry">
-<input hidden type="checkbox" id="cherry">
-<input hidden type="checkbox" id="blueberry">
-<input hidden type="checkbox" id="chocolate">
-<input hidden type="checkbox" id="macaron">
-<input hidden type="checkbox" id="cookie">
-
-<div class="cake-stage">
-
-<h3>✿ YOUR CAKE ✿</h3>
-
-<div class="cake">
-
-<div class="cake-base"></div>
-<div class="cream-side"></div>
-<div class="cream"></div>
-
-<span class="topping strawberry1">🍓</span>
-<span class="topping strawberry2">🍓</span>
-<span class="topping strawberry3">🍓</span>
-<span class="topping cherry">🍒</span>
-<span class="topping blueberry">🫐</span>
-<span class="topping chocolate">🍫</span>
-<span class="topping macaron">🍬</span>
-<span class="topping cookie">🍪</span>
-
+<div class="timer-area">
+  <strong>剩餘時間</strong>
+  <span id="time">7.0 秒</span>
 </div>
 
-<div class="plate"></div>
-
-<p>♡ Made with love ♡</p>
-
+<div class="timer-track">
+  <div id="timerBar"></div>
 </div>
 
-<div class="panel">
-<h3>01｜選擇蛋糕底座</h3>
+<section class="grid" id="grid"></section>
 
-<label class="choice" for="base-original">
-🍰 原味
-</label>
-
-<label class="choice" for="base-chocolate">
-🍫 巧克力
-</label>
-
-<label class="choice" for="base-matcha">
-🍵 抹茶
-</label>
+<div class="message" id="message">
+  <div style="font-size:45px" id="resultIcon">🍰</div>
+  <h2 id="resultTitle">挑戰結束</h2>
+  <p id="resultText"></p>
+  <button class="main-btn" onclick="startGame()">
+    重新挑戰 ↻
+  </button>
 </div>
 
-<div class="panel">
-<h3>02｜選擇奶油顏色</h3>
+<button class="main-btn" id="startBtn" onclick="startGame()">
+  開始遊戲 ✦
+</button>
 
-<label class="choice" for="cream-white">
-🤍 白色
-</label>
-
-<label class="choice" for="cream-pink">
-🩷 粉色
-</label>
-
-<label class="choice" for="cream-green">
-💚 綠色
-</label>
-
-<label class="choice" for="cream-choco">
-🤎 巧克力
-</label>
-</div>
-
-<div class="panel">
-<h3>03｜添加水果</h3>
-
-<label class="choice" for="strawberry">
-🍓 草莓
-</label>
-
-<label class="choice" for="cherry">
-🍒 櫻桃
-</label>
-
-<label class="choice" for="blueberry">
-🫐 藍莓
-</label>
-</div>
-
-<div class="panel">
-<h3>04｜添加裝飾</h3>
-
-<label class="choice" for="chocolate">
-🍫 巧克力片
-</label>
-
-<label class="choice" for="macaron">
-🍬 馬卡龍
-</label>
-
-<label class="choice" for="cookie">
-🍪 餅乾
-</label>
-</div>
-
-<div class="panel">
-<h3>05｜蛋糕名稱</h3>
-<input type="text" placeholder="為你的蛋糕取名字">
-<p>完成後，對照上方題目檢查你的作品 ♡</p>
-<button type="reset">重新製作</button>
+<div class="note">
+  ✦ BAKED WITH LOVE · SWEET BAKERY ✦
 </div>
 
 </main>
 
-<footer>
-<h3>♡ Sweet Bakery ♡</h3>
-<p>Thank you for visiting my little bakery!</p>
-</footer>
+<script>
+const flavors = [
+  {name:"草莓", emoji:"🍓"},
+  {name:"巧克力", emoji:"🍫"},
+  {name:"抹茶", emoji:"🍵"},
+  {name:"櫻桃", emoji:"🍒"},
+  {name:"奶油", emoji:"🍦"},
+  {name:"芒果", emoji:"🥭"},
+  {name:"蜂蜜", emoji:"🍯"},
+  {name:"檸檬", emoji:"🍋"},
+  {name:"乳酪", emoji:"🧀"}
+];
+
+let round = 1;
+let score = 0;
+let target = 0;
+let choices = [];
+let timer = null;
+let deadline = 0;
+let duration = 7000;
+let playing = false;
+
+const $ = id => document.getElementById(id);
+
+function shuffle(array) {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+
+  return result;
+}
+
+// 前十關：正確答案的位置不相鄰
+function makeFirstTen(target) {
+  const pairs = [
+    [0, 8],
+    [1, 6],
+    [2, 7],
+    [3, 5],
+    [0, 5],
+    [1, 8],
+    [2, 3],
+    [4, 6],
+    [0, 7],
+    [2, 6]
+  ];
+
+  const pair = pairs[Math.floor(Math.random() * pairs.length)];
+
+  const wrong = shuffle(
+    flavors.map((f, i) => i).filter(i => i !== target)
+  ).slice(0, 7);
+
+  const result = [...wrong];
+
+  result.splice(pair[0], 0, target);
+  result.splice(pair[1], 0, target);
+
+  return shuffle(result);
+}
+
+// 第十一關開始：九種口味各出現一次
+function makeLaterRounds() {
+  return shuffle(flavors.map((f, i) => i));
+}
+
+function makeRound() {
+  target = Math.floor(Math.random() * 9);
+
+  // 有機會沿用上一關的目標口味
+  if (round > 1 && Math.random() < 0.35) {
+    target = previousTarget;
+  }
+
+  previousTarget = target;
+
+  if (round <= 10) {
+    choices = makeFirstTen(target);
+  } else {
+    choices = makeLaterRounds();
+  }
+
+  render();
+  startTimer();
+}
+
+let previousTarget = 0;
+
+function render() {
+  $("round").textContent = round;
+  $("score").textContent = score;
+
+  $("target").textContent =
+    flavors[target].emoji + "🍰";
+
+  $("instruction").textContent =
+    "尋找 " + flavors[target].name + " 蛋糕！";
+
+  $("rule").textContent = round <= 10
+    ? "前 10 關｜找出兩個不相鄰的正確蛋糕"
+    : "第 11 關起｜九種口味各一個，找出指定蛋糕";
+
+  const grid = $("grid");
+  grid.innerHTML = "";
+
+  choices.forEach((flavorIndex, position) => {
+    const flavor = flavors[flavorIndex];
+
+    const button = document.createElement("button");
+    button.className = "cake";
+
+    button.innerHTML = `
+      <span class="fruit">${flavor.emoji}</span>
+      <span class="cake-icon">🍰</span>
+      <span class="flavor">${flavor.name}</span>
+    `;
+
+    button.addEventListener("click", () => {
+      choose(flavorIndex);
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function getDuration() {
+  // 從較慢開始，逐關加快
+  return Math.max(1800, 7000 - (round - 1) * 180);
+}
+
+function startTimer() {
+  clearInterval(timer);
+
+  duration = getDuration();
+  deadline = Date.now() + duration;
+
+  updateTimer();
+
+  timer = setInterval(updateTimer, 40);
+}
+
+function updateTimer() {
+  if (!playing) return;
+
+  const remaining = Math.max(0, deadline - Date.now());
+
+  $("time").textContent =
+    (remaining / 1000).toFixed(1) + " 秒";
+
+  $("timerBar").style.width =
+    (remaining / duration * 100) + "%";
+
+  if (remaining <= 0) {
+    endGame("miss");
+  }
+}
+
+function choose(flavorIndex) {
+  if (!playing) return;
+
+  if (flavorIndex !== target) {
+    endGame("wrong");
+    return;
+  }
+
+  score++;
+  round++;
+
+  $("score").textContent = score;
+
+  clearInterval(timer);
+
+  makeRound();
+}
+
+function startGame() {
+  clearInterval(timer);
+
+  round = 1;
+  score = 0;
+  previousTarget = Math.floor(Math.random() * 9);
+
+  $("message").style.display = "none";
+  $("startBtn").style.display = "none";
+
+  playing = true;
+
+  $("round").textContent = round;
+  $("score").textContent = score;
+
+  makeRound();
+}
+
+function endGame(type) {
+  playing = false;
+  clearInterval(timer);
+
+  $("time").textContent = "0.0 秒";
+  $("timerBar").style.width = "0%";
+
+  document.querySelectorAll(".cake").forEach(button => {
+    button.disabled = true;
+  });
+
+  $("message").style.display = "block";
+
+  if (type === "wrong") {
+    $("resultIcon").textContent = "💔🍰";
+    $("resultTitle").textContent = "找錯蛋糕了！";
+    $("resultText").textContent =
+      "哎呀！這不是指定的口味。你成功通過 " +
+      score + " 關。";
+  } else {
+    $("resultIcon").textContent = "⏰🍰";
+    $("resultTitle").textContent = "時間到了！";
+    $("resultText").textContent =
+      "沒有及時找到正確蛋糕！你成功通過 " +
+      score + " 關。";
+  }
+}
+</script>
 
 </body>
 </html>
