@@ -3,477 +3,215 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tabi Note｜日本旅行手帳</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Bakery - Cake Maker</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap');
-
-:root {
-  --green:#526b56;
-  --dark:#354b3b;
-  --sage:#9eae96;
-  --cream:#f7f3e9;
-  --paper:#fffdf7;
-  --pink:#d7aaa0;
-  --brown:#94775c;
-  --line:#e7dfce;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-html { scroll-behavior:smooth; }
-
 body {
-  font-family:'Noto Sans TC',sans-serif;
-  background-color:var(--cream);
-  background-image:
-    linear-gradient(#e9e2d4 1px,transparent 1px),
-    linear-gradient(90deg,#e9e2d4 1px,transparent 1px);
-  background-size:25px 25px;
-  color:#4b554b;
-  line-height:1.8;
+  background: #fff7ed;
+  color: #76594c;
+  font-family: Georgia, serif;
+  text-align: center;
+  margin: 0;
 }
 
 header {
-  background:var(--paper);
-  padding:20px 7%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-  border-bottom:1px solid var(--line);
+  background: #f4ded6;
+  padding: 25px;
+  border-bottom: 3px dotted #bd9180;
 }
 
-.logo {
-  font-family:'Noto Serif TC',serif;
-  font-size:25px;
-  font-weight:bold;
-  color:var(--green);
-  letter-spacing:2px;
+h1 {
+  color: #a66d65;
+  font-size: 35px;
 }
 
-.logo small {
-  display:block;
-  font-family:'Noto Sans TC',sans-serif;
-  font-size:10px;
-  letter-spacing:3px;
-  color:#a49b87;
+h2 {
+  color: #a66d65;
 }
 
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
 }
 
-nav a {
-  color:#687765;
-  text-decoration:none;
-  font-size:13px;
+.panel {
+  background: #fffdf8;
+  border: 2px dashed #d9b9a9;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
 }
 
-nav a:hover { color:var(--pink); }
-
-.hero {
-  padding:75px 9%;
-  background:var(--paper);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:40px;
-  flex-wrap:wrap;
-  border-bottom:1px solid var(--line);
+.choice {
+  display: inline-block;
+  background: #f8e9e1;
+  border: 2px solid #e5c7b8;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 5px;
+  cursor: pointer;
 }
 
-.hero-text { max-width:560px; }
-
-.eyebrow {
-  font-size:11px;
-  letter-spacing:4px;
-  color:#b18d75;
-  margin-bottom:18px;
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #bd817b;
 }
 
-.hero h1 {
-  font-family:'Noto Serif TC',serif;
-  color:var(--green);
-  font-size:42px;
-  line-height:1.5;
-  margin-bottom:18px;
+input:checked + label {
+  background: #f0d0ca;
+  border-color: #b87870;
 }
 
-.hero p {
-  color:#8b8e80;
-  font-size:14px;
+input:checked + label.choice {
+  outline: 2px solid #b87870;
 }
 
-.hero-art {
-  width:270px;
-  height:270px;
-  border-radius:50%;
-  background:#e9eee3;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:100px;
-  border:1px solid #dce3d6;
+.cake-stage {
+  background: #f9eee5;
+  border: 2px dashed #d9b9a9;
+  border-radius: 20px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
 }
 
-.section {
-  padding:65px 8%;
-  scroll-margin-top:25px;
+.plate {
+  position: relative;
+  width: 260px;
+  height: 45px;
+  background: #fff;
+  border: 5px solid #e8d6ca;
+  border-radius: 50%;
+  margin-top: 10px;
 }
 
-.section-title {
-  text-align:center;
-  margin-bottom:35px;
+.cake {
+  position: relative;
+  width: 190px;
+  height: 125px;
+  margin-top: 55px;
 }
 
-.section-title h2 {
-  font-family:'Noto Serif TC',serif;
-  color:var(--green);
-  font-size:29px;
+.cake-base {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 95px;
+  border-radius: 15px 15px 25px 25px;
+  background: #e9bd83;
+  border-bottom: 12px solid #d49a62;
+  box-sizing: border-box;
 }
 
-.section-title p {
-  color:#999889;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-top:5px;
+.cream {
+  position: absolute;
+  top: -12px;
+  left: -5px;
+  width: 200px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fffaf0;
+  z-index: 2;
 }
 
-.paper {
-  background:var(--paper);
-  max-width:1050px;
-  margin:auto;
-  padding:35px;
-  border:1px solid #e6ddca;
-  box-shadow:4px 5px 0 #e8dfce;
-  border-radius:4px;
-  position:relative;
+.cream-side {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 190px;
+  height: 25px;
+  background: #fffaf0;
+  z-index: 1;
 }
 
-.paper::before {
-  content:"";
-  position:absolute;
-  left:18px;
-  top:0;
-  bottom:0;
-  border-left:1px dashed #d9c9b6;
+.topping {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  font-size: 28px;
 }
 
-.subheading {
-  font-family:'Noto Serif TC',serif;
-  color:var(--green);
-  font-size:19px;
-  margin-bottom:18px;
+.strawberry1 { top: -36px; left: 25px; }
+.strawberry2 { top: -45px; left: 78px; }
+.strawberry3 { top: -36px; left: 132px; }
+.cherry { top: -45px; left: 78px; }
+.blueberry { top: -35px; left: 48px; }
+.chocolate { top: -43px; left: 90px; }
+.macaron { top: -35px; left: 125px; }
+.cookie { top: -43px; left: 25px; }
+
+#base-original:checked ~ .cake-stage .cake-base {
+  background: #e9bd83;
+  border-color: #d49a62;
 }
 
-.form-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
+#base-chocolate:checked ~ .cake-stage .cake-base {
+  background: #80503d;
+  border-color: #5c382c;
 }
 
-.field label {
-  display:block;
-  font-size:12px;
-  color:#817f70;
-  margin-bottom:6px;
+#base-matcha:checked ~ .cake-stage .cake-base {
+  background: #a3aa75;
+  border-color: #77804e;
 }
 
-input,select,textarea {
-  width:100%;
-  padding:11px 13px;
-  border:1px solid #e4dfd2;
-  background:#fffefb;
-  color:#555e51;
-  border-radius:4px;
-  font-family:inherit;
-  font-size:13px;
-  outline:none;
+#cream-white:checked ~ .cake-stage .cream,
+#cream-white:checked ~ .cake-stage .cream-side {
+  background: #fffaf0;
 }
 
-input:focus,select:focus,textarea:focus {
-  border-color:var(--sage);
+#cream-pink:checked ~ .cake-stage .cream,
+#cream-pink:checked ~ .cake-stage .cream-side {
+  background: #f4b7bd;
 }
 
-textarea {
-  resize:vertical;
-  min-height:75px;
+#cream-green:checked ~ .cake-stage .cream,
+#cream-green:checked ~ .cake-stage .cream-side {
+  background: #a9bc8b;
+}
+
+#cream-choco:checked ~ .cake-stage .cream,
+#cream-choco:checked ~ .cake-stage .cream-side {
+  background: #80503d;
+}
+
+#strawberry:checked ~ .cake-stage .strawberry1,
+#strawberry:checked ~ .cake-stage .strawberry2,
+#strawberry:checked ~ .cake-stage .strawberry3,
+#cherry:checked ~ .cake-stage .cherry,
+#blueberry:checked ~ .cake-stage .blueberry,
+#chocolate:checked ~ .cake-stage .chocolate,
+#macaron:checked ~ .cake-stage .macaron,
+#cookie:checked ~ .cake-stage .cookie {
+  display: block;
+}
+
+#strawberry:checked ~ .cake-stage .strawberry1,
+#strawberry:checked ~ .cake-stage .strawberry2,
+#strawberry:checked ~ .cake-stage .strawberry3 {
+  display: block;
 }
 
 button {
-  font-family:inherit;
-  cursor:pointer;
-}
-
-.btn {
-  border:none;
-  padding:11px 22px;
-  background:var(--green);
-  color:white;
-  border-radius:3px;
-  font-size:13px;
-  margin-top:15px;
-}
-
-.btn:hover { background:#405844; }
-
-.btn-light {
-  background:#edf0e8;
-  color:var(--green);
-  border:1px solid #d9e0d3;
-  padding:7px 13px;
-  border-radius:3px;
-  font-size:12px;
-}
-
-.btn-danger {
-  background:#f4e9e5;
-  color:#a46e60;
-  border:none;
-  padding:7px 12px;
-  border-radius:3px;
-  font-size:12px;
-}
-
-.btn-small {
-  font-size:11px;
-  padding:6px 11px;
-}
-
-.divider {
-  border-top:1px dashed #dcd2c0;
-  margin:28px 0;
-}
-
-.cards {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:17px;
-  margin-top:22px;
-}
-
-.resource-card {
-  padding:20px;
-  border:1px solid var(--line);
-  background:#fffefa;
-  border-radius:4px;
-  min-width:0;
-}
-
-.tag {
-  display:inline-block;
-  padding:3px 10px;
-  background:#edf0e8;
-  color:var(--green);
-  font-size:10px;
-  border-radius:20px;
-  margin-bottom:10px;
-}
-
-.resource-card h3 {
-  color:var(--green);
-  font-size:16px;
-  margin-bottom:7px;
-  overflow-wrap:anywhere;
-}
-
-.resource-card p {
-  font-size:12px;
-  color:#999487;
-  margin-bottom:10px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-}
-
-.resource-url {
-  font-size:11px;
-  color:#9a8c79;
-  overflow-wrap:anywhere;
-  margin-bottom:12px;
-}
-
-.card-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
-.empty {
-  padding:35px 15px;
-  text-align:center;
-  background:#faf8f1;
-  color:#aaa493;
-  font-size:13px;
-  border:1px dashed #e1d8c8;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-bottom:25px;
-}
-
-.stat {
-  background:#f0f2e9;
-  padding:17px;
-  text-align:center;
-  border-radius:4px;
-}
-
-.stat span {
-  display:block;
-  color:#8a927f;
-  font-size:11px;
-}
-
-.stat strong {
-  display:block;
-  color:var(--green);
-  font-size:20px;
-  margin-top:5px;
-}
-
-.table-wrap { overflow-x:auto; }
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  font-size:12px;
-  min-width:550px;
-}
-
-th,td {
-  padding:12px 9px;
-  border-bottom:1px solid var(--line);
-  text-align:left;
-}
-
-th {
-  color:var(--green);
-  background:#f0f2e9;
-}
-
-.total-line {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
-  padding:17px;
-  background:#f8f0e8;
-  color:#896c58;
-  font-size:14px;
-}
-
-.progress-area { margin:15px 0 25px; }
-
-.progress-track {
-  background:#eeeae0;
-  height:9px;
-  border-radius:10px;
-  overflow:hidden;
-  margin-top:8px;
-}
-
-.progress-fill {
-  background:#8da28a;
-  height:100%;
-  width:0;
-  transition:width .3s;
-}
-
-.check-group { margin-bottom:25px; }
-
-.check-group h3 {
-  color:var(--green);
-  font-size:15px;
-  border-bottom:1px dashed var(--line);
-  padding-bottom:8px;
-  margin-bottom:10px;
-}
-
-.check-item {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:9px 5px;
-  border-bottom:1px solid #f0ece3;
-  font-size:13px;
-}
-
-.check-item input {
-  width:16px;
-  height:16px;
-  accent-color:var(--green);
-}
-
-.check-item.done span {
-  text-decoration:line-through;
-  color:#aaa;
-}
-
-.check-item .delete {
-  margin-left:auto;
-}
-
-.shopping-item {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 5px;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-
-.shopping-item input[type=checkbox] {
-  width:17px;
-  accent-color:var(--green);
-}
-
-.shopping-item.done span {
-  text-decoration:line-through;
-  color:#aaa;
-}
-
-.shopping-info {
-  flex:1;
-  min-width:0;
-}
-
-.shopping-info small {
-  display:block;
-  color:#a49a88;
-  font-size:11px;
+  background: #c68e85;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 15px;
 }
 
 footer {
-  text-align:center;
-  padding:35px;
-  background:#e8ede3;
-  color:#84917f;
-  font-size:12px;
-}
-
-@media(max-width:700px) {
-  .hero { padding:50px 8%; }
-  .hero h1 { font-size:32px; }
-  .hero-art { width:180px;height:180px;font-size:70px;margin:auto; }
-  .section { padding:45px 5%; }
-  .paper { padding:28px 24px 25px 32px; }
-  .form-grid,.cards { grid-template-columns:1fr; }
-  .stats { grid-template-columns:1fr; }
-  nav { gap:12px; }
-  nav a { font-size:11px; }
+  background: #f4ded6;
+  padding: 20px;
+  margin-top: 30px;
 }
 </style>
 </head>
@@ -481,955 +219,153 @@ footer {
 <body>
 
 <header>
-  <div class="logo">
-    ✿ Tabi Note
-    <small>MY LITTLE JAPAN TRAVEL JOURNAL</small>
-  </div>
-
-  <nav>
-    <a href="#home">首頁</a>
-    <a href="#collection">靈感收藏</a>
-    <a href="#budget">旅行記帳</a>
-    <a href="#packing">行李清單</a>
-    <a href="#souvenirs">土產清單</a>
-  </nav>
+<h1>🍰 Sweet Bakery</h1>
+<p>♡ Cake Decorating Studio ♡</p>
+<p>今天來製作一個專屬於你的蛋糕吧！</p>
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-text">
-    <div class="eyebrow">JAPAN TRAVEL JOURNAL · 旅の記録</div>
-    <h1>把喜歡的事物，<br>收藏成旅行的回憶。</h1>
-    <p>
-      喜歡的影片、想去的店、旅行中的花費，
-      還有出發前的小小準備。<br>
-      在這裡，慢慢整理自己的日本旅行。
-    </p>
-  </div>
-  <div class="hero-art">🗾</div>
-</section>
-
-
-<!-- 01 靈感收藏 -->
-
-<section class="section" id="collection">
-
-  <div class="section-title">
-    <h2>My Inspiration Collection</h2>
-    <p>我的靈感收藏室 · SAVE WHAT YOU LOVE</p>
-  </div>
-
-  <div class="paper">
-
-    <h3 class="subheading">✿ 收藏新的靈感</h3>
-
-    <form id="resourceForm">
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>收藏名稱</label>
-          <input id="resourceTitle" required
-            placeholder="例如：東京必吃甜點店">
-        </div>
-
-        <div class="field">
-          <label>收藏分類</label>
-          <select id="resourceCategory">
-            <option>景點</option>
-            <option>餐廳美食</option>
-            <option>甜點咖啡</option>
-            <option>購物店家</option>
-            <option>旅遊影片</option>
-            <option>穿搭靈感</option>
-            <option>住宿</option>
-            <option>其他</option>
-          </select>
-        </div>
-
-        <div class="field" style="grid-column:1/-1">
-          <label>網站 / 影片網址</label>
-          <input id="resourceUrl" type="url" required
-            placeholder="貼上 YouTube、Instagram、Google Maps 或網站網址">
-        </div>
-
-        <div class="field" style="grid-column:1/-1">
-          <label>我的備註</label>
-          <textarea id="resourceNote"
-            placeholder="例如：朋友推薦、想去吃、下次旅行一定要去……"></textarea>
-        </div>
-
-      </div>
+<main>
 
-      <button class="btn" type="submit">＋ 儲存這個收藏</button>
+<h2>🍓 ROUND 01</h2>
+<h3>草莓鮮奶油蛋糕</h3>
 
-    </form>
+<div class="panel">
+<h3>📋 今日蛋糕題目</h3>
+<p>蛋糕底座：原味海綿蛋糕</p>
+<p>奶油：白色</p>
+<p>水果：草莓</p>
+<p>裝飾：巧克力片</p>
+</div>
 
-    <div class="divider"></div>
+<h2>🎂 我的蛋糕製作區</h2>
 
-    <div class="form-grid">
-      <div class="field">
-        <label>搜尋收藏內容</label>
-        <input id="resourceFilter"
-          placeholder="輸入名稱或關鍵字搜尋">
-      </div>
-
-      <div class="field">
-        <label>依照分類篩選</label>
-        <select id="categoryFilter">
-          <option value="">全部收藏</option>
-          <option>景點</option>
-          <option>餐廳美食</option>
-          <option>甜點咖啡</option>
-          <option>購物店家</option>
-          <option>旅遊影片</option>
-          <option>穿搭靈感</option>
-          <option>住宿</option>
-          <option>其他</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="results-heading" style="margin-top:25px">
-      <h3 class="subheading">我的收藏 ✿</h3>
-      <span id="resourceCount">0 個收藏</span>
-    </div>
-
-    <div class="cards" id="resourceList"></div>
-
-  </div>
-</section>
+<!-- 蛋糕底座 -->
+<input hidden type="radio" name="base" id="base-original" checked>
+<input hidden type="radio" name="base" id="base-chocolate">
+<input hidden type="radio" name="base" id="base-matcha">
 
+<!-- 奶油 -->
+<input hidden type="radio" name="cream" id="cream-white" checked>
+<input hidden type="radio" name="cream" id="cream-pink">
+<input hidden type="radio" name="cream" id="cream-green">
+<input hidden type="radio" name="cream" id="cream-choco">
 
-<!-- 02 記帳 -->
-
-<section class="section" id="budget">
-
-  <div class="section-title">
-    <h2>Travel Expense Notebook</h2>
-    <p>旅の家計簿 · 旅行記帳本</p>
-  </div>
-
-  <div class="paper">
-
-    <h3 class="subheading">✿ 旅行預算設定</h3>
-
-    <div class="form-grid">
-
-      <div class="field">
-        <label>旅行總預算（台幣 NT$）</label>
-        <input id="totalBudget" type="number"
-          min="0" value="35000">
-      </div>
-
-      <div class="field">
-        <label>日圓兌換台幣匯率</label>
-        <input id="exchangeRate" type="number"
-          min="0.0001" step="0.0001" value="0.215">
-      </div>
-
-    </div>
-
-    <p style="font-size:11px;color:#a49a88;margin-top:8px">
-      ※ 匯率可自行修改，並非即時銀行牌告匯率。
-    </p>
-
-    <div class="divider"></div>
-
-    <div class="stats">
-
-      <div class="stat">
-        <span>旅行總預算</span>
-        <strong id="budgetDisplay">NT$ 35,000</strong>
-      </div>
-
-      <div class="stat">
-        <span>累積支出</span>
-        <strong id="spentDisplay">NT$ 0</strong>
-      </div>
-
-      <div class="stat">
-        <span>剩餘預算</span>
-        <strong id="remainingDisplay">NT$ 35,000</strong>
-      </div>
-
-    </div>
-
-    <h3 class="subheading">✿ 新增一筆支出</h3>
-
-    <form id="expenseForm">
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>日期</label>
-          <input type="date" id="expenseDate" required>
-        </div>
-
-        <div class="field">
-          <label>支出分類</label>
-          <select id="expenseCategory">
-            <option>餐飲</option>
-            <option>交通</option>
-            <option>購物</option>
-            <option>住宿</option>
-            <option>門票</option>
-            <option>其他</option>
-          </select>
-        </div>
-
-        <div class="field">
-          <label>金額（日圓 ¥）</label>
-          <input type="number" id="expenseAmount"
-            min="0.01" step="0.01" required
-            placeholder="例如：1200">
-        </div>
-
-        <div class="field">
-          <label>消費內容</label>
-          <input id="expenseDescription"
-            placeholder="例如：拉麵、電車、藥妝">
-        </div>
-
-      </div>
-
-      <button class="btn" type="submit">＋ 新增支出</button>
-
-    </form>
-
-    <div class="divider"></div>
-
-    <h3 class="subheading">✿ 我的旅行帳本</h3>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>日期</th>
-            <th>分類</th>
-            <th>內容</th>
-            <th>日圓</th>
-            <th>台幣</th>
-            <th>操作</th>
-          </tr>
-        </thead>
-        <tbody id="expenseList"></tbody>
-      </table>
-    </div>
-
-    <div class="total-line">
-      <span>累積日圓支出：<strong id="yenTotal">¥0</strong></span>
-      <span>累積台幣支出：<strong id="twdTotal">NT$0</strong></span>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- 03 行李清單 -->
-
-<section class="section" id="packing">
-
-  <div class="section-title">
-    <h2>My Packing Checklist</h2>
-    <p>出発前の準備 · 出國行李清單</p>
-  </div>
-
-  <div class="paper">
-
-    <h3 class="subheading">✿ 我的行李準備進度</h3>
-
-    <div class="progress-area">
-      <span id="packingProgress">已完成 0 / 0 項（0%）</span>
-      <div class="progress-track">
-        <div class="progress-fill" id="packingBar"></div>
-      </div>
-    </div>
-
-    <h3 class="subheading">✿ 新增行李項目</h3>
-
-    <form id="packingForm">
-      <div class="form-grid">
-        <div class="field">
-          <label>物品名稱</label>
-          <input id="packingName" required
-            placeholder="例如：相機、耳機、雨傘">
-        </div>
-
-        <div class="field">
-          <label>物品分類</label>
-          <select id="packingCategory">
-            <option>重要證件</option>
-            <option>電子用品</option>
-            <option>衣物配件</option>
-            <option>盥洗用品</option>
-            <option>日常用品</option>
-            <option>其他</option>
-          </select>
-        </div>
-      </div>
-
-      <button class="btn" type="submit">＋ 新增物品</button>
-    </form>
-
-    <div class="divider"></div>
-
-    <div id="packingList"></div>
-
-  </div>
-</section>
-
-
-<!-- 04 土產清單 -->
-
-<section class="section" id="souvenirs">
-
-  <div class="section-title">
-    <h2>Japan Souvenir List</h2>
-    <p>お土産リスト · 日本土產購物清單</p>
-  </div>
-
-  <div class="paper">
-
-    <h3 class="subheading">✿ 想買的日本伴手禮</h3>
-
-    <div class="stats">
-
-      <div class="stat">
-        <span>購物項目</span>
-        <strong id="souvenirCount">0</strong>
-      </div>
-
-      <div class="stat">
-        <span>已購買</span>
-        <strong id="souvenirBought">0</strong>
-      </div>
-
-      <div class="stat">
-        <span>預計總金額</span>
-        <strong id="souvenirTotal">¥0</strong>
-      </div>
-
-    </div>
-
-    <form id="souvenirForm">
-
-      <div class="form-grid">
-
-        <div class="field">
-          <label>商品名稱</label>
-          <input id="souvenirName" required
-            placeholder="例如：東京香蕉、白色戀人">
-        </div>
-
-        <div class="field">
-          <label>預計價格（日圓）</label>
-          <input id="souvenirPrice" type="number"
-            min="0" step="1" placeholder="例如：1500">
-        </div>
-
-        <div class="field">
-          <label>購買地點 / 商店</label>
-          <input id="souvenirStore"
-            placeholder="例如：新宿、唐吉訶德">
-        </div>
-
-        <div class="field">
-          <label>備註</label>
-          <input id="souvenirNote"
-            placeholder="例如：買給朋友、自己要吃">
-        </div>
-
-      </div>
-
-      <button class="btn" type="submit">＋ 加入購物清單</button>
-
-    </form>
-
-    <div class="divider"></div>
-
-    <h3 class="subheading">✿ 我的購物清單</h3>
-
-    <div id="souvenirList"></div>
-
-  </div>
-</section>
-
+<!-- 裝飾 -->
+<input hidden type="checkbox" id="strawberry">
+<input hidden type="checkbox" id="cherry">
+<input hidden type="checkbox" id="blueberry">
+<input hidden type="checkbox" id="chocolate">
+<input hidden type="checkbox" id="macaron">
+<input hidden type="checkbox" id="cookie">
+
+<div class="cake-stage">
+
+<h3>✿ YOUR CAKE ✿</h3>
+
+<div class="cake">
+
+<div class="cake-base"></div>
+<div class="cream-side"></div>
+<div class="cream"></div>
+
+<span class="topping strawberry1">🍓</span>
+<span class="topping strawberry2">🍓</span>
+<span class="topping strawberry3">🍓</span>
+<span class="topping cherry">🍒</span>
+<span class="topping blueberry">🫐</span>
+<span class="topping chocolate">🍫</span>
+<span class="topping macaron">🍬</span>
+<span class="topping cookie">🍪</span>
+
+</div>
+
+<div class="plate"></div>
+
+<p>♡ Made with love ♡</p>
+
+</div>
+
+<div class="panel">
+<h3>01｜選擇蛋糕底座</h3>
+
+<label class="choice" for="base-original">
+🍰 原味
+</label>
+
+<label class="choice" for="base-chocolate">
+🍫 巧克力
+</label>
+
+<label class="choice" for="base-matcha">
+🍵 抹茶
+</label>
+</div>
+
+<div class="panel">
+<h3>02｜選擇奶油顏色</h3>
+
+<label class="choice" for="cream-white">
+🤍 白色
+</label>
+
+<label class="choice" for="cream-pink">
+🩷 粉色
+</label>
+
+<label class="choice" for="cream-green">
+💚 綠色
+</label>
+
+<label class="choice" for="cream-choco">
+🤎 巧克力
+</label>
+</div>
+
+<div class="panel">
+<h3>03｜添加水果</h3>
+
+<label class="choice" for="strawberry">
+🍓 草莓
+</label>
+
+<label class="choice" for="cherry">
+🍒 櫻桃
+</label>
+
+<label class="choice" for="blueberry">
+🫐 藍莓
+</label>
+</div>
+
+<div class="panel">
+<h3>04｜添加裝飾</h3>
+
+<label class="choice" for="chocolate">
+🍫 巧克力片
+</label>
+
+<label class="choice" for="macaron">
+🍬 馬卡龍
+</label>
+
+<label class="choice" for="cookie">
+🍪 餅乾
+</label>
+</div>
+
+<div class="panel">
+<h3>05｜蛋糕名稱</h3>
+<input type="text" placeholder="為你的蛋糕取名字">
+<p>完成後，對照上方題目檢查你的作品 ♡</p>
+<button type="reset">重新製作</button>
+</div>
+
+</main>
 
 <footer>
-  ✿ Tabi Note · Make Your Own Japan Story ✿
-  <p>把每一次旅行，都變成值得收藏的回憶。</p>
+<h3>♡ Sweet Bakery ♡</h3>
+<p>Thank you for visiting my little bakery!</p>
 </footer>
-
-
-<script>
-
-// ================================
-// 資料儲存
-// ================================
-
-function loadData(key, fallback) {
-  try {
-    const value = localStorage.getItem("tabi_" + key);
-    return value ? JSON.parse(value) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveData(key, value) {
-  localStorage.setItem("tabi_" + key, JSON.stringify(value));
-}
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
-}
-
-function validUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" || url.protocol === "http:";
-  } catch {
-    return false;
-  }
-}
-
-function money(value) {
-  return Number(value || 0).toLocaleString("zh-TW", {
-    maximumFractionDigits:2
-  });
-}
-
-function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,8);
-}
-
-
-// ================================
-// 01 靈感收藏室
-// ================================
-
-let resources = loadData("resources", []);
-
-const resourceForm = document.getElementById("resourceForm");
-
-resourceForm.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const title = document.getElementById("resourceTitle").value.trim();
-  const url = document.getElementById("resourceUrl").value.trim();
-  const category = document.getElementById("resourceCategory").value;
-  const note = document.getElementById("resourceNote").value.trim();
-
-  if (!validUrl(url)) {
-    alert("請輸入正確的網站網址，並使用 http 或 https。");
-    return;
-  }
-
-  resources.unshift({
-    id:makeId(),
-    title,
-    url,
-    category,
-    note,
-    date:new Date().toLocaleDateString("zh-TW")
-  });
-
-  saveData("resources", resources);
-  resourceForm.reset();
-  renderResources();
-});
-
-function renderResources() {
-
-  const list = document.getElementById("resourceList");
-
-  const keyword = document.getElementById("resourceFilter")
-    .value.toLowerCase();
-
-  const category = document.getElementById("categoryFilter").value;
-
-  const filtered = resources.filter(item => {
-    const text = (
-      item.title + " " + item.note + " " + item.url
-    ).toLowerCase();
-
-    return text.includes(keyword) &&
-      (!category || item.category === category);
-  });
-
-  document.getElementById("resourceCount").textContent =
-    resources.length + " 個收藏";
-
-  if (!filtered.length) {
-    list.innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
-        還沒有找到收藏內容。<br>
-        把喜歡的影片或網站放進來吧！ ♡
-      </div>`;
-    return;
-  }
-
-  list.innerHTML = filtered.map(item => `
-    <article class="resource-card">
-
-      <span class="tag">${escapeHTML(item.category)}</span>
-
-      <h3>${escapeHTML(item.title)}</h3>
-
-      <div class="resource-url">${escapeHTML(item.url)}</div>
-
-      <p>${escapeHTML(item.note || "尚未添加備註")}</p>
-
-      <p>收藏日期：${escapeHTML(item.date)}</p>
-
-      <div class="card-actions">
-
-        <button class="btn-light"
-          onclick="openResource('${item.id}')">
-          開啟原網站 ↗
-        </button>
-
-        <button class="btn-light"
-          onclick="searchRelated('${item.id}')">
-          搜尋相關內容
-        </button>
-
-        <button class="btn-danger"
-          onclick="deleteResource('${item.id}')">
-          刪除
-        </button>
-
-      </div>
-
-    </article>
-  `).join("");
-}
-
-function openResource(id) {
-  const item = resources.find(x => x.id === id);
-  if (item && validUrl(item.url)) {
-    window.open(item.url, "_blank", "noopener");
-  }
-}
-
-function searchRelated(id) {
-  const item = resources.find(x => x.id === id);
-  if (!item) return;
-
-  let domain = "";
-  try {
-    domain = new URL(item.url).hostname.replace(/^www\./, "");
-  } catch {}
-
-  const query = domain
-    ? item.title + " " + domain + " 相關資訊"
-    : item.title + " 相關資訊";
-
-  window.open(
-    "https://www.google.com/search?q=" +
-    encodeURIComponent(query),
-    "_blank",
-    "noopener"
-  );
-}
-
-function deleteResource(id) {
-  if (!confirm("確定要刪除這個收藏嗎？")) return;
-
-  resources = resources.filter(x => x.id !== id);
-  saveData("resources", resources);
-  renderResources();
-}
-
-document.getElementById("resourceFilter")
-  .addEventListener("input", renderResources);
-
-document.getElementById("categoryFilter")
-  .addEventListener("change", renderResources);
-
-
-// ================================
-// 02 旅行記帳本
-// ================================
-
-let expenses = loadData("expenses", []);
-
-const budgetInput = document.getElementById("totalBudget");
-const rateInput = document.getElementById("exchangeRate");
-
-budgetInput.value = loadData("budget", 35000);
-rateInput.value = loadData("rate", 0.215);
-
-function getRate() {
-  return Math.max(0, Number(rateInput.value) || 0);
-}
-
-function renderBudget() {
-
-  const rate = getRate();
-  const budget = Math.max(0, Number(budgetInput.value) || 0);
-
-  const yen = expenses.reduce((sum, x) => sum + x.amount, 0);
-  const twd = yen * rate;
-  const remaining = budget - twd;
-
-  document.getElementById("budgetDisplay").textContent =
-    "NT$ " + money(budget);
-
-  document.getElementById("spentDisplay").textContent =
-    "NT$ " + money(twd);
-
-  document.getElementById("remainingDisplay").textContent =
-    "NT$ " + money(remaining);
-
-  document.getElementById("yenTotal").textContent =
-    "¥" + money(yen);
-
-  document.getElementById("twdTotal").textContent =
-    "NT$" + money(twd);
-
-  document.getElementById("remainingDisplay").style.color =
-    remaining < 0 ? "#b66b61" : "#526b56";
-
-  const list = document.getElementById("expenseList");
-
-  if (!expenses.length) {
-    list.innerHTML = `
-      <tr><td colspan="6" style="text-align:center;color:#aaa">
-        還沒有任何支出紀錄
-      </td></tr>`;
-    return;
-  }
-
-  list.innerHTML = expenses.map(x => `
-    <tr>
-      <td>${escapeHTML(x.date)}</td>
-      <td>${escapeHTML(x.category)}</td>
-      <td>${escapeHTML(x.description || "未命名")}</td>
-      <td>¥${money(x.amount)}</td>
-      <td>NT$${money(x.amount * rate)}</td>
-      <td>
-        <button class="btn-danger btn-small"
-          onclick="deleteExpense('${x.id}')">
-          刪除
-        </button>
-      </td>
-    </tr>
-  `).join("");
-}
-
-budgetInput.addEventListener("input", function() {
-  saveData("budget", Number(this.value));
-  renderBudget();
-});
-
-rateInput.addEventListener("input", function() {
-  saveData("rate", Number(this.value));
-  renderBudget();
-});
-
-document.getElementById("expenseDate").value =
-  new Date().toISOString().slice(0,10);
-
-document.getElementById("expenseForm")
-  .addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const amount = Number(
-      document.getElementById("expenseAmount").value
-    );
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-      alert("請輸入正確的支出金額。");
-      return;
-    }
-
-    expenses.unshift({
-      id:makeId(),
-      date:document.getElementById("expenseDate").value,
-      category:document.getElementById("expenseCategory").value,
-      amount,
-      description:document.getElementById("expenseDescription").value.trim()
-    });
-
-    saveData("expenses", expenses);
-
-    this.reset();
-
-    document.getElementById("expenseDate").value =
-      new Date().toISOString().slice(0,10);
-
-    renderBudget();
-  });
-
-function deleteExpense(id) {
-  if (!confirm("確定刪除這筆支出？")) return;
-
-  expenses = expenses.filter(x => x.id !== id);
-  saveData("expenses", expenses);
-  renderBudget();
-}
-
-
-// ================================
-// 03 行李清單
-// ================================
-
-let packing = loadData("packing", []);
-
-if (!packing.length) {
-
-  const defaults = {
-    "重要證件":[
-      "護照","機票 / 電子機票","身分證","信用卡","日圓現金","住宿資料","旅遊保險資料"
-    ],
-    "電子用品":[
-      "手機","充電器","行動電源","轉接插頭","耳機","相機"
-    ],
-    "衣物配件":[
-      "上衣","褲子 / 裙子","外套","內衣褲","襪子","睡衣","鞋子"
-    ],
-    "盥洗用品":[
-      "牙刷牙膏","洗面乳","保養品","化妝品","卸妝用品"
-    ],
-    "日常用品":[
-      "雨傘","口罩","衛生紙","藥品","購物袋"
-    ]
-  };
-
-  Object.entries(defaults).forEach(([category,items]) => {
-    items.forEach(name => {
-      packing.push({
-        id:makeId(),
-        name,
-        category,
-        done:false
-      });
-    });
-  });
-
-  saveData("packing", packing);
-}
-
-document.getElementById("packingForm")
-  .addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    packing.push({
-      id:makeId(),
-      name:document.getElementById("packingName").value.trim(),
-      category:document.getElementById("packingCategory").value,
-      done:false
-    });
-
-    saveData("packing", packing);
-    this.reset();
-    renderPacking();
-  });
-
-function togglePacking(id) {
-  const item = packing.find(x => x.id === id);
-  if (!item) return;
-
-  item.done = !item.done;
-
-  saveData("packing", packing);
-  renderPacking();
-}
-
-function deletePacking(id) {
-  packing = packing.filter(x => x.id !== id);
-  saveData("packing", packing);
-  renderPacking();
-}
-
-function renderPacking() {
-
-  const container = document.getElementById("packingList");
-
-  const done = packing.filter(x => x.done).length;
-  const total = packing.length;
-  const percent = total ? Math.round(done / total * 100) : 0;
-
-  document.getElementById("packingProgress").textContent =
-    `已完成 ${done} / ${total} 項（${percent}%）`;
-
-  document.getElementById("packingBar").style.width =
-    percent + "%";
-
-  const categories = [
-    "重要證件","電子用品","衣物配件",
-    "盥洗用品","日常用品","其他"
-  ];
-
-  container.innerHTML = categories.map(category => {
-
-    const items = packing.filter(x => x.category === category);
-
-    if (!items.length) return "";
-
-    return `
-      <div class="check-group">
-        <h3>${escapeHTML(category)}</h3>
-
-        ${items.map(item => `
-          <div class="check-item ${item.done ? "done" : ""}">
-
-            <input type="checkbox"
-              ${item.done ? "checked" : ""}
-              onchange="togglePacking('${item.id}')">
-
-            <span>${escapeHTML(item.name)}</span>
-
-            <button class="btn-danger btn-small delete"
-              onclick="deletePacking('${item.id}')">
-              刪除
-            </button>
-
-          </div>
-        `).join("")}
-
-      </div>
-    `;
-
-  }).join("") || '<div class="empty">目前沒有行李項目。</div>';
-}
-
-
-// ================================
-// 04 日本土產清單
-// ================================
-
-let souvenirs = loadData("souvenirs", []);
-
-document.getElementById("souvenirForm")
-  .addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    const priceValue =
-      document.getElementById("souvenirPrice").value;
-
-    const price = Number(priceValue || 0);
-
-    if (!Number.isFinite(price) || price < 0) {
-      alert("請輸入正確的商品價格。");
-      return;
-    }
-
-    souvenirs.push({
-      id:makeId(),
-      name:document.getElementById("souvenirName").value.trim(),
-      price,
-      store:document.getElementById("souvenirStore").value.trim(),
-      note:document.getElementById("souvenirNote").value.trim(),
-      bought:false
-    });
-
-    saveData("souvenirs", souvenirs);
-
-    this.reset();
-    renderSouvenirs();
-  });
-
-function toggleSouvenir(id) {
-
-  const item = souvenirs.find(x => x.id === id);
-  if (!item) return;
-
-  item.bought = !item.bought;
-
-  saveData("souvenirs", souvenirs);
-  renderSouvenirs();
-}
-
-function deleteSouvenir(id) {
-
-  if (!confirm("確定刪除這個購物項目？")) return;
-
-  souvenirs = souvenirs.filter(x => x.id !== id);
-  saveData("souvenirs", souvenirs);
-  renderSouvenirs();
-}
-
-function renderSouvenirs() {
-
-  const container = document.getElementById("souvenirList");
-
-  const bought = souvenirs.filter(x => x.bought).length;
-
-  const total = souvenirs.reduce(
-    (sum,x) => sum + x.price,0
-  );
-
-  document.getElementById("souvenirCount").textContent =
-    souvenirs.length;
-
-  document.getElementById("souvenirBought").textContent =
-    bought;
-
-  document.getElementById("souvenirTotal").textContent =
-    "¥" + money(total);
-
-  if (!souvenirs.length) {
-    container.innerHTML =
-      '<div class="empty">還沒有購物清單，先記下想買的日本土產吧！</div>';
-    return;
-  }
-
-  container.innerHTML = souvenirs.map(item => `
-
-    <div class="shopping-item ${item.bought ? "done" : ""}">
-
-      <input type="checkbox"
-        ${item.bought ? "checked" : ""}
-        onchange="toggleSouvenir('${item.id}')">
-
-      <div class="shopping-info">
-
-        <span>${escapeHTML(item.name)}</span>
-
-        <small>
-          ${item.store ? "📍 " + escapeHTML(item.store) : ""}
-          ${item.note ? "｜" + escapeHTML(item.note) : ""}
-        </small>
-
-      </div>
-
-      <strong style="color:#94775c;white-space:nowrap">
-        ¥${money(item.price)}
-      </strong>
-
-      <button class="btn-danger btn-small"
-        onclick="deleteSouvenir('${item.id}')">
-        刪除
-      </button>
-
-    </div>
-
-  `).join("");
-}
-
-
-// ================================
-// 初始畫面
-// ================================
-
-renderResources();
-renderBudget();
-renderPacking();
-renderSouvenirs();
-
-</script>
 
 </body>
 </html>
