@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweet Bakery - Cake Maker</title>
+
+<style>
+body {
+  background: #fff7ed;
+  color: #76594c;
+  font-family: Georgia, serif;
+  text-align: center;
+  margin: 0;
+}
+
+header {
+  background: #f4ded6;
+  padding: 25px;
+  border-bottom: 3px dotted #bd9180;
+}
+
+h1 {
+  color: #a66d65;
+  font-size: 35px;
+}
+
+h2 {
+  color: #a66d65;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 20px;
+}
+
+.panel {
+  background: #fffdf8;
+  border: 2px dashed #d9b9a9;
+  border-radius: 18px;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.choice {
+  display: inline-block;
+  background: #f8e9e1;
+  border: 2px solid #e5c7b8;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #bd817b;
+}
+
+input:checked + label {
+  background: #f0d0ca;
+  border-color: #b87870;
+}
+
+input:checked + label.choice {
+  outline: 2px solid #b87870;
+}
+
+.cake-stage {
+  background: #f9eee5;
+  border: 2px dashed #d9b9a9;
+  border-radius: 20px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.plate {
+  position: relative;
+  width: 260px;
+  height: 45px;
+  background: #fff;
+  border: 5px solid #e8d6ca;
+  border-radius: 50%;
+  margin-top: 10px;
+}
+
+.cake {
+  position: relative;
+  width: 190px;
+  height: 125px;
+  margin-top: 55px;
+}
+
+.cake-base {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 95px;
+  border-radius: 15px 15px 25px 25px;
+  background: #e9bd83;
+  border-bottom: 12px solid #d49a62;
+  box-sizing: border-box;
+}
+
+.cream {
+  position: absolute;
+  top: -12px;
+  left: -5px;
+  width: 200px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fffaf0;
+  z-index: 2;
+}
+
+.cream-side {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 190px;
+  height: 25px;
+  background: #fffaf0;
+  z-index: 1;
+}
+
+.topping {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  font-size: 28px;
+}
+
+.strawberry1 { top: -36px; left: 25px; }
+.strawberry2 { top: -45px; left: 78px; }
+.strawberry3 { top: -36px; left: 132px; }
+.cherry { top: -45px; left: 78px; }
+.blueberry { top: -35px; left: 48px; }
+.chocolate { top: -43px; left: 90px; }
+.macaron { top: -35px; left: 125px; }
+.cookie { top: -43px; left: 25px; }
+
+#base-original:checked ~ .cake-stage .cake-base {
+  background: #e9bd83;
+  border-color: #d49a62;
+}
+
+#base-chocolate:checked ~ .cake-stage .cake-base {
+  background: #80503d;
+  border-color: #5c382c;
+}
+
+#base-matcha:checked ~ .cake-stage .cake-base {
+  background: #a3aa75;
+  border-color: #77804e;
+}
+
+#cream-white:checked ~ .cake-stage .cream,
+#cream-white:checked ~ .cake-stage .cream-side {
+  background: #fffaf0;
+}
+
+#cream-pink:checked ~ .cake-stage .cream,
+#cream-pink:checked ~ .cake-stage .cream-side {
+  background: #f4b7bd;
+}
+
+#cream-green:checked ~ .cake-stage .cream,
+#cream-green:checked ~ .cake-stage .cream-side {
+  background: #a9bc8b;
+}
+
+#cream-choco:checked ~ .cake-stage .cream,
+#cream-choco:checked ~ .cake-stage .cream-side {
+  background: #80503d;
+}
+
+#strawberry:checked ~ .cake-stage .strawberry1,
+#strawberry:checked ~ .cake-stage .strawberry2,
+#strawberry:checked ~ .cake-stage .strawberry3,
+#cherry:checked ~ .cake-stage .cherry,
+#blueberry:checked ~ .cake-stage .blueberry,
+#chocolate:checked ~ .cake-stage .chocolate,
+#macaron:checked ~ .cake-stage .macaron,
+#cookie:checked ~ .cake-stage .cookie {
+  display: block;
+}
+
+#strawberry:checked ~ .cake-stage .strawberry1,
+#strawberry:checked ~ .cake-stage .strawberry2,
+#strawberry:checked ~ .cake-stage .strawberry3 {
+  display: block;
+}
+
+button {
+  background: #c68e85;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 15px;
+}
+
+footer {
+  background: #f4ded6;
+  padding: 20px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍰 Sweet Bakery</h1>
+<p>♡ Cake Decorating Studio ♡</p>
+<p>今天來製作一個專屬於你的蛋糕吧！</p>
+</header>
+
+<main>
+
+<h2>🍓 ROUND 01</h2>
+<h3>草莓鮮奶油蛋糕</h3>
+
+<div class="panel">
+<h3>📋 今日蛋糕題目</h3>
+<p>蛋糕底座：原味海綿蛋糕</p>
+<p>奶油：白色</p>
+<p>水果：草莓</p>
+<p>裝飾：巧克力片</p>
+</div>
+
+<h2>🎂 我的蛋糕製作區</h2>
+
+<!-- 蛋糕底座 -->
+<input hidden type="radio" name="base" id="base-original" checked>
+<input hidden type="radio" name="base" id="base-chocolate">
+<input hidden type="radio" name="base" id="base-matcha">
+
+<!-- 奶油 -->
+<input hidden type="radio" name="cream" id="cream-white" checked>
+<input hidden type="radio" name="cream" id="cream-pink">
+<input hidden type="radio" name="cream" id="cream-green">
+<input hidden type="radio" name="cream" id="cream-choco">
+
+<!-- 裝飾 -->
+<input hidden type="checkbox" id="strawberry">
+<input hidden type="checkbox" id="cherry">
+<input hidden type="checkbox" id="blueberry">
+<input hidden type="checkbox" id="chocolate">
+<input hidden type="checkbox" id="macaron">
+<input hidden type="checkbox" id="cookie">
+
+<div class="cake-stage">
+
+<h3>✿ YOUR CAKE ✿</h3>
+
+<div class="cake">
+
+<div class="cake-base"></div>
+<div class="cream-side"></div>
+<div class="cream"></div>
+
+<span class="topping strawberry1">🍓</span>
+<span class="topping strawberry2">🍓</span>
+<span class="topping strawberry3">🍓</span>
+<span class="topping cherry">🍒</span>
+<span class="topping blueberry">🫐</span>
+<span class="topping chocolate">🍫</span>
+<span class="topping macaron">🍬</span>
+<span class="topping cookie">🍪</span>
+
+</div>
+
+<div class="plate"></div>
+
+<p>♡ Made with love ♡</p>
+
+</div>
+
+<div class="panel">
+<h3>01｜選擇蛋糕底座</h3>
+
+<label class="choice" for="base-original">
+🍰 原味
+</label>
+
+<label class="choice" for="base-chocolate">
+🍫 巧克力
+</label>
+
+<label class="choice" for="base-matcha">
+🍵 抹茶
+</label>
+</div>
+
+<div class="panel">
+<h3>02｜選擇奶油顏色</h3>
+
+<label class="choice" for="cream-white">
+🤍 白色
+</label>
+
+<label class="choice" for="cream-pink">
+🩷 粉色
+</label>
+
+<label class="choice" for="cream-green">
+💚 綠色
+</label>
+
+<label class="choice" for="cream-choco">
+🤎 巧克力
+</label>
+</div>
+
+<div class="panel">
+<h3>03｜添加水果</h3>
+
+<label class="choice" for="strawberry">
+🍓 草莓
+</label>
+
+<label class="choice" for="cherry">
+🍒 櫻桃
+</label>
+
+<label class="choice" for="blueberry">
+🫐 藍莓
+</label>
+</div>
+
+<div class="panel">
+<h3>04｜添加裝飾</h3>
+
+<label class="choice" for="chocolate">
+🍫 巧克力片
+</label>
+
+<label class="choice" for="macaron">
+🍬 馬卡龍
+</label>
+
+<label class="choice" for="cookie">
+🍪 餅乾
+</label>
+</div>
+
+<div class="panel">
+<h3>05｜蛋糕名稱</h3>
+<input type="text" placeholder="為你的蛋糕取名字">
+<p>完成後，對照上方題目檢查你的作品 ♡</p>
+<button type="reset">重新製作</button>
+</div>
+
+</main>
+
+<footer>
+<h3>♡ Sweet Bakery ♡</h3>
+<p>Thank you for visiting my little bakery!</p>
+</footer>
+
+</body>
+</html>
